@@ -37,7 +37,7 @@ from ....services.audit_service import create_event
 router = APIRouter()
 
 PREFIX = LABS_GROUP_PATH
-TAG = "Lab - Group 07"
+TAG = "Lab - Case 07"
 Group07 = Depends(require_group(7))
 
 RECEIVABLE_SORT_FIELDS = ("data_vencimento", "dias_atraso", "valor", "status", "updated_at")
@@ -233,8 +233,8 @@ async def list_history(
     scenario: Scenario = None,
     receivable_id: str | None = Query(default=None, alias="id_titulo"),
     resultado: str | None = Query(default=None),
-    request_id: str | None = Query(default=None, description="Group 08 filter by unlock request id."),
-    acao: str | None = Query(default=None, description="Group 08 filter by workflow action."),
+    request_id: str | None = Query(default=None, description="Case 08 filter by unlock request id."),
+    acao: str | None = Query(default=None, description="Case 08 filter by workflow action."),
     sort: str | None = Query(default=None, description=f"One of: {', '.join(HISTORY_SORT_FIELDS)}."),
     order: str | None = Query(default=None),
     limit: int = Query(default=20, ge=1, le=200),

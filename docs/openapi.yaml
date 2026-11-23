@@ -1659,7 +1659,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups:
+  /api/v1/labs/cases:
     get:
       tags:
       - Lab - Plataforma
@@ -1687,19 +1687,19 @@ paths:
                 additionalProperties: true
                 type: object
                 title: Response Labs Meta
-  /api/v1/labs/groups/{group_id}/integrity:
+  /api/v1/labs/cases/{case_id}/integrity:
     get:
       tags:
       - Lab - Plataforma
       summary: 'Instructor only: check referential integrity of a lab group'
       operationId: labs_check_integrity
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          title: Group Id
+          title: Case Id
       - name: sample_size
         in: query
         required: false
@@ -1782,19 +1782,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/models:
+  /api/v1/labs/cases/{case_id}/models:
     get:
       tags:
       - Lab - Plataforma
       summary: Inspect the tables registered for a lab group
       operationId: labs_group_models
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          title: Group Id
+          title: Case Id
       responses:
         '200':
           description: Successful Response
@@ -1810,24 +1810,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/leads:
+  /api/v1/labs/cases/{case_id}/leads:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: List leads with filters, sorting and pagination
       operationId: labs_group01_list_leads
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -1973,21 +1973,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: Capture a lead with duplicate detection
       operationId: labs_group01_create_lead
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2034,10 +2034,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/leads/{lead_id}:
+  /api/v1/labs/cases/{case_id}/leads/{lead_id}:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: Get one lead by id
       operationId: labs_group01_get_lead
       parameters:
@@ -2047,17 +2047,17 @@ paths:
         schema:
           type: string
           title: Lead Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2098,10 +2098,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/leads/{lead_id}/status:
+  /api/v1/labs/cases/{case_id}/leads/{lead_id}/status:
     post:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: Update lead status and disqualification reason
       operationId: labs_group01_update_lead_status
       parameters:
@@ -2111,17 +2111,17 @@ paths:
         schema:
           type: string
           title: Lead Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2168,10 +2168,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/leads/{lead_id}/assign:
+  /api/v1/labs/cases/{case_id}/leads/{lead_id}/assign:
     post:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: Assign a lead to a sales rep
       operationId: labs_group01_assign_lead
       parameters:
@@ -2181,17 +2181,17 @@ paths:
         schema:
           type: string
           title: Lead Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2238,24 +2238,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/leads/check-duplicates:
+  /api/v1/labs/cases/{case_id}/leads/check-duplicates:
     post:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: Check whether a lead payload already exists
       operationId: labs_group01_check_duplicates
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2300,10 +2300,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/instructor/leads/{lead_id}/classify:
+  /api/v1/labs/cases/{case_id}/instructor/leads/{lead_id}/classify:
     post:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: 'Instructor only: reveal the LLM ground-truth label for a lead'
       operationId: labs_group01_instructor_classify_lead
       parameters:
@@ -2313,17 +2313,17 @@ paths:
         schema:
           type: string
           title: Lead Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2374,10 +2374,10 @@ paths:
           description: Lead not found
         '422':
           description: Lead has no ground truth label
-  /api/v1/labs/groups/{group_id}/instructor/leads/{lead_id}:
+  /api/v1/labs/cases/{case_id}/instructor/leads/{lead_id}:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: 'Instructor only: get a lead including its ground-truth label'
       operationId: labs_group01_instructor_get_lead
       parameters:
@@ -2387,17 +2387,17 @@ paths:
         schema:
           type: string
           title: Lead Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: X-Instructor-Key
         in: header
         required: false
@@ -2436,24 +2436,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/sales-reps:
+  /api/v1/labs/cases/{case_id}/sales-reps:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: List sales reps available for assignment
       operationId: labs_group01_list_sales_reps
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2518,24 +2518,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/campaigns:
+  /api/v1/labs/cases/{case_id}/campaigns:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: List acquisition campaigns
       operationId: labs_group01_list_campaigns
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2593,24 +2593,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/products:
+  /api/v1/labs/cases/{case_id}/products:
     get:
       tags:
-      - Lab - Group 01
+      - Lab - Case 01
       summary: List products available for lead interest
       operationId: labs_group01_list_products
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2676,24 +2676,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/labs/groups/{group_id}/rates:
+  /api/v1/labs/cases/{case_id}/rates:
     get:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: List primary market rates with filters, sorting and pagination
       operationId: labs_group02_list_rates
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2813,10 +2813,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/rates/{rate_id}:
+  /api/v1/labs/cases/{case_id}/rates/{rate_id}:
     get:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: Get one primary market rate by id
       operationId: labs_group02_get_rate
       parameters:
@@ -2826,17 +2826,17 @@ paths:
         schema:
           type: string
           title: Rate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2877,24 +2877,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/files:
+  /api/v1/labs/cases/{case_id}/files:
     get:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: List ingestion files and their processing status
       operationId: labs_group02_list_files
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -2988,21 +2988,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: Register a new ingestion file record
       operationId: labs_group02_create_file
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3047,10 +3047,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/files/{file_id}/download:
+  /api/v1/labs/cases/{case_id}/files/{file_id}/download:
     get:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: Download the deterministic XLSX payload for one ingestion file
       operationId: labs_group02_download_file
       parameters:
@@ -3060,17 +3060,17 @@ paths:
         schema:
           type: string
           title: File Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3110,10 +3110,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/files/{file_id}:
+  /api/v1/labs/cases/{case_id}/files/{file_id}:
     get:
       tags:
-      - Lab - Group 02
+      - Lab - Case 02
       summary: Get one ingestion file by id
       operationId: labs_group02_get_file
       parameters:
@@ -3123,17 +3123,17 @@ paths:
         schema:
           type: string
           title: File Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3174,24 +3174,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/opportunities:
+  /api/v1/labs/cases/{case_id}/opportunities:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List opportunities derived from RevOps loads
       operationId: labs_group03_list_opportunities
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3311,24 +3311,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/loads:
+  /api/v1/labs/cases/{case_id}/loads:
     post:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: Parse a free-text RevOps list into opportunities, contacts and CRM deals
       operationId: labs_group03_create_load
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3389,21 +3389,21 @@ paths:
                 detail: Simulated validation error
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List RevOps loads with status and idempotency metadata
       operationId: labs_group03_list_loads
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3505,10 +3505,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/loads/{load_id}/crm-sync:
+  /api/v1/labs/cases/{case_id}/loads/{load_id}/crm-sync:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: Inspect the CRM deals created for one RevOps load
       operationId: labs_group03_get_crm_sync
       parameters:
@@ -3518,17 +3518,17 @@ paths:
         schema:
           type: string
           title: Load Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3569,10 +3569,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/loads/{load_id}:
+  /api/v1/labs/cases/{case_id}/loads/{load_id}:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: Get one RevOps load by id
       operationId: labs_group03_get_load
       parameters:
@@ -3582,17 +3582,17 @@ paths:
         schema:
           type: string
           title: Load Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3633,10 +3633,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/opportunities/{opportunity_id}/validate:
+  /api/v1/labs/cases/{case_id}/opportunities/{opportunity_id}/validate:
     post:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: Re-run deterministic validation for one opportunity
       operationId: labs_group03_validate_opportunity
       parameters:
@@ -3646,17 +3646,17 @@ paths:
         schema:
           type: string
           title: Opportunity Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3703,10 +3703,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/opportunities/{opportunity_id}:
+  /api/v1/labs/cases/{case_id}/opportunities/{opportunity_id}:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: Get one opportunity by id
       operationId: labs_group03_get_opportunity
       parameters:
@@ -3716,17 +3716,17 @@ paths:
         schema:
           type: string
           title: Opportunity Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3767,24 +3767,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/load-logs:
+  /api/v1/labs/cases/{case_id}/load-logs:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List processing logs emitted by RevOps loads
       operationId: labs_group03_list_load_logs
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3884,24 +3884,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/authorized-requesters:
+  /api/v1/labs/cases/{case_id}/authorized-requesters:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List requesters allowed to create RevOps loads
       operationId: labs_group03_list_authorized_requesters
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -3990,24 +3990,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/crm-contacts:
+  /api/v1/labs/cases/{case_id}/crm-contacts:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List CRM contacts created from RevOps loads
       operationId: labs_group03_list_crm_contacts
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4097,24 +4097,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/crm-deals:
+  /api/v1/labs/cases/{case_id}/crm-deals:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List CRM deals created from valid opportunities
       operationId: labs_group03_list_crm_deals
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4216,24 +4216,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/pipeline-maps:
+  /api/v1/labs/cases/{case_id}/pipeline-maps:
     get:
       tags:
-      - Lab - Group 03
+      - Lab - Case 03
       summary: List product-to-pipeline mappings used during CRM sync
       operationId: labs_group03_list_pipeline_maps
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4322,24 +4322,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customer-events:
+  /api/v1/labs/cases/{case_id}/customer-events:
     get:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: List customer events without exposing instructor-only intent labels
       operationId: labs_group04_list_customer_events
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4493,21 +4493,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: Register a new multi-channel customer event intake
       operationId: labs_group04_create_customer_event
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4552,24 +4552,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customer-events/stats:
+  /api/v1/labs/cases/{case_id}/customer-events/stats:
     get:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: Aggregate customer event counts by channel, intent and priority
       operationId: labs_group04_customer_event_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4610,10 +4610,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customer-events/{event_id}/route:
+  /api/v1/labs/cases/{case_id}/customer-events/{event_id}/route:
     post:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: Assign a customer event to an active department
       operationId: labs_group04_route_customer_event
       parameters:
@@ -4623,17 +4623,17 @@ paths:
         schema:
           type: string
           title: Event Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4680,10 +4680,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customer-events/{event_id}/resolve:
+  /api/v1/labs/cases/{case_id}/customer-events/{event_id}/resolve:
     post:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: Resolve a customer event and stamp its deterministic resolution time
       operationId: labs_group04_resolve_customer_event
       parameters:
@@ -4693,17 +4693,17 @@ paths:
         schema:
           type: string
           title: Event Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4750,10 +4750,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customer-events/{event_id}:
+  /api/v1/labs/cases/{case_id}/customer-events/{event_id}:
     get:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: Get one customer event without exposing instructor-only labels
       operationId: labs_group04_get_customer_event
       parameters:
@@ -4763,17 +4763,17 @@ paths:
         schema:
           type: string
           title: Event Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4814,24 +4814,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/departments:
+  /api/v1/labs/cases/{case_id}/departments:
     get:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: List departments available for event routing
       operationId: labs_group04_list_departments
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4920,10 +4920,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/instructor/customer-events/{event_id}:
+  /api/v1/labs/cases/{case_id}/instructor/customer-events/{event_id}:
     get:
       tags:
-      - Lab - Group 04
+      - Lab - Case 04
       summary: 'Instructor only: reveal the hidden intent and confidence for one customer event'
       operationId: labs_group04_instructor_get_customer_event
       parameters:
@@ -4933,17 +4933,17 @@ paths:
         schema:
           type: string
           title: Event Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -4998,24 +4998,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/messages:
+  /api/v1/labs/cases/{case_id}/messages:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List post-sale messages with filters, sorting and pagination
       operationId: labs_group05_list_messages
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5127,21 +5127,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Register an incoming post-sale message
       operationId: labs_group05_create_message
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5186,10 +5186,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/messages/{message_id}/triage:
+  /api/v1/labs/cases/{case_id}/messages/{message_id}/triage:
     post:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Classify a message, assign priority and link an order when identification is available
       operationId: labs_group05_triage_message
       parameters:
@@ -5199,17 +5199,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5256,24 +5256,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/orders/search:
+  /api/v1/labs/cases/{case_id}/orders/search:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Search orders by CPF or phone
       operationId: labs_group05_search_orders
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5353,24 +5353,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/tickets:
+  /api/v1/labs/cases/{case_id}/tickets:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List post-sale tickets
       operationId: labs_group05_list_tickets
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5466,10 +5466,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/tickets/{ticket_id}:
+  /api/v1/labs/cases/{case_id}/tickets/{ticket_id}:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Get one ticket by id
       operationId: labs_group05_get_ticket
       parameters:
@@ -5479,17 +5479,17 @@ paths:
         schema:
           type: string
           title: Ticket Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5530,10 +5530,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/tickets/{ticket_id}/respond:
+  /api/v1/labs/cases/{case_id}/tickets/{ticket_id}/respond:
     post:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Respond to a ticket using a template with idempotency by ticket and template
       operationId: labs_group05_respond_ticket
       parameters:
@@ -5543,17 +5543,17 @@ paths:
         schema:
           type: string
           title: Ticket Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5602,24 +5602,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/orders:
+  /api/v1/labs/cases/{case_id}/orders:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List e-commerce orders
       operationId: labs_group05_list_orders
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5715,10 +5715,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/orders/{order_id}:
+  /api/v1/labs/cases/{case_id}/orders/{order_id}:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Get one order by id
       operationId: labs_group05_get_order
       parameters:
@@ -5728,17 +5728,17 @@ paths:
         schema:
           type: string
           title: Order Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5779,24 +5779,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/shipments:
+  /api/v1/labs/cases/{case_id}/shipments:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List shipment records
       operationId: labs_group05_list_shipments
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -5900,24 +5900,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/customers:
+  /api/v1/labs/cases/{case_id}/customers:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List customers involved in post-sale messages and orders
       operationId: labs_group05_list_customers
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6021,24 +6021,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/response-templates:
+  /api/v1/labs/cases/{case_id}/response-templates:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: List response templates available for the triage workflow
       operationId: labs_group05_list_response_templates
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6134,15 +6134,15 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/stats:
+  /api/v1/labs/cases/{case_id}/stats:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: Aggregate post-sale metrics by intention, priority and ticket status
       operationId: labs_group05_stats
       parameters:
       - name: group_id
-        in: path
+        in: query
         required: true
         schema:
           type: string
@@ -6187,10 +6187,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/instructor/messages/{message_id}:
+  /api/v1/labs/cases/{case_id}/instructor/messages/{message_id}:
     get:
       tags:
-      - Lab - Group 05
+      - Lab - Case 05
       summary: 'Instructor only: get one message including its hidden intention label'
       operationId: labs_group05_instructor_get_message
       parameters:
@@ -6200,17 +6200,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6265,24 +6265,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/email-requests:
+  /api/v1/labs/cases/{case_id}/email-requests:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List purchase request e-mails
       operationId: labs_group06_list_email_requests
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6378,21 +6378,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Register a purchase request e-mail when the body contains extractable data
       operationId: labs_group06_create_email_request
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6437,10 +6437,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/email-requests/{request_id}:
+  /api/v1/labs/cases/{case_id}/email-requests/{request_id}:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Get one purchase request e-mail
       operationId: labs_group06_get_email_request
       parameters:
@@ -6450,17 +6450,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6501,10 +6501,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/email-requests/{request_id}/extract:
+  /api/v1/labs/cases/{case_id}/email-requests/{request_id}/extract:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Extract a purchase request from a purchase e-mail using deterministic parsing
       operationId: labs_group06_extract_email_request
       parameters:
@@ -6514,17 +6514,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6565,24 +6565,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-requests:
+  /api/v1/labs/cases/{case_id}/purchase-requests:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List extracted purchase requests
       operationId: labs_group06_list_purchase_requests
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6684,10 +6684,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-requests/{request_id}/check-budget:
+  /api/v1/labs/cases/{case_id}/purchase-requests/{request_id}/check-budget:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Check whether the budget can fund the extracted purchase request
       operationId: labs_group06_check_budget
       parameters:
@@ -6697,17 +6697,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6748,10 +6748,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-requests/{request_id}/purchase-order:
+  /api/v1/labs/cases/{case_id}/purchase-requests/{request_id}/purchase-order:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Create a purchase order when the budget has enough saldo
       operationId: labs_group06_create_purchase_order
       parameters:
@@ -6761,17 +6761,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6814,24 +6814,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders:
+  /api/v1/labs/cases/{case_id}/purchase-orders:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List purchase orders
       operationId: labs_group06_list_purchase_orders
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6933,10 +6933,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}:
+  /api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Get one purchase order by number
       operationId: labs_group06_get_purchase_order
       parameters:
@@ -6946,17 +6946,17 @@ paths:
         schema:
           type: string
           title: Purchase Order Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -6997,10 +6997,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/submit:
+  /api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/submit:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Submit a draft purchase order to the approval workflow
       operationId: labs_group06_submit_purchase_order
       parameters:
@@ -7010,17 +7010,17 @@ paths:
         schema:
           type: string
           title: Purchase Order Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7063,10 +7063,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/approve:
+  /api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/approve:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Approve a purchase order stage by stage
       operationId: labs_group06_approve_purchase_order
       parameters:
@@ -7076,17 +7076,17 @@ paths:
         schema:
           type: string
           title: Purchase Order Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7135,10 +7135,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/reject:
+  /api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/reject:
     post:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Reject a purchase order and release the committed budget
       operationId: labs_group06_reject_purchase_order
       parameters:
@@ -7148,17 +7148,17 @@ paths:
         schema:
           type: string
           title: Purchase Order Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7207,10 +7207,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/status:
+  /api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/status:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Get a purchase order workflow summary
       operationId: labs_group06_purchase_order_status
       parameters:
@@ -7220,17 +7220,17 @@ paths:
         schema:
           type: string
           title: Purchase Order Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7271,24 +7271,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/vendors:
+  /api/v1/labs/cases/{case_id}/vendors:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List registered vendors
       operationId: labs_group06_list_vendors
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7382,24 +7382,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/budgets:
+  /api/v1/labs/cases/{case_id}/budgets:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List CAPEX budgets
       operationId: labs_group06_list_budgets
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7485,10 +7485,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/budgets/{capex_number}:
+  /api/v1/labs/cases/{case_id}/budgets/{capex_number}:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: Get one CAPEX budget including saldo and committed amount
       operationId: labs_group06_get_budget
       parameters:
@@ -7498,17 +7498,17 @@ paths:
         schema:
           type: string
           title: Capex Number
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7549,24 +7549,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/approvals:
+  /api/v1/labs/cases/{case_id}/approvals:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List approval decisions
       operationId: labs_group06_list_approvals
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7660,24 +7660,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/notifications:
+  /api/v1/labs/cases/{case_id}/notifications:
     get:
       tags:
-      - Lab - Group 06
+      - Lab - Case 06
       summary: List approval workflow notifications
       operationId: labs_group06_list_notifications
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7771,24 +7771,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables:
+  /api/v1/labs/cases/{case_id}/receivables:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: List receivables with status, aging and customer filters
       operationId: labs_group07_list_receivables
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -7905,24 +7905,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/configs:
+  /api/v1/labs/cases/{case_id}/configs:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: List collection configuration rules
       operationId: labs_group07_list_configs
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8016,15 +8016,15 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/history:
+  /api/v1/labs/cases/{case_id}/history:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: List collection history events
       operationId: labs_group07_list_history
       parameters:
       - name: group_id
-        in: path
+        in: query
         required: true
         schema:
           type: string
@@ -8068,9 +8068,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Group 08 filter by unlock request id.
+          description: Case 08 filter by unlock request id.
           title: Request Id
-        description: Group 08 filter by unlock request id.
+        description: Case 08 filter by unlock request id.
       - name: acao
         in: query
         required: false
@@ -8078,9 +8078,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Group 08 filter by workflow action.
+          description: Case 08 filter by workflow action.
           title: Acao
-        description: Group 08 filter by workflow action.
+        description: Case 08 filter by workflow action.
       - name: sort
         in: query
         required: false
@@ -8142,24 +8142,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/aging:
+  /api/v1/labs/cases/{case_id}/receivables/aging:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Compute the aging report in SQL buckets
       operationId: labs_group07_receivables_aging
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8200,10 +8200,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/{receivable_id}:
+  /api/v1/labs/cases/{case_id}/receivables/{receivable_id}:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Get one receivable by id
       operationId: labs_group07_get_receivable
       parameters:
@@ -8213,17 +8213,17 @@ paths:
         schema:
           type: string
           title: Receivable Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8264,10 +8264,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/{receivable_id}/collection-decision:
+  /api/v1/labs/cases/{case_id}/receivables/{receivable_id}/collection-decision:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Show which collection action applies and the history so far
       operationId: labs_group07_collection_decision
       parameters:
@@ -8277,17 +8277,17 @@ paths:
         schema:
           type: string
           title: Receivable Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8328,10 +8328,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/{receivable_id}/send-collection:
+  /api/v1/labs/cases/{case_id}/receivables/{receivable_id}/send-collection:
     post:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Send or register the applicable collection action with same-day idempotency
       operationId: labs_group07_send_collection
       parameters:
@@ -8341,17 +8341,17 @@ paths:
         schema:
           type: string
           title: Receivable Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8392,24 +8392,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/bulk-send:
+  /api/v1/labs/cases/{case_id}/receivables/bulk-send:
     post:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Process a bulk collection batch by aging bucket with partial failure reporting
       operationId: labs_group07_bulk_send
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8454,10 +8454,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/receivables/{receivable_id}/write-off:
+  /api/v1/labs/cases/{case_id}/receivables/{receivable_id}/write-off:
     post:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Write off a receivable by moving it to CANCELADO
       operationId: labs_group07_write_off
       parameters:
@@ -8467,17 +8467,17 @@ paths:
         schema:
           type: string
           title: Receivable Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8524,24 +8524,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/process-retry:
+  /api/v1/labs/cases/{case_id}/process-retry:
     post:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: Retry failed collection history rows idempotently
       operationId: labs_group07_process_retry
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8582,10 +8582,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/instructor/receivables/{receivable_id}:
+  /api/v1/labs/cases/{case_id}/instructor/receivables/{receivable_id}:
     get:
       tags:
-      - Lab - Group 07
+      - Lab - Case 07
       summary: 'Instructor only: get one receivable including the hidden send decision'
       operationId: labs_group07_instructor_get_receivable
       parameters:
@@ -8595,17 +8595,17 @@ paths:
         schema:
           type: string
           title: Receivable Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8660,24 +8660,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests:
+  /api/v1/labs/cases/{case_id}/unlock-requests:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: List unlock requests
       operationId: labs_group08_list_unlock_requests
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8781,21 +8781,21 @@ paths:
                 detail: Simulated validation error
     post:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Register an unlock-on-trust request
       operationId: labs_group08_create_unlock_request
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8842,10 +8842,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests/{request_id}:
+  /api/v1/labs/cases/{case_id}/unlock-requests/{request_id}:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Get one unlock request by id
       operationId: labs_group08_get_unlock_request
       parameters:
@@ -8855,17 +8855,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8906,10 +8906,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/credit-check:
+  /api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/credit-check:
     post:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Run a deterministic mock credit consultation for the request
       operationId: labs_group08_credit_check
       parameters:
@@ -8919,17 +8919,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -8970,10 +8970,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/promise:
+  /api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/promise:
     post:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Register a promise-to-pay date for an unlock request
       operationId: labs_group08_register_promise
       parameters:
@@ -8983,17 +8983,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9040,10 +9040,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/decide:
+  /api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/decide:
     post:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Apply the deterministic unlock decision rule and persist the decision
       operationId: labs_group08_decide_unlock_request
       parameters:
@@ -9053,17 +9053,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9112,10 +9112,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/provision:
+  /api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/provision:
     post:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Execute the mock provisioning step when the request was released
       operationId: labs_group08_provision_unlock
       parameters:
@@ -9125,17 +9125,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9188,24 +9188,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/contracts:
+  /api/v1/labs/cases/{case_id}/contracts:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: List customer contracts
       operationId: labs_group08_list_contracts
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9291,10 +9291,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/contracts/{customer_id}/summary:
+  /api/v1/labs/cases/{case_id}/contracts/{customer_id}/summary:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Return the contract, invoices and latest credit check rollup
       operationId: labs_group08_contract_summary
       parameters:
@@ -9304,17 +9304,17 @@ paths:
         schema:
           type: string
           title: Customer Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9355,24 +9355,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/invoices:
+  /api/v1/labs/cases/{case_id}/invoices:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: List invoices linked to customer contracts
       operationId: labs_group08_list_invoices
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9466,24 +9466,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/credit-checks:
+  /api/v1/labs/cases/{case_id}/credit-checks:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: List mock credit checks
       operationId: labs_group08_list_credit_checks
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9577,24 +9577,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-history:
+  /api/v1/labs/cases/{case_id}/unlock-history:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: List unlock workflow history
       operationId: labs_group08_list_history
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9688,24 +9688,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/unlock-stats:
+  /api/v1/labs/cases/{case_id}/unlock-stats:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: Aggregate unlock requests by status and unlock decisions by type
       operationId: labs_group08_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9744,10 +9744,10 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/instructor/unlock-requests/{request_id}:
+  /api/v1/labs/cases/{case_id}/instructor/unlock-requests/{request_id}:
     get:
       tags:
-      - Lab - Group 08
+      - Lab - Case 08
       summary: 'Instructor only: get one unlock request including the hidden expected decision'
       operationId: labs_group08_instructor_get_unlock_request
       parameters:
@@ -9757,17 +9757,17 @@ paths:
         schema:
           type: string
           title: Request Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9822,24 +9822,24 @@ paths:
             application/json:
               example:
                 detail: Simulated validation error
-  /api/v1/labs/groups/{group_id}/candidates:
+  /api/v1/labs/cases/{case_id}/candidates:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List HR onboarding candidates
       operationId: labs_group09_list_candidates
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -9950,21 +9950,21 @@ paths:
           description: Invalid scenario
     post:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Create a candidate intake record
       operationId: labs_group09_create_candidate
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10005,10 +10005,10 @@ paths:
                 $ref: '#/components/schemas/CandidateResponse'
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/candidates/{candidate_id}:
+  /api/v1/labs/cases/{case_id}/candidates/{candidate_id}:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Get one candidate
       operationId: labs_group09_get_candidate
       parameters:
@@ -10018,17 +10018,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10065,24 +10065,24 @@ paths:
           description: Candidate not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/onboardings:
+  /api/v1/labs/cases/{case_id}/onboardings:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List onboarding records
       operationId: labs_group09_list_onboardings
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10167,24 +10167,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/access-matrix:
+  /api/v1/labs/cases/{case_id}/access-matrix:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List access matrix rows
       operationId: labs_group09_list_access_matrix
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10277,24 +10277,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/equipment:
+  /api/v1/labs/cases/{case_id}/equipment:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List requested equipment
       operationId: labs_group09_list_equipment
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10387,24 +10387,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/security-approvals:
+  /api/v1/labs/cases/{case_id}/security-approvals:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List security approval rows
       operationId: labs_group09_list_security_approvals
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10497,24 +10497,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/tasks:
+  /api/v1/labs/cases/{case_id}/tasks:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: List onboarding tasks
       operationId: labs_group09_list_tasks
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10607,10 +10607,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/candidates/{candidate_id}/security-approvals:
+  /api/v1/labs/cases/{case_id}/candidates/{candidate_id}/security-approvals:
     post:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Record a security verification
       operationId: labs_group09_create_security_approval
       parameters:
@@ -10620,17 +10620,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10673,10 +10673,10 @@ paths:
           description: Candidate not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/candidates/{candidate_id}/equipment:
+  /api/v1/labs/cases/{case_id}/candidates/{candidate_id}/equipment:
     post:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Request equipment for a candidate
       operationId: labs_group09_create_equipment_request
       parameters:
@@ -10686,17 +10686,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10739,10 +10739,10 @@ paths:
           description: Candidate not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/equipment/{equipment_id}/issue:
+  /api/v1/labs/cases/{case_id}/equipment/{equipment_id}/issue:
     post:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Issue a requested equipment item
       operationId: labs_group09_issue_equipment
       parameters:
@@ -10752,17 +10752,17 @@ paths:
         schema:
           type: string
           title: Equipment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10801,10 +10801,10 @@ paths:
           description: Security not cleared
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/candidates/{candidate_id}/access-matrix:
+  /api/v1/labs/cases/{case_id}/candidates/{candidate_id}/access-matrix:
     post:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Grant access to a candidate
       operationId: labs_group09_create_access_matrix
       parameters:
@@ -10814,17 +10814,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10869,10 +10869,10 @@ paths:
           description: Missing approval
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/candidates/{candidate_id}/onboarding-status:
+  /api/v1/labs/cases/{case_id}/candidates/{candidate_id}/onboarding-status:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Get rollup onboarding status for one candidate
       operationId: labs_group09_get_onboarding_status
       parameters:
@@ -10882,17 +10882,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -10929,10 +10929,10 @@ paths:
           description: Candidate not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/instructor/candidates/{candidate_id}:
+  /api/v1/labs/cases/{case_id}/instructor/candidates/{candidate_id}:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: 'Instructor only: get candidate ground truth'
       operationId: labs_group09_instructor_get_candidate
       parameters:
@@ -10942,17 +10942,17 @@ paths:
         schema:
           type: string
           title: Candidate Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11003,24 +11003,24 @@ paths:
           description: Candidate not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/onboarding-stats:
+  /api/v1/labs/cases/{case_id}/onboarding-stats:
     get:
       tags:
-      - Lab - Group 09
+      - Lab - Case 09
       summary: Get onboarding aggregates
       operationId: labs_group09_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11057,24 +11057,24 @@ paths:
                 title: Response Labs Group09 Stats
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/patient-messages:
+  /api/v1/labs/cases/{case_id}/patient-messages:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List patient messages
       operationId: labs_group10_list_messages
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11177,21 +11177,21 @@ paths:
           description: Invalid scenario
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Ingest a WhatsApp message
       operationId: labs_group10_create_message
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11236,10 +11236,10 @@ paths:
           description: Duplicate wa_id
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/patient-messages/{message_id}:
+  /api/v1/labs/cases/{case_id}/patient-messages/{message_id}:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Get one message
       operationId: labs_group10_get_message
       parameters:
@@ -11249,17 +11249,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11296,24 +11296,24 @@ paths:
           description: Message not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/appointments:
+  /api/v1/labs/cases/{case_id}/appointments:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List clinic appointments
       operationId: labs_group10_list_appointments
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11432,10 +11432,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/appointments/{appointment_id}:
+  /api/v1/labs/cases/{case_id}/appointments/{appointment_id}:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Get one appointment
       operationId: labs_group10_get_appointment
       parameters:
@@ -11445,17 +11445,17 @@ paths:
         schema:
           type: string
           title: Appointment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11492,24 +11492,24 @@ paths:
           description: Appointment not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/professionals:
+  /api/v1/labs/cases/{case_id}/professionals:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List healthcare professionals
       operationId: labs_group10_list_professionals
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11594,24 +11594,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/slots:
+  /api/v1/labs/cases/{case_id}/slots:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List appointment slots
       operationId: labs_group10_list_slots
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11713,24 +11713,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/waitlist:
+  /api/v1/labs/cases/{case_id}/waitlist:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List waitlist entries
       operationId: labs_group10_list_waitlist
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11825,21 +11825,21 @@ paths:
           description: Invalid scenario
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Join the waitlist
       operationId: labs_group10_create_waitlist
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11882,24 +11882,24 @@ paths:
           description: Patient not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/workflow-logs:
+  /api/v1/labs/cases/{case_id}/workflow-logs:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: List workflow logs
       operationId: labs_group10_list_workflow_logs
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -11992,10 +11992,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/patient-messages/{message_id}/classify:
+  /api/v1/labs/cases/{case_id}/patient-messages/{message_id}/classify:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Classify or review one message
       operationId: labs_group10_classify_message
       parameters:
@@ -12005,17 +12005,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12058,10 +12058,10 @@ paths:
           description: Message not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/patient-messages/{message_id}/apply:
+  /api/v1/labs/cases/{case_id}/patient-messages/{message_id}/apply:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Apply message intent to the linked appointment
       operationId: labs_group10_apply_message
       parameters:
@@ -12071,17 +12071,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12120,10 +12120,10 @@ paths:
           description: Human review required or no free slot
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/patient-messages/{message_id}/history:
+  /api/v1/labs/cases/{case_id}/patient-messages/{message_id}/history:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Get workflow history for one message
       operationId: labs_group10_message_history
       parameters:
@@ -12133,17 +12133,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12182,10 +12182,10 @@ paths:
           description: Message not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/appointments/{appointment_id}/confirm:
+  /api/v1/labs/cases/{case_id}/appointments/{appointment_id}/confirm:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Confirm an appointment
       operationId: labs_group10_confirm_appointment
       parameters:
@@ -12195,17 +12195,17 @@ paths:
         schema:
           type: string
           title: Appointment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12242,10 +12242,10 @@ paths:
           description: Appointment not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/appointments/{appointment_id}/cancel:
+  /api/v1/labs/cases/{case_id}/appointments/{appointment_id}/cancel:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Cancel an appointment
       operationId: labs_group10_cancel_appointment
       parameters:
@@ -12255,17 +12255,17 @@ paths:
         schema:
           type: string
           title: Appointment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12302,10 +12302,10 @@ paths:
           description: Appointment not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/appointments/{appointment_id}/reschedule:
+  /api/v1/labs/cases/{case_id}/appointments/{appointment_id}/reschedule:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Reschedule an appointment
       operationId: labs_group10_reschedule_appointment
       parameters:
@@ -12315,17 +12315,17 @@ paths:
         schema:
           type: string
           title: Appointment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12364,10 +12364,10 @@ paths:
           description: No free slot available
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/waitlist/{waitlist_id}/offer:
+  /api/v1/labs/cases/{case_id}/waitlist/{waitlist_id}/offer:
     post:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Offer a free slot to a waitlist entry
       operationId: labs_group10_offer_waitlist
       parameters:
@@ -12377,17 +12377,17 @@ paths:
         schema:
           type: string
           title: Waitlist Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12426,10 +12426,10 @@ paths:
           description: No free slot available
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/instructor/patient-messages/{message_id}:
+  /api/v1/labs/cases/{case_id}/instructor/patient-messages/{message_id}:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: 'Instructor only: get hidden message classification fields'
       operationId: labs_group10_instructor_get_message
       parameters:
@@ -12439,17 +12439,17 @@ paths:
         schema:
           type: string
           title: Message Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12500,24 +12500,24 @@ paths:
           description: Message not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/clinic-stats:
+  /api/v1/labs/cases/{case_id}/clinic-stats:
     get:
       tags:
-      - Lab - Group 10
+      - Lab - Case 10
       summary: Get clinic aggregates
       operationId: labs_group10_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12554,24 +12554,24 @@ paths:
                 title: Response Labs Group10 Stats
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/emails:
+  /api/v1/labs/cases/{case_id}/emails:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: List incoming emails
       operationId: labs_group11_list_emails
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12666,21 +12666,21 @@ paths:
           description: Invalid scenario
     post:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Intake one email
       operationId: labs_group11_create_email
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12721,10 +12721,10 @@ paths:
                 $ref: '#/components/schemas/IncomingEmailResponse'
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/emails/{email_id}:
+  /api/v1/labs/cases/{case_id}/emails/{email_id}:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Get one incoming email
       operationId: labs_group11_get_email
       parameters:
@@ -12734,17 +12734,17 @@ paths:
         schema:
           type: string
           title: Email Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12781,24 +12781,24 @@ paths:
           description: Email not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/evidence:
+  /api/v1/labs/cases/{case_id}/evidence:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: List restore evidence
       operationId: labs_group11_list_evidence
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12907,10 +12907,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/evidence/{evidence_id}:
+  /api/v1/labs/cases/{case_id}/evidence/{evidence_id}:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Get one evidence
       operationId: labs_group11_get_evidence
       parameters:
@@ -12920,17 +12920,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -12967,24 +12967,24 @@ paths:
           description: Evidence not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/registry:
+  /api/v1/labs/cases/{case_id}/registry:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: List evidence registry rows
       operationId: labs_group11_list_registry
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13069,24 +13069,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/action-plans:
+  /api/v1/labs/cases/{case_id}/action-plans:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: List action plans
       operationId: labs_group11_list_action_plans
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13179,10 +13179,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/emails/{email_id}/evidence:
+  /api/v1/labs/cases/{case_id}/emails/{email_id}/evidence:
     post:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Attach evidence to one email
       operationId: labs_group11_create_evidence
       parameters:
@@ -13192,17 +13192,17 @@ paths:
         schema:
           type: string
           title: Email Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13245,10 +13245,10 @@ paths:
           description: Email not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/evidence/{evidence_id}/analysis:
+  /api/v1/labs/cases/{case_id}/evidence/{evidence_id}/analysis:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Get deterministic divergence analysis
       operationId: labs_group11_evidence_analysis
       parameters:
@@ -13258,17 +13258,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13305,10 +13305,10 @@ paths:
           description: Evidence not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/evidence/{evidence_id}/review:
+  /api/v1/labs/cases/{case_id}/evidence/{evidence_id}/review:
     post:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Record the registry review of one evidence
       operationId: labs_group11_review_evidence
       parameters:
@@ -13318,17 +13318,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13371,10 +13371,10 @@ paths:
           description: Evidence not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/evidence/{evidence_id}/action-plans:
+  /api/v1/labs/cases/{case_id}/evidence/{evidence_id}/action-plans:
     post:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Create an action plan for one evidence
       operationId: labs_group11_create_action_plan
       parameters:
@@ -13384,17 +13384,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13437,10 +13437,10 @@ paths:
           description: Evidence not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/action-plans/{action_plan_id}/complete:
+  /api/v1/labs/cases/{case_id}/action-plans/{action_plan_id}/complete:
     post:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Complete an action plan
       operationId: labs_group11_complete_action_plan
       parameters:
@@ -13450,17 +13450,17 @@ paths:
         schema:
           type: string
           title: Action Plan Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13503,10 +13503,10 @@ paths:
           description: Action plan not found
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/evidence/{evidence_id}/pdf:
+  /api/v1/labs/cases/{case_id}/evidence/{evidence_id}/pdf:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Download one deterministic evidence PDF
       operationId: labs_group11_evidence_pdf
       parameters:
@@ -13516,17 +13516,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13562,10 +13562,10 @@ paths:
           description: Evidence not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/instructor/evidence/{evidence_id}:
+  /api/v1/labs/cases/{case_id}/instructor/evidence/{evidence_id}:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: 'Instructor only: reveal evidence ground truth'
       operationId: labs_group11_instructor_get_evidence
       parameters:
@@ -13575,17 +13575,17 @@ paths:
         schema:
           type: string
           title: Evidence Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13636,24 +13636,24 @@ paths:
           description: Evidence not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/evidence-stats:
+  /api/v1/labs/cases/{case_id}/evidence-stats:
     get:
       tags:
-      - Lab - Group 11
+      - Lab - Case 11
       summary: Get evidence aggregates
       operationId: labs_group11_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13690,24 +13690,24 @@ paths:
                 title: Response Labs Group11 Stats
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions:
+  /api/v1/labs/cases/{case_id}/submissions:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List ML handover submissions
       operationId: labs_group12_list_submissions
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13834,21 +13834,21 @@ paths:
           description: Invalid scenario
     post:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Create a submission with deterministic artifacts
       operationId: labs_group12_create_submission
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13891,10 +13891,10 @@ paths:
           description: Duplicate modelo_id
         '422':
           description: Validation error
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Get one submission
       operationId: labs_group12_get_submission
       parameters:
@@ -13904,17 +13904,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -13951,24 +13951,24 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/artifacts:
+  /api/v1/labs/cases/{case_id}/artifacts:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List model artifacts
       operationId: labs_group12_list_artifacts
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14053,24 +14053,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/metrics:
+  /api/v1/labs/cases/{case_id}/metrics:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List metric rows
       operationId: labs_group12_list_metrics
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14155,24 +14155,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/feature-schema:
+  /api/v1/labs/cases/{case_id}/feature-schema:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List feature schema rows
       operationId: labs_group12_list_feature_schema
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14257,24 +14257,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/model-cards:
+  /api/v1/labs/cases/{case_id}/model-cards:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List model cards
       operationId: labs_group12_list_model_cards
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14359,24 +14359,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/validation-results:
+  /api/v1/labs/cases/{case_id}/validation-results:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List validation results
       operationId: labs_group12_list_validation_results
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14469,24 +14469,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/deployments:
+  /api/v1/labs/cases/{case_id}/deployments:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List deployments
       operationId: labs_group12_list_deployments
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14579,24 +14579,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/jira-tickets:
+  /api/v1/labs/cases/{case_id}/jira-tickets:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List Jira tickets
       operationId: labs_group12_list_jira_tickets
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14681,24 +14681,24 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/model-notifications:
+  /api/v1/labs/cases/{case_id}/model-notifications:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: List model notifications
       operationId: labs_group12_list_notifications
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14783,10 +14783,10 @@ paths:
           description: Invalid sort field
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/validate:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/validate:
     post:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Run all deterministic validation checks
       operationId: labs_group12_validate_submission
       parameters:
@@ -14796,17 +14796,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14843,10 +14843,10 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/validation-summary:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/validation-summary:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Get validation summary
       operationId: labs_group12_validation_summary
       parameters:
@@ -14856,17 +14856,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14903,10 +14903,10 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/approve:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/approve:
     post:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Approve a submission when validations pass
       operationId: labs_group12_approve_submission
       parameters:
@@ -14916,17 +14916,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -14965,10 +14965,10 @@ paths:
           description: Validation failures
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/deploy:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/deploy:
     post:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Deploy an approved submission
       operationId: labs_group12_deploy_submission
       parameters:
@@ -14978,17 +14978,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15027,10 +15027,10 @@ paths:
           description: Validation or approval gate failed
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/deployments/{deployment_id}/rollback:
+  /api/v1/labs/cases/{case_id}/deployments/{deployment_id}/rollback:
     post:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Rollback a deployment
       operationId: labs_group12_rollback_deployment
       parameters:
@@ -15040,17 +15040,17 @@ paths:
         schema:
           type: string
           title: Deployment Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15087,10 +15087,10 @@ paths:
           description: Deployment not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/artifacts/{artifact_id}/download:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/artifacts/{artifact_id}/download:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Download a deterministic binary artifact
       operationId: labs_group12_download_artifact
       parameters:
@@ -15106,17 +15106,17 @@ paths:
         schema:
           type: string
           title: Artifact Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15152,10 +15152,10 @@ paths:
           description: Submission or artifact not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/model-card:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/model-card:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Download the deterministic model card markdown
       operationId: labs_group12_download_model_card
       parameters:
@@ -15165,17 +15165,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15211,10 +15211,10 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/feature-schema:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/feature-schema:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Download the deterministic feature schema YAML
       operationId: labs_group12_download_feature_schema
       parameters:
@@ -15224,17 +15224,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15270,10 +15270,10 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/submissions/{submission_id}/metrics:
+  /api/v1/labs/cases/{case_id}/submissions/{submission_id}/metrics:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Download the deterministic metrics JSON
       operationId: labs_group12_download_metrics
       parameters:
@@ -15283,17 +15283,17 @@ paths:
         schema:
           type: string
           title: Submission Id
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15329,24 +15329,24 @@ paths:
           description: Submission not found
         '422':
           description: Invalid scenario
-  /api/v1/labs/groups/{group_id}/model-stats:
+  /api/v1/labs/cases/{case_id}/model-stats:
     get:
       tags:
-      - Lab - Group 12
+      - Lab - Case 12
       summary: Get model handover aggregates
       operationId: labs_group12_stats
       parameters:
-      - name: group_id
+      - name: case_id
         in: path
         required: true
         schema:
           type: string
-          description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
           examples:
           - '01'
-          - group-01
-          title: Group Id
-        description: Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.
+          - case-01
+          title: Case Id
+        description: Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.
       - name: scenario
         in: query
         required: false
@@ -15724,9 +15724,9 @@ components:
           - type: string
           - type: 'null'
           title: Decided By
-        lab_group:
+        lab_case:
           type: string
-          title: Lab Group
+          title: Lab Case
         created_at:
           type: string
           format: date-time
@@ -15746,7 +15746,7 @@ components:
       - amount
       - reason
       - status
-      - lab_group
+      - lab_case
       - created_at
       title: ApprovalDetail
     AvailabilityResponse:
@@ -16916,10 +16916,10 @@ components:
           type: string
           title: Event Type
           description: Event classification or verb describing the action.
-        lab_group:
+        lab_case:
           type: string
-          title: Lab Group
-          description: Lab group identifier captured from the X-Lab-Group header.
+          title: Lab Case
+          description: Lab case identifier captured from the X-Lab-Group header.
         customer_id:
           anyOf:
           - type: string
@@ -16947,7 +16947,7 @@ components:
       required:
       - event_id
       - event_type
-      - lab_group
+      - lab_case
       - timestamp
       - resource_type
       - resource_id
@@ -17305,9 +17305,9 @@ components:
       title: IngestionFileResponse
     IntegrityReport:
       properties:
-        group_id:
+        case_id:
           type: string
-          title: Group Id
+          title: Case Id
         seeded:
           type: boolean
           title: Seeded
@@ -17324,7 +17324,7 @@ components:
           title: Healthy
       type: object
       required:
-      - group_id
+      - case_id
       - seeded
       - checked_relations
       - violations
@@ -17375,9 +17375,9 @@ components:
         source:
           type: string
           title: Source
-        lab_group:
+        lab_case:
           type: string
-          title: Lab Group
+          title: Lab Case
         created_at:
           type: string
           format: date-time
@@ -17390,7 +17390,7 @@ components:
       - message
       - response
       - source
-      - lab_group
+      - lab_case
       - created_at
       title: InteractionDetail
     InteractionResponse:
@@ -17465,10 +17465,10 @@ components:
       title: InvoiceResponse
     LabGroupSummary:
       properties:
-        group_id:
+        case_id:
           type: string
-          title: Group Id
-          description: Two-digit group identifier, e.g. 01.
+          title: Case Id
+          description: Two-digit lab case identifier, e.g. 01.
         slug:
           type: string
           title: Slug
@@ -17502,7 +17502,7 @@ components:
           title: Seeded
       type: object
       required:
-      - group_id
+      - case_id
       - slug
       - title
       - summary
@@ -17515,30 +17515,30 @@ components:
       title: LabGroupSummary
     LabGroupsResponse:
       properties:
-        total_groups:
+        total_cases:
           type: integer
-          title: Total Groups
-        min_records_per_group:
+          title: Total Cases
+        min_records_per_case:
           type: integer
-          title: Min Records Per Group
+          title: Min Records Per Case
         seed:
           type: integer
           title: Seed
         reference_date:
           type: string
           title: Reference Date
-        groups:
+        cases:
           items:
             $ref: '#/components/schemas/LabGroupSummary'
           type: array
-          title: Groups
+          title: Cases
       type: object
       required:
-      - total_groups
-      - min_records_per_group
+      - total_cases
+      - min_records_per_case
       - seed
       - reference_date
-      - groups
+      - cases
       title: LabGroupsResponse
     LeadAssign:
       properties:
@@ -19286,9 +19286,9 @@ components:
       title: RefundResponse
     RelationViolation:
       properties:
-        group_id:
+        case_id:
           type: string
-          title: Group Id
+          title: Case Id
         child_model:
           type: string
           title: Child Model
@@ -19311,7 +19311,7 @@ components:
           title: Samples
       type: object
       required:
-      - group_id
+      - case_id
       - child_model
       - child_field
       - parent_model
@@ -19321,6 +19321,17 @@ components:
       title: RelationViolation
     ResetRequest:
       properties:
+        cases:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Cases
+          description: Case numbers to reset. Omit or send null to reset every case.
+          examples:
+          - - 1
+            - 2
         groups:
           anyOf:
           - items:
@@ -19328,28 +19339,28 @@ components:
             type: array
           - type: 'null'
           title: Groups
-          description: Group numbers to reset. Omit or send null to reset every group.
+          description: Deprecated alias for cases.
           examples:
           - - 1
             - 2
       type: object
       title: ResetRequest
       examples:
-      - groups:
+      - cases:
         - 1
       - {}
     ResetResult:
       properties:
-        reset_groups:
+        reset_cases:
           items:
             type: string
           type: array
-          title: Reset Groups
-        skipped_groups:
+          title: Reset Cases
+        skipped_cases:
           additionalProperties:
             type: string
           type: object
-          title: Skipped Groups
+          title: Skipped Cases
         record_counts:
           additionalProperties:
             type: integer
@@ -19360,7 +19371,7 @@ components:
           title: Elapsed Ms
       type: object
       required:
-      - reset_groups
+      - reset_cases
       - record_counts
       - elapsed_ms
       title: ResetResult
@@ -19783,9 +19794,9 @@ components:
         priority:
           type: string
           title: Priority
-        lab_group:
+        lab_case:
           type: string
-          title: Lab Group
+          title: Lab Case
         created_at:
           type: string
           format: date-time
@@ -19806,7 +19817,7 @@ components:
       - description
       - status
       - priority
-      - lab_group
+      - lab_case
       - created_at
       title: SupportCaseDetail
     SupportCaseResponse:

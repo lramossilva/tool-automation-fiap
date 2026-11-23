@@ -45,7 +45,7 @@ from ....services.audit_service import create_event
 router = APIRouter()
 
 PREFIX = LABS_GROUP_PATH
-TAG = "Lab - Group 10"
+TAG = "Lab - Case 10"
 Group10 = Depends(require_group(10))
 
 

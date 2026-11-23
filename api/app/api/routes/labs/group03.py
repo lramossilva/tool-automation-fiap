@@ -55,7 +55,7 @@ from ....services.audit_service import create_event
 router = APIRouter()
 
 PREFIX = LABS_GROUP_PATH
-TAG = "Lab - Group 03"
+TAG = "Lab - Case 03"
 Group03 = Depends(require_group(3))
 IdempotencyKey = Header(
     default=None,

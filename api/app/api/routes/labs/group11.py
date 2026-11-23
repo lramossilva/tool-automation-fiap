@@ -43,7 +43,7 @@ from ....services.audit_service import create_event
 router = APIRouter()
 
 PREFIX = LABS_GROUP_PATH
-TAG = "Lab - Group 11"
+TAG = "Lab - Case 11"
 Group11 = Depends(require_group(11))
 EXPECTED_VERSIONS = {"erp": "2.4.1", "crm": "5.9.0", "dw": "3.2.4", "billing": "1.18.7"}
 

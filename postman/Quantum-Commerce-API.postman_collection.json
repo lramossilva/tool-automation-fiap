@@ -6815,12 +6815,12 @@
           {
            "key": "request_id",
            "value": "",
-           "description": "Group 08 filter by unlock request id."
+           "description": "Case 08 filter by unlock request id."
           },
           {
            "key": "acao",
            "value": "",
-           "description": "Group 08 filter by workflow action."
+           "description": "Case 08 filter by workflow action."
           },
           {
            "key": "sort",

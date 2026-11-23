@@ -18,6 +18,7 @@ def test_lab_cases_api_uses_case_path_and_case_fields():
     with TestClient(app) as client:
         cases_response = client.get("/api/v1/labs/cases")
         meta_response = client.get("/api/v1/labs/meta")
+        openapi_response = client.get("/openapi.json")
 
     assert cases_response.status_code == 200
     cases = cases_response.json()
@@ -29,6 +30,18 @@ def test_lab_cases_api_uses_case_path_and_case_fields():
     meta = meta_response.json()
     assert "available_cases" in meta
     assert "available_groups" not in meta
+
+    assert openapi_response.status_code == 200
+    openapi = openapi_response.json()
+    operation_tags = {
+        tag
+        for operation in openapi["paths"].values()
+        for method in ("get", "post", "put", "patch", "delete")
+        if method in operation
+        for tag in operation[method].get("tags", [])
+    }
+    assert "Lab - Case 01" in operation_tags
+    assert not any(tag.startswith("Lab - Group") for tag in operation_tags)
 
 
 def test_lab_slow_waits_about_one_second_and_returns_seconds_value():

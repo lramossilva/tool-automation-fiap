@@ -46,7 +46,7 @@ from ....services.audit_service import create_event
 router = APIRouter()
 
 PREFIX = LABS_GROUP_PATH
-TAG = "Lab - Group 05"
+TAG = "Lab - Case 05"
 Group05 = Depends(require_group(5))
 
 MESSAGE_SORT_FIELDS = ("created_at", "updated_at", "customer_name", "order_id")
