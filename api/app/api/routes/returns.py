@@ -45,7 +45,7 @@ def _serialize_return_record(return_record: ReturnRecord) -> dict[str, Any]:
         "sku": return_record.sku,
         "reason": return_record.reason,
         "status": return_record.status,
-        "lab_group": return_record.lab_group,
+        "lab_case": return_record.lab_group,
         "created_at": return_record.created_at.isoformat(),
     }
 

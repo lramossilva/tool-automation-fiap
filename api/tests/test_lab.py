@@ -14,6 +14,23 @@ def _headers(lab_group: str | None = None, request_id: str = "req-001") -> dict[
     return headers
 
 
+def test_lab_cases_api_uses_case_path_and_case_fields():
+    with TestClient(app) as client:
+        cases_response = client.get("/api/v1/labs/cases")
+        meta_response = client.get("/api/v1/labs/meta")
+
+    assert cases_response.status_code == 200
+    cases = cases_response.json()
+    assert "cases" in cases
+    assert "total_cases" in cases
+    assert cases["cases"][0]["case_id"] == "01"
+
+    assert meta_response.status_code == 200
+    meta = meta_response.json()
+    assert "available_cases" in meta
+    assert "available_groups" not in meta
+
+
 def test_lab_slow_waits_about_one_second_and_returns_seconds_value():
     with TestClient(app) as client:
         start = time.perf_counter()
@@ -47,7 +64,7 @@ def test_lab_error_returns_500_and_creates_audit_event():
         events = events_response.json()
         assert len(events) == 1
         assert events[0]["event_type"] == "lab_error_triggered"
-        assert events[0]["lab_group"] == "test-lab-error"
+        assert events[0]["lab_case"] == "test-lab-error"
         assert events[0]["resource_type"] == "lab_failure"
         assert events[0]["resource_id"] == "req-lab-error"
 
@@ -64,7 +81,7 @@ def test_lab_rate_limit_returns_429_on_fourth_request_for_same_group():
 
             assert response.status_code == 200
             assert response.json()["requests_in_window"] == expected_count
-            assert response.json()["lab_group"] == lab_group
+            assert response.json()["lab_case"] == lab_group
 
         fourth_response = client.get(
             "/api/v1/lab/rate-limit",

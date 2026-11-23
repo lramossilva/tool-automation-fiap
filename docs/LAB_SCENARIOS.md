@@ -1,10 +1,10 @@
-# Cenários de Laboratório - Quantum Commerce API
+# CenÃ¡rios de LaboratÃ³rio - Quantum Commerce API
 
-Este documento descreve 15 cenários didáticos para explorar as funcionalidades da Quantum Commerce API. Use o header `X-Lab-Group: aluno-XX` para isolar seus dados.
+Este documento descreve 15 cenÃ¡rios didÃ¡ticos para explorar as funcionalidades da Quantum Commerce API. Use o header `X-Lab-Group: aluno-XX` para isolar seus dados.
 
-## S1 Conexão e observabilidade
+## S1 ConexÃ£o e observabilidade
 
-Objetivo: Verificar se a API está ativa e entender os metadados do ambiente.
+Objetivo: Verificar se a API estÃ¡ ativa e entender os metadados do ambiente.
 
 Endpoints:
 - `GET /health`
@@ -16,11 +16,11 @@ Exemplo:
 curl -H "X-Lab-Group: aluno-01" http://localhost:8000/api/v1/meta
 ```
 
-Saída esperada:
-JSON com versão 2.0.0, data determinística 2026-09-13 e contagem de entidades semeadas.
+SaÃ­da esperada:
+JSON com versÃ£o 2.0.0, data determinÃ­stica 2026-09-13 e contagem de entidades semeadas.
 
 O que observar:
-A API retorna headers como `X-Request-ID`. O campo `seed_today` confirma que o tempo no laboratório é fixo.
+A API retorna headers como `X-Request-ID`. O campo `seed_today` confirma que o tempo no laboratÃ³rio Ã© fixo.
 
 ## S2 Consulta de cliente e contexto
 
@@ -35,15 +35,15 @@ Exemplo:
 curl -H "X-Lab-Group: aluno-01" http://localhost:8000/api/v1/customers/CUS-1001/context
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 Dados de Marina Oliveira, incluindo `open_orders`, `returns_last_12_months` e `lifetime_value`.
 
 O que observar:
 O endpoint `/context` computa valores em tempo real baseados no estado atual do banco de dados.
 
-## S3 Catálogo e busca de produtos
+## S3 CatÃ¡logo e busca de produtos
 
-Objetivo: Explorar o catálogo de produtos com filtros de busca.
+Objetivo: Explorar o catÃ¡logo de produtos com filtros de busca.
 
 Endpoints:
 - `GET /api/v1/products/QTM-NBK-00123`
@@ -54,15 +54,15 @@ Exemplo:
 curl -H "X-Lab-Group: aluno-01" "http://localhost:8000/api/v1/products/search?q=QuantumBook&category=electronics"
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 Lista de notebooks da linha QuantumBook.
 
 O que observar:
-Os filtros são cumulativos. O SKU `QTM-NBK-00123` refere-se ao QuantumBook Pro 14.
+Os filtros sÃ£o cumulativos. O SKU `QTM-NBK-00123` refere-se ao QuantumBook Pro 14.
 
-## S4 Estoque e disponibilidade por região
+## S4 Estoque e disponibilidade por regiÃ£o
 
-Objetivo: Verificar níveis de estoque e prazos de entrega baseados no CEP.
+Objetivo: Verificar nÃ­veis de estoque e prazos de entrega baseados no CEP.
 
 Endpoints:
 - `GET /api/v1/inventory/QTM-NBK-00123`
@@ -73,15 +73,15 @@ Exemplo:
 curl -H "X-Lab-Group: aluno-01" "http://localhost:8000/api/v1/inventory/QTM-NBK-00123/availability?postal_code=01310-100"
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 `available: true`, `quantity: 21`, `estimated_delivery_days: 2`.
 
 O que observar:
-O primeiro dígito do CEP define o armazém. CEPs começando com 0 mapeiam para BR-SP-01. O produto `QTM-NBK-00150` está sem estoque.
+O primeiro dÃ­gito do CEP define o armazÃ©m. CEPs comeÃ§ando com 0 mapeiam para BR-SP-01. O produto `QTM-NBK-00150` estÃ¡ sem estoque.
 
-## S5 Pedido e rastreamento logístico
+## S5 Pedido e rastreamento logÃ­stico
 
-Objetivo: Consultar detalhes de um pedido e o histórico de eventos de entrega.
+Objetivo: Consultar detalhes de um pedido e o histÃ³rico de eventos de entrega.
 
 Endpoints:
 - `GET /api/v1/orders/ORD-2026-10001`
@@ -92,34 +92,34 @@ Exemplo:
 curl -H "X-Lab-Group: aluno-01" http://localhost:8000/api/v1/orders/ORD-2026-10001/shipment
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 Dados da transportadora Quantum Logistics e lista de eventos com timestamps.
 
 O que observar:
-O pedido `ORD-2026-10001` está em trânsito. Verifique o código de rastreio `QTM982734BR`.
+O pedido `ORD-2026-10001` estÃ¡ em trÃ¢nsito. Verifique o cÃ³digo de rastreio `QTM982734BR`.
 
-## S6 Políticas de negócio
+## S6 PolÃ­ticas de negÃ³cio
 
-Objetivo: Consultar regras de devolução e cancelamento.
+Objetivo: Consultar regras de devoluÃ§Ã£o e cancelamento.
 
 Endpoints:
 - `GET /api/v1/policies?category=returns&country=BR`
-- `GET /api/v1/policies/search?q=devolução`
+- `GET /api/v1/policies/search?q=devoluÃ§Ã£o`
 
 Exemplo:
 ```bash
 curl -H "X-Lab-Group: aluno-01" http://localhost:8000/api/v1/policies/POL-RETURN-001
 ```
 
-Saída esperada:
-Texto da política de devolução padrão para o Brasil.
+SaÃ­da esperada:
+Texto da polÃ­tica de devoluÃ§Ã£o padrÃ£o para o Brasil.
 
 O que observar:
-As políticas são usadas para alimentar bases de conhecimento de agentes de IA.
+As polÃ­ticas sÃ£o usadas para alimentar bases de conhecimento de agentes de IA.
 
-## S7 Elegibilidade de devolução (Dentro do prazo)
+## S7 Elegibilidade de devoluÃ§Ã£o (Dentro do prazo)
 
-Objetivo: Validar se um item pode ser devolvido seguindo as regras de negócio.
+Objetivo: Validar se um item pode ser devolvido seguindo as regras de negÃ³cio.
 
 Endpoint:
 - `POST /api/v1/returns/check-eligibility`
@@ -132,15 +132,15 @@ Payload:
 }
 ```
 
-Saída esperada:
-`eligible: true`. O pedido foi entregue há 12 dias, dentro da janela de 30 dias.
+SaÃ­da esperada:
+`eligible: true`. O pedido foi entregue hÃ¡ 12 dias, dentro da janela de 30 dias.
 
 O que observar:
-A API calcula a diferença entre a data atual (2026-09-13) e a data de entrega no histórico logístico.
+A API calcula a diferenÃ§a entre a data atual (2026-09-13) e a data de entrega no histÃ³rico logÃ­stico.
 
-## S8 Elegibilidade de devolução (Fora do prazo)
+## S8 Elegibilidade de devoluÃ§Ã£o (Fora do prazo)
 
-Objetivo: Testar a rejeição automática de devoluções fora da janela permitida.
+Objetivo: Testar a rejeiÃ§Ã£o automÃ¡tica de devoluÃ§Ãµes fora da janela permitida.
 
 Endpoint:
 - `POST /api/v1/returns/check-eligibility`
@@ -153,15 +153,15 @@ Payload:
 }
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 `eligible: false`, `reason: "outside_return_window"`.
 
 O que observar:
-Este pedido foi entregue há 50 dias. A janela para o Brasil é de 30 dias.
+Este pedido foi entregue hÃ¡ 50 dias. A janela para o Brasil Ã© de 30 dias.
 
-## S9 Criação de devolução idempotente
+## S9 CriaÃ§Ã£o de devoluÃ§Ã£o idempotente
 
-Objetivo: Criar uma solicitação de devolução garantindo que duplicatas não ocorram.
+Objetivo: Criar uma solicitaÃ§Ã£o de devoluÃ§Ã£o garantindo que duplicatas nÃ£o ocorram.
 
 Endpoint:
 - `POST /api/v1/returns`
@@ -175,17 +175,17 @@ Payload:
   "customer_id": "CUS-1001",
   "order_id": "ORD-2026-10005",
   "sku": "QTM-AUD-01023",
-  "reason": "Produto incompatível"
+  "reason": "Produto incompatÃ­vel"
 }
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 201 Created na primeira chamada. 200 OK com o mesmo corpo nas chamadas subsequentes com a mesma chave.
 
 O que observar:
-O protocolo gerado segue o padrão `QRET-2026-XXXXX`.
+O protocolo gerado segue o padrÃ£o `QRET-2026-XXXXX`.
 
-## S10 Suporte e classificação de prioridade
+## S10 Suporte e classificaÃ§Ã£o de prioridade
 
 Objetivo: Verificar a prioridade de um caso e criar um ticket de suporte.
 
@@ -202,15 +202,15 @@ Exemplo de prioridade:
 }
 ```
 
-Saída esperada:
+SaÃ­da esperada:
 `priority: P1`, `sla_hours: 2`.
 
 O que observar:
-A matriz de prioridade define o SLA. P1 exige impacto e urgência altos.
+A matriz de prioridade define o SLA. P1 exige impacto e urgÃªncia altos.
 
-## S11 Aprovação humana e reembolso de alto valor
+## S11 AprovaÃ§Ã£o humana e reembolso de alto valor
 
-Objetivo: Fluxo de reembolso que exige aprovação manual para valores acima de R$ 500.
+Objetivo: Fluxo de reembolso que exige aprovaÃ§Ã£o manual para valores acima de R$ 500.
 
 Endpoints:
 - `POST /api/v1/approvals`
@@ -218,31 +218,31 @@ Endpoints:
 - `POST /api/v1/refunds`
 
 Fluxo:
-1. Tente criar reembolso de R$ 7499.90 sem aprovação (Erro 400).
-2. Crie solicitação de aprovação.
-3. Aprove a solicitação via endpoint de decisão.
+1. Tente criar reembolso de R$ 7499.90 sem aprovaÃ§Ã£o (Erro 400).
+2. Crie solicitaÃ§Ã£o de aprovaÃ§Ã£o.
+3. Aprove a solicitaÃ§Ã£o via endpoint de decisÃ£o.
 4. Crie o reembolso enviando o `approval_id`.
 
 O que observar:
-O sistema bloqueia reembolsos altos sem o token de aprovação de um supervisor.
+O sistema bloqueia reembolsos altos sem o token de aprovaÃ§Ã£o de um supervisor.
 
-## S12 Promoções e elegibilidade
+## S12 PromoÃ§Ãµes e elegibilidade
 
-Objetivo: Consultar promoções ativas e verificar se um cliente/produto é elegível.
+Objetivo: Consultar promoÃ§Ãµes ativas e verificar se um cliente/produto Ã© elegÃ­vel.
 
 Endpoints:
 - `GET /api/v1/promotions?country=BR`
 - `GET /api/v1/promotions/eligible?customer_id=CUS-1001&sku=QTM-NBK-00123`
 
-Saída esperada:
-Lista de promoções com campo `eligible` e `reason` em caso de negação.
+SaÃ­da esperada:
+Lista de promoÃ§Ãµes com campo `eligible` e `reason` em caso de negaÃ§Ã£o.
 
 O que observar:
-A promoção `PROMO-101` (Fashion Friday) falhará para notebooks com `reason: category_mismatch`.
+A promoÃ§Ã£o `PROMO-101` (Fashion Friday) falharÃ¡ para notebooks com `reason: category_mismatch`.
 
-## S13 Registro de interações
+## S13 Registro de interaÃ§Ãµes
 
-Objetivo: Manter o histórico de conversas entre o cliente e agentes (IA ou humanos).
+Objetivo: Manter o histÃ³rico de conversas entre o cliente e agentes (IA ou humanos).
 
 Endpoints:
 - `POST /api/v1/interactions`
@@ -253,18 +253,18 @@ Payload:
 {
   "customer_id": "CUS-1001",
   "channel": "whatsapp",
-  "message": "Como faço para rastrear meu pedido?",
-  "response": "Você pode usar o endpoint de shipment com o ID ORD-2026-10001.",
+  "message": "Como faÃ§o para rastrear meu pedido?",
+  "response": "VocÃª pode usar o endpoint de shipment com o ID ORD-2026-10001.",
   "source": "ai-agent"
 }
 ```
 
 O que observar:
-As interações ajudam a manter o contexto em fluxos multi-turno.
+As interaÃ§Ãµes ajudam a manter o contexto em fluxos multi-turno.
 
-## S14 Auditoria e simulação de falhas (Lab)
+## S14 Auditoria e simulaÃ§Ã£o de falhas (Lab)
 
-Objetivo: Testar resiliência e observar logs de eventos.
+Objetivo: Testar resiliÃªncia e observar logs de eventos.
 
 Endpoints:
 - `GET /api/v1/events?type=customer_lookup`
@@ -272,17 +272,17 @@ Endpoints:
 - `GET /api/v1/lab/slow?seconds=10`
 
 O que observar:
-O endpoint de rate-limit bloqueia após 3 chamadas no mesmo minuto (Erro 429). O endpoint slow testa timeouts de integração.
+O endpoint de rate-limit bloqueia apÃ³s 3 chamadas no mesmo minuto (Erro 429). O endpoint slow testa timeouts de integraÃ§Ã£o.
 
 ## S15 Tratamento de erros comuns
 
-Objetivo: Identificar e tratar códigos de status HTTP corretamente.
+Objetivo: Identificar e tratar cÃ³digos de status HTTP corretamente.
 
-Cenários:
-- 404: `GET /api/v1/customers/CUS-9999` (Não encontrado)
-- 422: `POST /api/v1/lab/validation` com body inválido (Erro de esquema)
-- 409: `POST /api/v1/returns` com Idempotency-Key já usada para outro recurso (Conflito)
-- 400: `POST /api/v1/refunds` sem aprovação necessária (Regra de negócio)
+CenÃ¡rios:
+- 404: `GET /api/v1/customers/CUS-9999` (NÃ£o encontrado)
+- 422: `POST /api/v1/lab/validation` com body invÃ¡lido (Erro de esquema)
+- 409: `POST /api/v1/returns` com Idempotency-Key jÃ¡ usada para outro recurso (Conflito)
+- 400: `POST /api/v1/refunds` sem aprovaÃ§Ã£o necessÃ¡ria (Regra de negÃ³cio)
 
 O que observar:
-A API segue padrões RESTful. Erros de validação detalham quais campos falharam.
+A API segue padrÃµes RESTful. Erros de validaÃ§Ã£o detalham quais campos falharam.

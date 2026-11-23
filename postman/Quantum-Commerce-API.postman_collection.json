@@ -1643,7 +1643,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/models",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/models",
          "host": [
           "{{baseUrl}}"
          ],
@@ -1651,8 +1651,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "models"
          ],
          "query": [
@@ -1747,7 +1747,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups",
+         "raw": "{{baseUrl}}/api/v1/labs/cases",
          "host": [
           "{{baseUrl}}"
          ],
@@ -1755,7 +1755,7 @@
           "api",
           "v1",
           "labs",
-          "groups"
+          "cases"
          ],
          "query": [
           {
@@ -1806,7 +1806,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/integrity",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/integrity",
            "host": [
             "{{baseUrl}}"
            ],
@@ -1814,8 +1814,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "integrity"
            ],
            "query": [
@@ -1896,7 +1896,7 @@
      ]
     },
     {
-     "name": "Group 01",
+     "name": "Case 01",
      "item": [
       {
        "name": "Assign a lead to a sales rep",
@@ -1928,7 +1928,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads/{lead_id}/assign",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads/{lead_id}/assign",
          "host": [
           "{{baseUrl}}"
          ],
@@ -1936,8 +1936,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads",
           ":lead_id",
           "assign"
@@ -1983,7 +1983,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads",
          "host": [
           "{{baseUrl}}"
          ],
@@ -1991,8 +1991,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads"
          ],
          "query": [
@@ -2036,7 +2036,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads/check-duplicates",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads/check-duplicates",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2044,8 +2044,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads",
           "check-duplicates"
          ],
@@ -2090,7 +2090,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads/{lead_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads/{lead_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2098,8 +2098,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads",
           ":lead_id"
          ],
@@ -2144,7 +2144,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/campaigns",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/campaigns",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2152,8 +2152,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "campaigns"
          ],
          "query": [
@@ -2207,7 +2207,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2215,8 +2215,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads"
          ],
          "query": [
@@ -2315,7 +2315,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/products",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/products",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2323,8 +2323,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "products"
          ],
          "query": [
@@ -2383,7 +2383,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/sales-reps",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/sales-reps",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2391,8 +2391,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "sales-reps"
          ],
          "query": [
@@ -2451,7 +2451,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/leads/{lead_id}/status",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/leads/{lead_id}/status",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2459,8 +2459,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "leads",
           ":lead_id",
           "status"
@@ -2514,7 +2514,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/leads/{lead_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/leads/{lead_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -2522,8 +2522,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "leads",
             ":lead_id"
@@ -2574,7 +2574,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/leads/{lead_id}/classify",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/leads/{lead_id}/classify",
            "host": [
             "{{baseUrl}}"
            ],
@@ -2582,8 +2582,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "leads",
             ":lead_id",
@@ -2606,7 +2606,7 @@
      ]
     },
     {
-     "name": "Group 02",
+     "name": "Case 02",
      "item": [
       {
        "name": "Download the deterministic XLSX payload for one ingestion file",
@@ -2638,7 +2638,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/files/{file_id}/download",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/files/{file_id}/download",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2646,8 +2646,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "files",
           ":file_id",
           "download"
@@ -2693,7 +2693,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/files/{file_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/files/{file_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2701,8 +2701,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "files",
           ":file_id"
          ],
@@ -2747,7 +2747,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/rates/{rate_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/rates/{rate_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2755,8 +2755,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "rates",
           ":rate_id"
          ],
@@ -2801,7 +2801,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/files",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/files",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2809,8 +2809,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "files"
          ],
          "query": [
@@ -2879,7 +2879,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/rates",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/rates",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2887,8 +2887,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "rates"
          ],
          "query": [
@@ -2972,7 +2972,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/files",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/files",
          "host": [
           "{{baseUrl}}"
          ],
@@ -2980,8 +2980,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "files"
          ],
          "query": [
@@ -2998,7 +2998,7 @@
      ]
     },
     {
-     "name": "Group 03",
+     "name": "Case 03",
      "item": [
       {
        "name": "Get one RevOps load by id",
@@ -3030,7 +3030,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/loads/{load_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/loads/{load_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3038,8 +3038,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "loads",
           ":load_id"
          ],
@@ -3084,7 +3084,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/opportunities/{opportunity_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/opportunities/{opportunity_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3092,8 +3092,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "opportunities",
           ":opportunity_id"
          ],
@@ -3138,7 +3138,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/loads/{load_id}/crm-sync",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/loads/{load_id}/crm-sync",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3146,8 +3146,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "loads",
           ":load_id",
           "crm-sync"
@@ -3193,7 +3193,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/crm-contacts",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/crm-contacts",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3201,8 +3201,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "crm-contacts"
          ],
          "query": [
@@ -3271,7 +3271,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/crm-deals",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/crm-deals",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3279,8 +3279,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "crm-deals"
          ],
          "query": [
@@ -3354,7 +3354,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/loads",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/loads",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3362,8 +3362,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "loads"
          ],
          "query": [
@@ -3437,7 +3437,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/opportunities",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/opportunities",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3445,8 +3445,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "opportunities"
          ],
          "query": [
@@ -3530,7 +3530,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/load-logs",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/load-logs",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3538,8 +3538,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "load-logs"
          ],
          "query": [
@@ -3613,7 +3613,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/pipeline-maps",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/pipeline-maps",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3621,8 +3621,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "pipeline-maps"
          ],
          "query": [
@@ -3691,7 +3691,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/authorized-requesters",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/authorized-requesters",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3699,8 +3699,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "authorized-requesters"
          ],
          "query": [
@@ -3769,7 +3769,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/loads",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/loads",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3777,8 +3777,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "loads"
          ],
          "query": [
@@ -3822,7 +3822,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/opportunities/{opportunity_id}/validate",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/opportunities/{opportunity_id}/validate",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3830,8 +3830,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "opportunities",
           ":opportunity_id",
           "validate"
@@ -3850,7 +3850,7 @@
      ]
     },
     {
-     "name": "Group 04",
+     "name": "Case 04",
      "item": [
       {
        "name": "Aggregate customer event counts by channel, intent and priority",
@@ -3882,7 +3882,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events/stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events/stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3890,8 +3890,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events",
           "stats"
          ],
@@ -3936,7 +3936,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events/{event_id}/route",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events/{event_id}/route",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3944,8 +3944,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events",
           ":event_id",
           "route"
@@ -3991,7 +3991,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events/{event_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events/{event_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -3999,8 +3999,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events",
           ":event_id"
          ],
@@ -4045,7 +4045,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4053,8 +4053,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events"
          ],
          "query": [
@@ -4153,7 +4153,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/departments",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/departments",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4161,8 +4161,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "departments"
          ],
          "query": [
@@ -4231,7 +4231,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4239,8 +4239,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events"
          ],
          "query": [
@@ -4284,7 +4284,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customer-events/{event_id}/resolve",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customer-events/{event_id}/resolve",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4292,8 +4292,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customer-events",
           ":event_id",
           "resolve"
@@ -4347,7 +4347,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/customer-events/{event_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/customer-events/{event_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -4355,8 +4355,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "customer-events",
             ":event_id"
@@ -4378,7 +4378,7 @@
      ]
     },
     {
-     "name": "Group 05",
+     "name": "Case 05",
      "item": [
       {
        "name": "Aggregate post-sale metrics by intention, priority and ticket status",
@@ -4410,7 +4410,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4418,11 +4418,16 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "stats"
          ],
          "query": [
+          {
+           "key": "group_id",
+           "value": "",
+           "description": ""
+          },
           {
            "key": "scenario",
            "value": "",
@@ -4463,7 +4468,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/messages/{message_id}/triage",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/messages/{message_id}/triage",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4471,8 +4476,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "messages",
           ":message_id",
           "triage"
@@ -4518,7 +4523,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/orders/{order_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/orders/{order_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4526,8 +4531,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "orders",
           ":order_id"
          ],
@@ -4572,7 +4577,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/tickets/{ticket_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/tickets/{ticket_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4580,8 +4585,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "tickets",
           ":ticket_id"
          ],
@@ -4626,7 +4631,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/customers",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/customers",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4634,8 +4639,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "customers"
          ],
          "query": [
@@ -4714,7 +4719,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/orders",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/orders",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4722,8 +4727,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "orders"
          ],
          "query": [
@@ -4797,7 +4802,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/messages",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/messages",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4805,8 +4810,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "messages"
          ],
          "query": [
@@ -4885,7 +4890,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/tickets",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/tickets",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4893,8 +4898,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "tickets"
          ],
          "query": [
@@ -4968,7 +4973,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/response-templates",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/response-templates",
          "host": [
           "{{baseUrl}}"
          ],
@@ -4976,8 +4981,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "response-templates"
          ],
          "query": [
@@ -5051,7 +5056,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/shipments",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/shipments",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5059,8 +5064,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "shipments"
          ],
          "query": [
@@ -5139,7 +5144,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/messages",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/messages",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5147,8 +5152,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "messages"
          ],
          "query": [
@@ -5192,7 +5197,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/tickets/{ticket_id}/respond",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/tickets/{ticket_id}/respond",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5200,8 +5205,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "tickets",
           ":ticket_id",
           "respond"
@@ -5247,7 +5252,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/orders/search",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/orders/search",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5255,8 +5260,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "orders",
           "search"
          ],
@@ -5329,7 +5334,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/messages/{message_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/messages/{message_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -5337,8 +5342,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "messages",
             ":message_id"
@@ -5360,7 +5365,7 @@
      ]
     },
     {
-     "name": "Group 06",
+     "name": "Case 06",
      "item": [
       {
        "name": "Approve a purchase order stage by stage",
@@ -5392,7 +5397,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/approve",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/approve",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5400,8 +5405,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders",
           ":purchase_order_number",
           "approve"
@@ -5447,7 +5452,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-requests/{request_id}/check-budget",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-requests/{request_id}/check-budget",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5455,8 +5460,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-requests",
           ":request_id",
           "check-budget"
@@ -5502,7 +5507,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-requests/{request_id}/purchase-order",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-requests/{request_id}/purchase-order",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5510,8 +5515,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-requests",
           ":request_id",
           "purchase-order"
@@ -5557,7 +5562,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/email-requests/{request_id}/extract",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/email-requests/{request_id}/extract",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5565,8 +5570,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "email-requests",
           ":request_id",
           "extract"
@@ -5612,7 +5617,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/status",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/status",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5620,8 +5625,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders",
           ":purchase_order_number",
           "status"
@@ -5667,7 +5672,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/budgets/{capex_number}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/budgets/{capex_number}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5675,8 +5680,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "budgets",
           ":capex_number"
          ],
@@ -5721,7 +5726,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5729,8 +5734,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders",
           ":purchase_order_number"
          ],
@@ -5775,7 +5780,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/email-requests/{request_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/email-requests/{request_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5783,8 +5788,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "email-requests",
           ":request_id"
          ],
@@ -5829,7 +5834,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/budgets",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/budgets",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5837,8 +5842,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "budgets"
          ],
          "query": [
@@ -5907,7 +5912,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/approvals",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/approvals",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5915,8 +5920,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "approvals"
          ],
          "query": [
@@ -5990,7 +5995,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/notifications",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/notifications",
          "host": [
           "{{baseUrl}}"
          ],
@@ -5998,8 +6003,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "notifications"
          ],
          "query": [
@@ -6073,7 +6078,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-requests",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-requests",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6081,8 +6086,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-requests"
          ],
          "query": [
@@ -6161,7 +6166,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6169,8 +6174,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders"
          ],
          "query": [
@@ -6249,7 +6254,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/email-requests",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/email-requests",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6257,8 +6262,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "email-requests"
          ],
          "query": [
@@ -6332,7 +6337,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/vendors",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/vendors",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6340,8 +6345,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "vendors"
          ],
          "query": [
@@ -6415,7 +6420,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/email-requests",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/email-requests",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6423,8 +6428,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "email-requests"
          ],
          "query": [
@@ -6468,7 +6473,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/reject",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/reject",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6476,8 +6481,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders",
           ":purchase_order_number",
           "reject"
@@ -6523,7 +6528,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/purchase-orders/{purchase_order_number}/submit",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/purchase-orders/{purchase_order_number}/submit",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6531,8 +6536,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "purchase-orders",
           ":purchase_order_number",
           "submit"
@@ -6551,7 +6556,7 @@
      ]
     },
     {
-     "name": "Group 07",
+     "name": "Case 07",
      "item": [
       {
        "name": "Compute the aging report in SQL buckets",
@@ -6583,7 +6588,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/aging",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/aging",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6591,8 +6596,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           "aging"
          ],
@@ -6637,7 +6642,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/{receivable_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/{receivable_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6645,8 +6650,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           ":receivable_id"
          ],
@@ -6691,7 +6696,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/configs",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/configs",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6699,8 +6704,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "configs"
          ],
          "query": [
@@ -6774,7 +6779,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/history",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/history",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6782,11 +6787,16 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "history"
          ],
          "query": [
+          {
+           "key": "group_id",
+           "value": "",
+           "description": ""
+          },
           {
            "key": "scenario",
            "value": "",
@@ -6867,7 +6877,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6875,8 +6885,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables"
          ],
          "query": [
@@ -6965,7 +6975,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/bulk-send",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/bulk-send",
          "host": [
           "{{baseUrl}}"
          ],
@@ -6973,8 +6983,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           "bulk-send"
          ],
@@ -7019,7 +7029,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/process-retry",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/process-retry",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7027,8 +7037,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "process-retry"
          ],
          "query": [
@@ -7072,7 +7082,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/{receivable_id}/send-collection",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/{receivable_id}/send-collection",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7080,8 +7090,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           ":receivable_id",
           "send-collection"
@@ -7127,7 +7137,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/{receivable_id}/collection-decision",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/{receivable_id}/collection-decision",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7135,8 +7145,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           ":receivable_id",
           "collection-decision"
@@ -7182,7 +7192,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/receivables/{receivable_id}/write-off",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/receivables/{receivable_id}/write-off",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7190,8 +7200,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "receivables",
           ":receivable_id",
           "write-off"
@@ -7245,7 +7255,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/receivables/{receivable_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/receivables/{receivable_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -7253,8 +7263,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "receivables",
             ":receivable_id"
@@ -7276,7 +7286,7 @@
      ]
     },
     {
-     "name": "Group 08",
+     "name": "Case 08",
      "item": [
       {
        "name": "Aggregate unlock requests by status and unlock decisions by type",
@@ -7308,7 +7318,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7316,8 +7326,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-stats"
          ],
          "query": [
@@ -7361,7 +7371,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/decide",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/decide",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7369,8 +7379,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests",
           ":request_id",
           "decide"
@@ -7416,7 +7426,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/provision",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/provision",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7424,8 +7434,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests",
           ":request_id",
           "provision"
@@ -7471,7 +7481,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests/{request_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests/{request_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7479,8 +7489,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests",
           ":request_id"
          ],
@@ -7525,7 +7535,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/contracts",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/contracts",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7533,8 +7543,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "contracts"
          ],
          "query": [
@@ -7603,7 +7613,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/invoices",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/invoices",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7611,8 +7621,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "invoices"
          ],
          "query": [
@@ -7686,7 +7696,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/credit-checks",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/credit-checks",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7694,8 +7704,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "credit-checks"
          ],
          "query": [
@@ -7769,7 +7779,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7777,8 +7787,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests"
          ],
          "query": [
@@ -7857,7 +7867,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-history",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-history",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7865,8 +7875,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-history"
          ],
          "query": [
@@ -7940,7 +7950,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/promise",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/promise",
          "host": [
           "{{baseUrl}}"
          ],
@@ -7948,8 +7958,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests",
           ":request_id",
           "promise"
@@ -7995,7 +8005,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8003,8 +8013,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests"
          ],
          "query": [
@@ -8048,7 +8058,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/contracts/{customer_id}/summary",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/contracts/{customer_id}/summary",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8056,8 +8066,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "contracts",
           ":customer_id",
           "summary"
@@ -8103,7 +8113,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/unlock-requests/{request_id}/credit-check",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/unlock-requests/{request_id}/credit-check",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8111,8 +8121,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "unlock-requests",
           ":request_id",
           "credit-check"
@@ -8166,7 +8176,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/unlock-requests/{request_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/unlock-requests/{request_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -8174,8 +8184,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "unlock-requests",
             ":request_id"
@@ -8197,7 +8207,7 @@
      ]
     },
     {
-     "name": "Group 09",
+     "name": "Case 09",
      "item": [
       {
        "name": "Create a candidate intake record",
@@ -8229,7 +8239,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8237,8 +8247,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates"
          ],
          "query": [
@@ -8282,7 +8292,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/onboarding-stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/onboarding-stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8290,8 +8300,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "onboarding-stats"
          ],
          "query": [
@@ -8335,7 +8345,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates/{candidate_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates/{candidate_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8343,8 +8353,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates",
           ":candidate_id"
          ],
@@ -8389,7 +8399,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates/{candidate_id}/onboarding-status",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates/{candidate_id}/onboarding-status",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8397,8 +8407,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates",
           ":candidate_id",
           "onboarding-status"
@@ -8444,7 +8454,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates/{candidate_id}/access-matrix",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates/{candidate_id}/access-matrix",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8452,8 +8462,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates",
           ":candidate_id",
           "access-matrix"
@@ -8499,7 +8509,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/equipment/{equipment_id}/issue",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/equipment/{equipment_id}/issue",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8507,8 +8517,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "equipment",
           ":equipment_id",
           "issue"
@@ -8554,7 +8564,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8562,8 +8572,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates"
          ],
          "query": [
@@ -8647,7 +8657,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/access-matrix",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/access-matrix",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8655,8 +8665,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "access-matrix"
          ],
          "query": [
@@ -8730,7 +8740,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/onboardings",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/onboardings",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8738,8 +8748,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "onboardings"
          ],
          "query": [
@@ -8808,7 +8818,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/tasks",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/tasks",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8816,8 +8826,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "tasks"
          ],
          "query": [
@@ -8891,7 +8901,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/equipment",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/equipment",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8899,8 +8909,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "equipment"
          ],
          "query": [
@@ -8974,7 +8984,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/security-approvals",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/security-approvals",
          "host": [
           "{{baseUrl}}"
          ],
@@ -8982,8 +8992,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "security-approvals"
          ],
          "query": [
@@ -9057,7 +9067,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates/{candidate_id}/security-approvals",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates/{candidate_id}/security-approvals",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9065,8 +9075,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates",
           ":candidate_id",
           "security-approvals"
@@ -9112,7 +9122,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/candidates/{candidate_id}/equipment",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/candidates/{candidate_id}/equipment",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9120,8 +9130,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "candidates",
           ":candidate_id",
           "equipment"
@@ -9175,7 +9185,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/candidates/{candidate_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/candidates/{candidate_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -9183,8 +9193,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "candidates",
             ":candidate_id"
@@ -9206,7 +9216,7 @@
      ]
     },
     {
-     "name": "Group 10",
+     "name": "Case 10",
      "item": [
       {
        "name": "Apply message intent to the linked appointment",
@@ -9238,7 +9248,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages/{message_id}/apply",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages/{message_id}/apply",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9246,8 +9256,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages",
           ":message_id",
           "apply"
@@ -9293,7 +9303,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/appointments/{appointment_id}/cancel",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/appointments/{appointment_id}/cancel",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9301,8 +9311,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "appointments",
           ":appointment_id",
           "cancel"
@@ -9348,7 +9358,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages/{message_id}/classify",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages/{message_id}/classify",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9356,8 +9366,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages",
           ":message_id",
           "classify"
@@ -9403,7 +9413,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/appointments/{appointment_id}/confirm",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/appointments/{appointment_id}/confirm",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9411,8 +9421,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "appointments",
           ":appointment_id",
           "confirm"
@@ -9458,7 +9468,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/clinic-stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/clinic-stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9466,8 +9476,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "clinic-stats"
          ],
          "query": [
@@ -9511,7 +9521,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/appointments/{appointment_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/appointments/{appointment_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9519,8 +9529,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "appointments",
           ":appointment_id"
          ],
@@ -9565,7 +9575,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages/{message_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages/{message_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9573,8 +9583,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages",
           ":message_id"
          ],
@@ -9619,7 +9629,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages/{message_id}/history",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages/{message_id}/history",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9627,8 +9637,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages",
           ":message_id",
           "history"
@@ -9674,7 +9684,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9682,8 +9692,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages"
          ],
          "query": [
@@ -9727,7 +9737,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/waitlist",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/waitlist",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9735,8 +9745,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "waitlist"
          ],
          "query": [
@@ -9780,7 +9790,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/slots",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/slots",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9788,8 +9798,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "slots"
          ],
          "query": [
@@ -9868,7 +9878,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/appointments",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/appointments",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9876,8 +9886,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "appointments"
          ],
          "query": [
@@ -9966,7 +9976,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/professionals",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/professionals",
          "host": [
           "{{baseUrl}}"
          ],
@@ -9974,8 +9984,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "professionals"
          ],
          "query": [
@@ -10044,7 +10054,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/patient-messages",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/patient-messages",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10052,8 +10062,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "patient-messages"
          ],
          "query": [
@@ -10132,7 +10142,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/waitlist",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/waitlist",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10140,8 +10150,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "waitlist"
          ],
          "query": [
@@ -10215,7 +10225,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/workflow-logs",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/workflow-logs",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10223,8 +10233,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "workflow-logs"
          ],
          "query": [
@@ -10298,7 +10308,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/waitlist/{waitlist_id}/offer",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/waitlist/{waitlist_id}/offer",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10306,8 +10316,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "waitlist",
           ":waitlist_id",
           "offer"
@@ -10353,7 +10363,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/appointments/{appointment_id}/reschedule",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/appointments/{appointment_id}/reschedule",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10361,8 +10371,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "appointments",
           ":appointment_id",
           "reschedule"
@@ -10416,7 +10426,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/patient-messages/{message_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/patient-messages/{message_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -10424,8 +10434,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "patient-messages",
             ":message_id"
@@ -10447,7 +10457,7 @@
      ]
     },
     {
-     "name": "Group 11",
+     "name": "Case 11",
      "item": [
       {
        "name": "Attach evidence to one email",
@@ -10479,7 +10489,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/emails/{email_id}/evidence",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/emails/{email_id}/evidence",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10487,8 +10497,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "emails",
           ":email_id",
           "evidence"
@@ -10534,7 +10544,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/action-plans/{action_plan_id}/complete",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/action-plans/{action_plan_id}/complete",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10542,8 +10552,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "action-plans",
           ":action_plan_id",
           "complete"
@@ -10589,7 +10599,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence/{evidence_id}/action-plans",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence/{evidence_id}/action-plans",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10597,8 +10607,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence",
           ":evidence_id",
           "action-plans"
@@ -10644,7 +10654,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence/{evidence_id}/pdf",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence/{evidence_id}/pdf",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10652,8 +10662,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence",
           ":evidence_id",
           "pdf"
@@ -10699,7 +10709,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence/{evidence_id}/analysis",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence/{evidence_id}/analysis",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10707,8 +10717,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence",
           ":evidence_id",
           "analysis"
@@ -10754,7 +10764,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence-stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence-stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10762,8 +10772,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence-stats"
          ],
          "query": [
@@ -10807,7 +10817,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence/{evidence_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence/{evidence_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10815,8 +10825,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence",
           ":evidence_id"
          ],
@@ -10861,7 +10871,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/emails/{email_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/emails/{email_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10869,8 +10879,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "emails",
           ":email_id"
          ],
@@ -10915,7 +10925,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/emails",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/emails",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10923,8 +10933,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "emails"
          ],
          "query": [
@@ -10968,7 +10978,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/action-plans",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/action-plans",
          "host": [
           "{{baseUrl}}"
          ],
@@ -10976,8 +10986,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "action-plans"
          ],
          "query": [
@@ -11051,7 +11061,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/registry",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/registry",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11059,8 +11069,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "registry"
          ],
          "query": [
@@ -11129,7 +11139,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/emails",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/emails",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11137,8 +11147,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "emails"
          ],
          "query": [
@@ -11212,7 +11222,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11220,8 +11230,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence"
          ],
          "query": [
@@ -11305,7 +11315,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/evidence/{evidence_id}/review",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/evidence/{evidence_id}/review",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11313,8 +11323,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "evidence",
           ":evidence_id",
           "review"
@@ -11368,7 +11378,7 @@
            }
           ],
           "url": {
-           "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/instructor/evidence/{evidence_id}",
+           "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/instructor/evidence/{evidence_id}",
            "host": [
             "{{baseUrl}}"
            ],
@@ -11376,8 +11386,8 @@
             "api",
             "v1",
             "labs",
-            "groups",
-            ":group_id",
+            "cases",
+            ":case_id",
             "instructor",
             "evidence",
             ":evidence_id"
@@ -11399,7 +11409,7 @@
      ]
     },
     {
-     "name": "Group 12",
+     "name": "Case 12",
      "item": [
       {
        "name": "Approve a submission when validations pass",
@@ -11431,7 +11441,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/approve",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/approve",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11439,8 +11449,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "approve"
@@ -11486,7 +11496,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11494,8 +11504,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions"
          ],
          "query": [
@@ -11539,7 +11549,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/deploy",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/deploy",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11547,8 +11557,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "deploy"
@@ -11594,7 +11604,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/artifacts/{artifact_id}/download",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/artifacts/{artifact_id}/download",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11602,8 +11612,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "artifacts",
@@ -11651,7 +11661,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/feature-schema",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/feature-schema",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11659,8 +11669,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "feature-schema"
@@ -11706,7 +11716,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/metrics",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/metrics",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11714,8 +11724,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "metrics"
@@ -11761,7 +11771,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/model-card",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/model-card",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11769,8 +11779,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "model-card"
@@ -11816,7 +11826,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/model-stats",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/model-stats",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11824,8 +11834,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "model-stats"
          ],
          "query": [
@@ -11869,7 +11879,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11877,8 +11887,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id"
          ],
@@ -11923,7 +11933,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/validation-summary",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/validation-summary",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11931,8 +11941,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "validation-summary"
@@ -11978,7 +11988,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/jira-tickets",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/jira-tickets",
          "host": [
           "{{baseUrl}}"
          ],
@@ -11986,8 +11996,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "jira-tickets"
          ],
          "query": [
@@ -12056,7 +12066,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12064,8 +12074,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions"
          ],
          "query": [
@@ -12159,7 +12169,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/deployments",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/deployments",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12167,8 +12177,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "deployments"
          ],
          "query": [
@@ -12242,7 +12252,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/feature-schema",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/feature-schema",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12250,8 +12260,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "feature-schema"
          ],
          "query": [
@@ -12320,7 +12330,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/metrics",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/metrics",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12328,8 +12338,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "metrics"
          ],
          "query": [
@@ -12398,7 +12408,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/artifacts",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/artifacts",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12406,8 +12416,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "artifacts"
          ],
          "query": [
@@ -12476,7 +12486,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/model-cards",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/model-cards",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12484,8 +12494,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "model-cards"
          ],
          "query": [
@@ -12554,7 +12564,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/model-notifications",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/model-notifications",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12562,8 +12572,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "model-notifications"
          ],
          "query": [
@@ -12632,7 +12642,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/validation-results",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/validation-results",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12640,8 +12650,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "validation-results"
          ],
          "query": [
@@ -12715,7 +12725,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/deployments/{deployment_id}/rollback",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/deployments/{deployment_id}/rollback",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12723,8 +12733,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "deployments",
           ":deployment_id",
           "rollback"
@@ -12770,7 +12780,7 @@
          }
         ],
         "url": {
-         "raw": "{{baseUrl}}/api/v1/labs/groups/{group_id}/submissions/{submission_id}/validate",
+         "raw": "{{baseUrl}}/api/v1/labs/cases/{case_id}/submissions/{submission_id}/validate",
          "host": [
           "{{baseUrl}}"
          ],
@@ -12778,8 +12788,8 @@
           "api",
           "v1",
           "labs",
-          "groups",
-          ":group_id",
+          "cases",
+          ":case_id",
           "submissions",
           ":submission_id",
           "validate"

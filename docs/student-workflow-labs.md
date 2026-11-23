@@ -65,7 +65,7 @@ Todo endpoint aceita o query param `scenario`:
 | `server_error` | `500` |
 
 ```bash
-curl 'http://localhost:8000/api/v1/labs/groups/01/leads?scenario=duplicate'
+curl 'http://localhost:8000/api/v1/labs/cases/01/leads?scenario=duplicate'
 ```
 
 Valor desconhecido devolve `422` com a lista de valores suportados. O
@@ -90,7 +90,7 @@ seeds e verificada por endpoint.
 
 ```bash
 curl -H 'X-Instructor-Key: chave-de-instrutor' \
-  http://localhost:8000/api/v1/labs/groups/01/integrity
+  http://localhost:8000/api/v1/labs/cases/01/integrity
 ```
 
 A resposta traz `healthy` e `violations`. Se aparecer violacao, o seed foi
@@ -104,7 +104,7 @@ de aluno. ficam em `/instructor/...`, que exigem o header `X-Instructor-Key`:
 
 ```bash
 curl -H 'X-Instructor-Key: chave-de-instrutor' \
-  http://localhost:8000/api/v1/labs/groups/01/instructor/leads/1
+  http://localhost:8000/api/v1/labs/cases/01/instructor/leads/1
 ```
 
 Sem o header: `401`. Com header errado: `401`. Sem `LABS_INSTRUCTOR_KEY`
@@ -113,7 +113,7 @@ consiga "adivinhar" a resposta lendo o payload.
 
 ### Auditoria
 
-Mutacoes gravam evento em `api/app/events` com `event_type`, `lab_group`,
+Mutacoes gravam evento em `api/app/events` com `event_type`, `lab_case`,
 `resource_type`, `resource_id` e `metadata`. Consultavel em
 `GET /api/v1/events?event_type=...`.
 
@@ -122,9 +122,9 @@ Mutacoes gravam evento em `api/app/events` com `event_type`, `lab_group`,
 | Metodo | Caminho | Descricao |
 |--------|---------|-----------|
 | GET | `/api/v1/labs/meta` | convencoes, seed, data de referencia, cenarios suportados |
-| GET | `/api/v1/labs/groups` | os 12 grupos, se estao populados e o total de registros |
-| GET | `/api/v1/labs/groups/{group_id}/models` | tabelas, colunas e relacoes do grupo |
-| GET | `/api/v1/labs/groups/{group_id}/integrity` | violacoes de integridade (instrutor) |
+| GET | `/api/v1/labs/cases` | os 12 grupos, se estao populados e o total de registros |
+| GET | `/api/v1/labs/cases/{case_id}/models` | tabelas, colunas e relacoes do grupo |
+| GET | `/api/v1/labs/cases/{case_id}/integrity` | violacoes de integridade (instrutor) |
 | POST | `/api/v1/labs/reset` | reseed deterministico (instrutor) |
 
 `POST /api/v1/labs/reset` aceita `{"groups": [1, 2]}`. Com `{"groups": null}`
@@ -156,7 +156,7 @@ na docstring dos proprios endpoints.
 Cada grupo expoe seus recursos sob nomes proprios. Alguns recursos aparecem em
 varios grupos com o mesmo nome logico (`messages`, `stats`, `history`,
 `notifications`); como todos compartilham o prefixo
-`/api/v1/labs/groups/{group_id}`, o sufixo precisa ser unico para o roteamento
+`/api/v1/labs/cases/{case_id}`, o sufixo precisa ser unico para o roteamento
 nao ficar ambiguo:
 
 | Path | Grupos que usam |
@@ -173,8 +173,8 @@ nao ficar ambiguo:
 | `/notifications` | 06 |
 | `/model-notifications` | 12 |
 
-Duas rotas são compartilhadas e respondem por dois grupos, decidindo pelo
-`{group_id}` da URL: `GET /stats` (05 e 08) e `GET /history` (07 e 08). Chamar
+Duas rotas sÃ£o compartilhadas e respondem por dois grupos, decidindo pelo
+`{case_id}` da URL: `GET /stats` (05 e 08) e `GET /history` (07 e 08). Chamar
 `/stats` com um grupo que nao os possua devolve 404. O grupo 08 tem os
 agregados em `/stats` e o historico tanto em `/history` quanto em
 `/unlock-history`.

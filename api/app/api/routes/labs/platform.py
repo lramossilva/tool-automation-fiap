@@ -35,7 +35,7 @@ InstructorKey = Annotated[
 
 
 class LabGroupSummary(BaseModel):
-    group_id: str = Field(description="Two-digit group identifier, e.g. 01.")
+    case_id: str = Field(description="Two-digit lab case identifier, e.g. 01.")
     slug: str
     title: str
     summary: str
@@ -48,15 +48,15 @@ class LabGroupSummary(BaseModel):
 
 
 class LabGroupsResponse(BaseModel):
-    total_groups: int
-    min_records_per_group: int
+    total_cases: int
+    min_records_per_case: int
     seed: int
     reference_date: str
-    groups: list[LabGroupSummary]
+    cases: list[LabGroupSummary]
 
 
 class RelationViolation(BaseModel):
-    group_id: str
+    case_id: str
     child_model: str
     child_field: str
     parent_model: str
@@ -66,7 +66,7 @@ class RelationViolation(BaseModel):
 
 
 class IntegrityReport(BaseModel):
-    group_id: str
+    case_id: str
     seeded: bool
     checked_relations: int
     violations: list[RelationViolation]
@@ -74,18 +74,23 @@ class IntegrityReport(BaseModel):
 
 
 class ResetRequest(BaseModel):
+    cases: list[int] | None = Field(
+        default=None,
+        description="Case numbers to reset. Omit or send null to reset every case.",
+        examples=[[1, 2]],
+    )
     groups: list[int] | None = Field(
         default=None,
-        description="Group numbers to reset. Omit or send null to reset every group.",
+        description="Deprecated alias for cases.",
         examples=[[1, 2]],
     )
 
-    model_config = ConfigDict(json_schema_extra={"examples": [{"groups": [1]}, {"groups": None}]})
+    model_config = ConfigDict(json_schema_extra={"examples": [{"cases": [1]}, {"cases": None}]})
 
 
 class ResetResult(BaseModel):
-    reset_groups: list[str]
-    skipped_groups: dict[str, str] = Field(default_factory=dict)
+    reset_cases: list[str]
+    skipped_cases: dict[str, str] = Field(default_factory=dict)
     record_counts: dict[str, int]
     elapsed_ms: int
 
@@ -106,7 +111,7 @@ def _record_counts(db: Session, group: LabGroup) -> dict[str, int]:
 
 
 @router.get(
-    f"{LABS_BASE_PATH}/groups",
+    f"{LABS_BASE_PATH}/cases",
     response_model=LabGroupsResponse,
     tags=[TAG],
     operation_id="labs_list_groups",
@@ -120,7 +125,7 @@ async def list_lab_groups(db: Session = Depends(get_db)) -> LabGroupsResponse:
         counts = _record_counts(db, group) if seeded else {name: 0 for name in group.models}
         summaries.append(
             LabGroupSummary(
-                group_id=f"{group_id:02d}",
+                case_id=f"{group_id:02d}",
                 slug=group.slug,
                 title=group.title,
                 summary=group.summary,
@@ -133,11 +138,11 @@ async def list_lab_groups(db: Session = Depends(get_db)) -> LabGroupsResponse:
             )
         )
     return LabGroupsResponse(
-        total_groups=len(LAB_GROUPS),
-        min_records_per_group=LAB_MIN_RECORDS,
+        total_cases=len(LAB_GROUPS),
+        min_records_per_case=LAB_MIN_RECORDS,
         seed=LAB_SEED,
         reference_date=LAB_TODAY.isoformat(),
-        groups=summaries,
+        cases=summaries,
     )
 
 
@@ -151,9 +156,9 @@ async def list_lab_groups(db: Session = Depends(get_db)) -> LabGroupsResponse:
 async def labs_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
     return {
         "base_path": LABS_BASE_PATH,
-        "group_count": len(LAB_GROUPS),
-        "available_groups": [f"{group_id:02d}" for group_id in sorted(LAB_GROUPS)],
-        "seeded_groups": [f"{group.group_id:02d}" for group in LAB_GROUPS.values() if _is_seeded(db, group)],
+        "case_count": len(LAB_GROUPS),
+        "available_cases": [f"{group_id:02d}" for group_id in sorted(LAB_GROUPS)],
+        "seeded_cases": [f"{group.group_id:02d}" for group in LAB_GROUPS.values() if _is_seeded(db, group)],
         "seed": LAB_SEED,
         "reference_date": LAB_TODAY.isoformat(),
         "min_records_per_group": LAB_MIN_RECORDS,
@@ -163,11 +168,11 @@ async def labs_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
             "enabled": settings.LABS_ALLOW_SCENARIOS,
         },
         "conventions": {
-            "group_id_aliases": ["1", "01", "group-1", "group-01"],
+            "case_id_aliases": ["1", "01", "case-1", "case-01"],
             "pagination": {"envelope": ["items", "meta"], "max_limit": 200},
             "sorting": {"params": ["sort", "order"], "invalid_field_status": 400},
             "errors": {"unknown_entity": 404, "unknown_sort": 400, "invalid_payload": 422, "conflict": 409},
-            "instructor_namespace": f"{LABS_BASE_PATH}/groups/{{group_id}}/instructor",
+            "instructor_namespace": f"{LABS_BASE_PATH}/cases/{{case_id}}/instructor",
             "instructor_header": "X-Instructor-Key",
             "data_policy": "Student endpoints never expose ground truth labels; use the instructor namespace.",
         },
@@ -176,7 +181,7 @@ async def labs_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
 
 
 @router.get(
-    f"{LABS_BASE_PATH}/groups/{{group_id}}/integrity",
+    f"{LABS_BASE_PATH}/cases/{{case_id}}/integrity",
     response_model=IntegrityReport,
     tags=[TAG],
     operation_id="labs_check_integrity",
@@ -187,7 +192,7 @@ async def labs_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
     },
 )
 async def check_integrity(
-    group_id: str,
+    case_id: str,
     instructor_key: InstructorKey = None,
     sample_size: int = Query(default=5, ge=1, le=50, description="Orphan identifiers returned per violation."),
     db: Session = Depends(get_db),
@@ -195,12 +200,12 @@ async def check_integrity(
     require_instructor_key(instructor_key)
     from ....labs.deps import resolve_lab_group
 
-    group = resolve_lab_group(group_id)
+    group = resolve_lab_group(case_id)
     try:
         ensure_group_seeded(db, group.group_id)
     except Exception:
         return IntegrityReport(
-            group_id=f"{group.group_id:02d}",
+            case_id=f"{group.group_id:02d}",
             seeded=False,
             checked_relations=0,
             violations=[],
@@ -222,7 +227,7 @@ async def check_integrity(
         if orphans:
             violations.append(
                 RelationViolation(
-                    group_id=f"{group.group_id:02d}",
+                    case_id=f"{group.group_id:02d}",
                     child_model=child_name,
                     child_field=child_field,
                     parent_model=parent_model_name,
@@ -233,7 +238,7 @@ async def check_integrity(
             )
 
     return IntegrityReport(
-        group_id=f"{group.group_id:02d}",
+        case_id=f"{group.group_id:02d}",
         seeded=True,
         checked_relations=len(group.relations),
         violations=violations,
@@ -262,7 +267,13 @@ async def reset_labs(
 
     require_instructor_key(instructor_key)
     started = time.perf_counter()
-    requested = payload.groups if payload and payload.groups is not None else sorted(LAB_GROUPS)
+    requested = (
+        payload.cases
+        if payload and payload.cases is not None
+        else payload.groups
+        if payload and payload.groups is not None
+        else sorted(LAB_GROUPS)
+    )
 
     unknown = [group_id for group_id in requested if group_id not in LAB_GROUPS]
     if unknown:
@@ -299,27 +310,27 @@ async def reset_labs(
         },
     )
     return ResetResult(
-        reset_groups=sorted(counts),
-        skipped_groups=skipped,
+        reset_cases=sorted(counts),
+        skipped_cases=skipped,
         record_counts=counts,
         elapsed_ms=elapsed,
     )
 
 
 @router.get(
-    f"{LABS_BASE_PATH}/groups/{{group_id}}/models",
+    f"{LABS_BASE_PATH}/cases/{{case_id}}/models",
     response_model=dict,
     tags=[TAG],
     operation_id="labs_group_models",
     summary="Inspect the tables registered for a lab group",
 )
-async def group_models(group_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+async def group_models(case_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
     from ....labs.deps import resolve_lab_group
 
-    group = resolve_lab_group(group_id)
+    group = resolve_lab_group(case_id)
     tables = {model.__tablename__: model.__table__.columns.keys() for model in load_lab_models(group)}
     return {
-        "group_id": f"{group.group_id:02d}",
+        "case_id": f"{group.group_id:02d}",
         "slug": group.slug,
         "seeded": is_group_seeded(db, group),
         "tables": tables,

@@ -23,7 +23,7 @@ class Event(Base):
 class EventResponse(BaseModel):
     event_id: str = Field(description="Unique event identifier.")
     event_type: str = Field(description="Event classification or verb describing the action.")
-    lab_group: str = Field(description="Lab group identifier captured from the X-Lab-Group header.")
+    lab_group: str = Field(serialization_alias="lab_case", description="Lab case identifier captured from the X-Lab-Group header.")
     customer_id: str | None = Field(default=None, description="Customer identifier related to the event, when applicable.")
     timestamp: datetime = Field(description="UTC timestamp when the event was recorded.")
     resource_type: str = Field(description="Domain resource type related to the event.")

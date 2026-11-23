@@ -81,7 +81,7 @@ def test_get_approval_detail_and_isolation():
         "decision": None,
         "comment": None,
         "decided_by": None,
-        "lab_group": LAB_GROUP,
+        "lab_case": LAB_GROUP,
         "created_at": detail.json()["created_at"],
         "decided_at": None,
     }
@@ -114,7 +114,7 @@ def test_approval_decision_updates_detail_and_prevents_second_decision():
     assert data["decision"] == "approved"
     assert data["comment"] == "Validated by supervisor"
     assert data["decided_by"] == "supervisor.ops@quantum.example"
-    assert data["lab_group"] == LAB_GROUP
+    assert data["lab_case"] == LAB_GROUP
     assert data["decided_at"] is not None
     assert second_attempt.status_code == 409
     assert second_attempt.json()["detail"] == "Approval already decided"

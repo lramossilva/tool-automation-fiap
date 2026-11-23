@@ -1,35 +1,35 @@
-# Guia de consumo da API em produção — 12 grupos
+# Guia de consumo da API em produÃ§Ã£o â€” 12 grupos
 
-Referência única para consumir a **Quantum Commerce API** e os **12 laboratórios
-de workflow** em produção. Cada grupo tem uma seção independente com contexto de
-negócio, base URL, endpoints, variáveis e exemplos de GET e POST.
+ReferÃªncia Ãºnica para consumir a **Quantum Commerce API** e os **12 laboratÃ³rios
+de workflow** em produÃ§Ã£o. Cada grupo tem uma seÃ§Ã£o independente com contexto de
+negÃ³cio, base URL, endpoints, variÃ¡veis e exemplos de GET e POST.
 
-Todos os ids, enums e contagens deste documento foram extraídos do OpenAPI
-e de um banco de dados local recém-semeado. Cada exemplo de POST e GET foi
-executado e validado contra essa instância local.
+Todos os ids, enums e contagens deste documento foram extraÃ­dos do OpenAPI
+e de um banco de dados local recÃ©m-semeado. Cada exemplo de POST e GET foi
+executado e validado contra essa instÃ¢ncia local.
 
 | | |
 |---|---|
-| **Base URL (produção)** | `https://tool-automation-fiap-production.up.railway.app` |
-| **Swagger (produção)** | `https://tool-automation-fiap-production.up.railway.app/docs` |
-| **OpenAPI (produção)** | `https://tool-automation-fiap-production.up.railway.app/openapi.json` |
+| **Base URL (produÃ§Ã£o)** | `https://tool-automation-fiap-production.up.railway.app` |
+| **Swagger (produÃ§Ã£o)** | `https://tool-automation-fiap-production.up.railway.app/docs` |
+| **OpenAPI (produÃ§Ã£o)** | `https://tool-automation-fiap-production.up.railway.app/openapi.json` |
 | **Healthcheck** | `GET /health` |
 | **Prefixo dos labs** | `/api/v1/labs` |
-| **Prefixo de cada grupo** | `/api/v1/labs/groups/{group_id}` |
-| **Total de operações** | 169 (164 dos 12 grupos + 5 de plataforma) — código local e produção estão idênticos |
+| **Prefixo de cada grupo** | `/api/v1/labs/cases/{case_id}` |
+| **Total de operaÃ§Ãµes** | 169 (164 dos 12 grupos + 5 de plataforma) â€” cÃ³digo local e produÃ§Ã£o estÃ£o idÃªnticos |
 
-> **Contrato local e produção estão em sincronia.** As 169 operações de labs
-> deste guia respondem em produção. O grupo 08 tem rota própria e rota
-> compartilhada para os dois recursos, e ambas devolvem JSON idêntico:
-> `unlock-stats` ≡ `stats` e `unlock-history` ≡ `history`. Prefira os paths
-> próprios em código novo. Veja [Grupo 08](#grupo-08--desbloqueio-em-confiança).
+> **Contrato local e produÃ§Ã£o estÃ£o em sincronia.** As 169 operaÃ§Ãµes de labs
+> deste guia respondem em produÃ§Ã£o. O grupo 08 tem rota prÃ³pria e rota
+> compartilhada para os dois recursos, e ambas devolvem JSON idÃªntico:
+> `unlock-stats` â‰¡ `stats` e `unlock-history` â‰¡ `history`. Prefira os paths
+> prÃ³prios em cÃ³digo novo. Veja [Grupo 08](#grupo-08--desbloqueio-em-confianÃ§a).
 
 ---
 
-## 0. Antes de começar
+## 0. Antes de comeÃ§ar
 
-Esta seção vale para os 12 grupos. Cada grupo repete o essentials do que for
-específico dele.
+Esta seÃ§Ã£o vale para os 12 grupos. Cada grupo repete o essentials do que for
+especÃ­fico dele.
 
 ### 0.1 Base URL
 
@@ -39,32 +39,32 @@ export BASE=https://tool-automation-fiap-production.up.railway.app
 
 Todos os exemplos daqui para frente usam `$BASE`.
 
-### 0.2 Identificação do grupo
+### 0.2 IdentificaÃ§Ã£o do grupo
 
-O `{group_id}` do path aceita três formatos equivalentes:
+O `{case_id}` do path aceita trÃªs formatos equivalentes:
 
 ```
-/api/v1/labs/groups/01/leads
-/api/v1/labs/groups/1/leads
-/api/v1/labs/groups/group-01/leads
+/api/v1/labs/cases/01/leads
+/api/v1/labs/cases/1/leads
+/api/v1/labs/cases/case-01/leads
 ```
 
-### 0.3 Autenticação e headers
+### 0.3 AutenticaÃ§Ã£o e headers
 
-A API é pública por design, para uso em sala de aula. Não há token.
+A API Ã© pÃºblica por design, para uso em sala de aula. NÃ£o hÃ¡ token.
 
-| Header | Obrigatório | Para quê |
+| Header | ObrigatÃ³rio | Para quÃª |
 |---|---|---|
-| `X-Lab-Group` | não | Identifica a dupla/equipe no log de auditoria. Não controla acesso. Sem ele, o servidor registra `anonymous`. |
-| `X-Instructor-Key` | só em rotas de instrutor | Revela a resposta correta do exercício. Hoje responde `403` porque `LABS_INSTRUCTOR_KEY` está vazia em produção. |
-| `Idempotency-Key` | não | Só no grupo 03 e em 4 rotas da API original. Ver [0.7](#07-idempotência). |
+| `X-Lab-Group` | nÃ£o | Identifica a dupla/equipe no log de auditoria. NÃ£o controla acesso. Sem ele, o servidor registra `anonymous`. |
+| `X-Instructor-Key` | sÃ³ em rotas de instrutor | Revela a resposta correta do exercÃ­cio. Hoje responde `403` porque `LABS_INSTRUCTOR_KEY` estÃ¡ vazia em produÃ§Ã£o. |
+| `Idempotency-Key` | nÃ£o | SÃ³ no grupo 03 e em 4 rotas da API original. Ver [0.7](#07-idempotÃªncia). |
 | `Content-Type` | em POST | `application/json` |
 
 ```bash
-curl -H "X-Lab-Group: grupo-alfa" "$BASE/api/v1/labs/groups/01/leads?limit=1"
+curl -H "X-Lab-Group: grupo-alfa" "$BASE/api/v1/labs/cases/01/leads?limit=1"
 ```
 
-### 0.4 Paginação
+### 0.4 PaginaÃ§Ã£o
 
 Toda listagem devolve o mesmo envelope:
 
@@ -75,17 +75,17 @@ Toda listagem devolve o mesmo envelope:
 }
 ```
 
-- `limit`: 1 a 200, padrão 20
-- `offset`: 0 ou maior, padrão 0
-- `has_more`: use para parar, em vez de calcular a página final
-- `sort` e `order` (`asc`/`desc`) em todas as listagens; `sort` inválido → `400`
+- `limit`: 1 a 200, padrÃ£o 20
+- `offset`: 0 ou maior, padrÃ£o 0
+- `has_more`: use para parar, em vez de calcular a pÃ¡gina final
+- `sort` e `order` (`asc`/`desc`) em todas as listagens; `sort` invÃ¡lido â†’ `400`
 
 ```python
 def iterar(base, grupo, recurso, headers):
     offset, limite = 0, 200
     while True:
         r = requests.get(
-            f"{base}/api/v1/labs/groups/{grupo}/{recurso}",
+            f"{base}/api/v1/labs/cases/{grupo}/{recurso}",
             params={"limit": limite, "offset": offset},
             headers=headers, timeout=30,
         )
@@ -97,166 +97,166 @@ def iterar(base, grupo, recurso, headers):
         offset += limite
 ```
 
-### 0.5 Injeção de falha (`?scenario=`)
+### 0.5 InjeÃ§Ã£o de falha (`?scenario=`)
 
-Todo endpoint de lab aceita `?scenario=` para simular erros — é o material para
+Todo endpoint de lab aceita `?scenario=` para simular erros â€” Ã© o material para
 ensinar tratamento de erro.
 
 | Valor | Comportamento |
 |---|---|
-| `success` | Executa normalmente (padrão) |
-| `validation_error` | **422** — payload rejeitado |
-| `not_found` | **404** — recurso inexistente |
-| `duplicate` | **409** — já processado |
+| `success` | Executa normalmente (padrÃ£o) |
+| `validation_error` | **422** â€” payload rejeitado |
+| `not_found` | **404** â€” recurso inexistente |
+| `duplicate` | **409** â€” jÃ¡ processado |
 | `timeout` | dorme 5s, depois **504** |
-| `server_error` | **500** — falha na dependência upstream |
+| `server_error` | **500** â€” falha na dependÃªncia upstream |
 
 ```bash
-curl -i "$BASE/api/v1/labs/groups/03/loads?scenario=timeout"
+curl -i "$BASE/api/v1/labs/cases/03/loads?scenario=timeout"
 ```
 
-- `?scenario=` só existe nos endpoints de lab; a API original nunca falha assim.
-- Valor desconhecido → **400** com a lista de valores suportados.
-- Se `LABS_ALLOW_SCENARIOS=false`, todos devolvem **400**. Em produção está `true`.
+- `?scenario=` sÃ³ existe nos endpoints de lab; a API original nunca falha assim.
+- Valor desconhecido â†’ **400** com a lista de valores suportados.
+- Se `LABS_ALLOW_SCENARIOS=false`, todos devolvem **400**. Em produÃ§Ã£o estÃ¡ `true`.
 
-### 0.6 Códigos de erro
+### 0.6 CÃ³digos de erro
 
-| Código | Quando acontece | O que fazer |
+| CÃ³digo | Quando acontece | O que fazer |
 |---|---|---|
-| `400` | `sort` inválido, ou `scenario` desconhecido/desabilitado | Corrija o parâmetro |
-| `401` | `X-Instructor-Key` ausente ou errada (só com chave configurada) | Envie a chave correta |
-| `403` | Instrutor desabilitado (sem `LABS_INSTRUCTOR_KEY`) | Configure a variável |
-| `404` | Grupo inexistente, registro não encontrado, ou rota chamada com o grupo errado | Confira o `{group_id}` |
-| `409` | Recurso já processado (chave de negócio duplicada) | Trate como sucesso idempotente |
-| `422` | Payload inválido, ou `?scenario=validation_error` | Valide antes de enviar |
+| `400` | `sort` invÃ¡lido, ou `scenario` desconhecido/desabilitado | Corrija o parÃ¢metro |
+| `401` | `X-Instructor-Key` ausente ou errada (sÃ³ com chave configurada) | Envie a chave correta |
+| `403` | Instrutor desabilitado (sem `LABS_INSTRUCTOR_KEY`) | Configure a variÃ¡vel |
+| `404` | Grupo inexistente, registro nÃ£o encontrado, ou rota chamada com o grupo errado | Confira o `{case_id}` |
+| `409` | Recurso jÃ¡ processado (chave de negÃ³cio duplicada) | Trate como sucesso idempotente |
+| `422` | Payload invÃ¡lido, ou `?scenario=validation_error` | Valide antes de enviar |
 | `500` | Falha interna, ou `?scenario=server_error` | Log e retry com backoff |
-| `503` | Seed do grupo indisponível | Tente de novo em instantes |
+| `503` | Seed do grupo indisponÃ­vel | Tente de novo em instantes |
 | `504` | `?scenario=timeout` | Configure timeout do cliente acima de 5s |
 
-O `404` de grupo errado é a defesa contra rota trocada: todo endpoint valida o
-próprio grupo antes de devolver dados.
+O `404` de grupo errado Ã© a defesa contra rota trocada: todo endpoint valida o
+prÃ³prio grupo antes de devolver dados.
 
-### 0.7 Idempotência
+### 0.7 IdempotÃªncia
 
-**API original** — header `Idempotency-Key` (opcional) honrado em 4 rotas:
+**API original** â€” header `Idempotency-Key` (opcional) honrado em 4 rotas:
 `POST /api/v1/returns`, `/refunds`, `/approvals`, `/support/cases`. A primeira
 chamada guarda o resultado; repetir a mesma chave devolve a resposta original em
-vez de duplicar. Mesma chave com payload diferente → **409**. A chave é escopada
+vez de duplicar. Mesma chave com payload diferente â†’ **409**. A chave Ã© escopada
 por `X-Lab-Group`.
 
-**Laboratórios** — cada grupo garante idempotência pela própria regra do
-exercício, exceto o grupo 03 que também aceita `Idempotency-Key`:
+**LaboratÃ³rios** â€” cada grupo garante idempotÃªncia pela prÃ³pria regra do
+exercÃ­cio, exceto o grupo 03 que tambÃ©m aceita `Idempotency-Key`:
 
 | Grupo | Endpoint | Regra |
 |---|---|---|
-| 01 | `POST /leads` | deduplica por e-mail + telefone; repetido → **409** `Duplicate lead detected` |
+| 01 | `POST /leads` | deduplica por e-mail + telefone; repetido â†’ **409** `Duplicate lead detected` |
 | 01 | `POST /leads/check-duplicates` | consulta a chave sem criar nada |
-| 03 | `POST /loads` | aceita `Idempotency-Key` (opcional) e não repete os deals do CRM |
-| 05 | `POST /tickets/{ticket_id}/respond` | um ticket aceita uma resposta; template diferente → **409** |
+| 03 | `POST /loads` | aceita `Idempotency-Key` (opcional) e nÃ£o repete os deals do CRM |
+| 05 | `POST /tickets/{ticket_id}/respond` | um ticket aceita uma resposta; template diferente â†’ **409** |
 | 07 | `POST /receivables/{receivable_id}/send-collection` | idempotente no mesmo dia |
-| 07 | `POST /process-retry` | reprocessa falhas sem duplicar histórico |
-| 10 | `POST /patient-messages` | `wa_id` único; repetido → **409** `wa_id already exists` |
-| 12 | `POST /submissions` | `modelo_id` único; repetido → **409** `modelo_id already exists` |
+| 07 | `POST /process-retry` | reprocessa falhas sem duplicar histÃ³rico |
+| 10 | `POST /patient-messages` | `wa_id` Ãºnico; repetido â†’ **409** `wa_id already exists` |
+| 12 | `POST /submissions` | `modelo_id` Ãºnico; repetido â†’ **409** `modelo_id already exists` |
 
 ### 0.8 Seed sob demanda
 
-`LABS_SEED_ON_STARTUP=false`, então **um grupo só é populado no primeiro
-acesso**. Antes disso, `GET /api/v1/labs/groups` mostra `seeded: false` e
-`total_records: 0` — não é erro, é o estado inicial. O primeiro `GET`/`POST` em
+`LABS_SEED_ON_STARTUP=false`, entÃ£o **um grupo sÃ³ Ã© populado no primeiro
+acesso**. Antes disso, `GET /api/v1/labs/cases` mostra `seeded: false` e
+`total_records: 0` â€” nÃ£o Ã© erro, Ã© o estado inicial. O primeiro `GET`/`POST` em
 um grupo dispara o seed e pode demorar alguns segundos.
 
-### 0.9 Variáveis de ambiente em produção
+### 0.9 VariÃ¡veis de ambiente em produÃ§Ã£o
 
-Não existem OVERRIDES de variáveis `LABS_*` configurados no Railway, portanto
-os defaults do código listados na tabela abaixo se aplicam.
+NÃ£o existem OVERRIDES de variÃ¡veis `LABS_*` configurados no Railway, portanto
+os defaults do cÃ³digo listados na tabela abaixo se aplicam.
 
-| Variável | Default | O que controla |
+| VariÃ¡vel | Default | O que controla |
 |---|---|---|
-| `LABS_SEED` | `2026` | Semente fixa compartilhada por todos os geradores. Torna os dados reproduzíveis. |
-| `LABS_TODAY` | `2026-09-13` | Data de referência para montar datasets temporalmente coerentes. |
-| `LABS_MIN_RECORDS` | `1000` | Mínimo de registros na tabela principal de cada grupo. |
-| `LABS_ALLOW_SCENARIOS` | `true` | Habilita a injeção de falhas via `?scenario=`. |
+| `LABS_SEED` | `2026` | Semente fixa compartilhada por todos os geradores. Torna os dados reproduzÃ­veis. |
+| `LABS_TODAY` | `2026-09-13` | Data de referÃªncia para montar datasets temporalmente coerentes. |
+| `LABS_MIN_RECORDS` | `1000` | MÃ­nimo de registros na tabela principal de cada grupo. |
+| `LABS_ALLOW_SCENARIOS` | `true` | Habilita a injeÃ§Ã£o de falhas via `?scenario=`. |
 | `LABS_SCENARIO_TIMEOUT_SECONDS` | `5` | Quanto `?scenario=timeout` dorme antes de responder 504. |
 | `LABS_SEED_ON_STARTUP` | `false` | Se `true`, semeia os 12 grupos no boot em vez de sob demanda. |
 | `LABS_INSTRUCTOR_KEY` | `""` (vazio) | Chave dos endpoints de instrutor. **Vazio = desabilitados (403).** |
 
-| Variável | Valor em produção | Efeito |
+| VariÃ¡vel | Valor em produÃ§Ã£o | Efeito |
 |---|---|---|
 | `APP_NAME` | `Quantum Commerce API` | Nome exibido em `/api/v1/meta` |
-| `ENVIRONMENT` | `development` ⚠️ | Deveria ser `production` |
-| `DATABASE_URL` | `sqlite:///./quantum_commerce.db` ⚠️ | Banco SQLite no filesystem do container |
+| `ENVIRONMENT` | `development` âš ï¸ | Deveria ser `production` |
+| `DATABASE_URL` | `sqlite:///./quantum_commerce.db` âš ï¸ | Banco SQLite no filesystem do container |
 | `CORS_ORIGINS` | `*` | Libera qualquer origem |
-| `LOG_LEVEL` | `INFO` | Nível dos logs |
-| `VERSION` | `2.0.0` | Versão da API |
-| `REFUND_APPROVAL_THRESHOLD` | `500.0` | Limite de aprovação manual de reembolso |
-| `RETURN_WINDOW_DAYS` | `30` | Janela padrão de devolução |
+| `LOG_LEVEL` | `INFO` | NÃ­vel dos logs |
+| `VERSION` | `2.0.0` | VersÃ£o da API |
+| `REFUND_APPROVAL_THRESHOLD` | `500.0` | Limite de aprovaÃ§Ã£o manual de reembolso |
+| `RETURN_WINDOW_DAYS` | `30` | Janela padrÃ£o de devoluÃ§Ã£o |
 
-O Railway também injeta `RAILWAY_ENVIRONMENT`, `RAILWAY_PUBLIC_DOMAIN`,
+O Railway tambÃ©m injeta `RAILWAY_ENVIRONMENT`, `RAILWAY_PUBLIC_DOMAIN`,
 `RAILWAY_PRIVATE_DOMAIN`, `RAILWAY_PROJECT_ID`, `RAILWAY_SERVICE_ID` e afins.
-Nenhuma é lida pelo código. A porta `PORT` é injetada em runtime e consumida
+Nenhuma Ã© lida pelo cÃ³digo. A porta `PORT` Ã© injetada em runtime e consumida
 pelo Dockerfile.
 
-**Três riscos de configuração que afetam turmas inteiras:**
+**TrÃªs riscos de configuraÃ§Ã£o que afetam turmas inteiras:**
 
-1. **`ENVIRONMENT=development`** — a API serve produção com o flag de ambiente
-   em `development`. Não quebra nada hoje porque nenhuma lógica do código faz
-   branch em `ENVIRONMENT`, mas é enganoso em logs.
-2. **`DATABASE_URL` em SQLite** — o Railway não persiste o filesystem do
-   container sem volume montado. **A persistência do banco em produção não foi
+1. **`ENVIRONMENT=development`** â€” a API serve produÃ§Ã£o com o flag de ambiente
+   em `development`. NÃ£o quebra nada hoje porque nenhuma lÃ³gica do cÃ³digo faz
+   branch em `ENVIRONMENT`, mas Ã© enganoso em logs.
+2. **`DATABASE_URL` em SQLite** â€” o Railway nÃ£o persiste o filesystem do
+   container sem volume montado. **A persistÃªncia do banco em produÃ§Ã£o nÃ£o foi
    verificada**: confirme se existe volume antes de usar em atividade avaliada.
-   Se não houver, todo redeploy apaga o progresso de aluno.
-3. **`LABS_INSTRUCTOR_KEY` vazia** — os endpoints de instrutor respondem **403**,
-   e não 401:
+   Se nÃ£o houver, todo redeploy apaga o progresso de aluno.
+3. **`LABS_INSTRUCTOR_KEY` vazia** â€” os endpoints de instrutor respondem **403**,
+   e nÃ£o 401:
    `{"detail":"Instructor endpoints are disabled because LABS_INSTRUCTOR_KEY is not configured"}`
-   Isso é intencional e seguro: sem a chave, o ground truth não é servido.
+   Isso Ã© intencional e seguro: sem a chave, o ground truth nÃ£o Ã© servido.
 
 ### 0.10 Checklist de consumo
 
 ```bash
 export BASE=https://tool-automation-fiap-production.up.railway.app
 
-# 1. serviço no ar
+# 1. serviÃ§o no ar
 curl -s "$BASE/health"
 
-# 2. convenções e cenários disponíveis
+# 2. convenÃ§Ãµes e cenÃ¡rios disponÃ­veis
 curl -s "$BASE/api/v1/labs/meta"
 
-# 3. um grupo já semeado, primeira página
+# 3. um grupo jÃ¡ semeado, primeira pÃ¡gina
 curl -s -H "X-Lab-Group: grupo-alfa" \
-  "$BASE/api/v1/labs/groups/10/patient-messages?limit=2"
+  "$BASE/api/v1/labs/cases/10/patient-messages?limit=2"
 
 # 4. tratamento de erro
-curl -s -i "$BASE/api/v1/labs/groups/10/patient-messages?scenario=duplicate"
+curl -s -i "$BASE/api/v1/labs/cases/10/patient-messages?scenario=duplicate"
 
-# 5. quais grupos já estão semeados
-curl -s "$BASE/api/v1/labs/groups"
+# 5. quais grupos jÃ¡ estÃ£o semeados
+curl -s "$BASE/api/v1/labs/cases"
 ```
 
 ---
 
-# Grupo 01 — Prospecção e qualificação de leads
+# Grupo 01 â€” ProspecÃ§Ã£o e qualificaÃ§Ã£o de leads
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Uma equipe comercial captura leads de vários canais (site, indicação, evento,
+Uma equipe comercial captura leads de vÃ¡rios canais (site, indicaÃ§Ã£o, evento,
 LinkedIn, WhatsApp, e-mail marketing, parceiro, outbound), verifica se o contato
-já existe, distribui o lead para um representante de vendas conforme região e
-segmento, e qualifica o lead. A qualification final é feita por LLM — o
-endpoint de instrutor revela o label real para você comparar com a sua
-classificação.
+jÃ¡ existe, distribui o lead para um representante de vendas conforme regiÃ£o e
+segmento, e qualifica o lead. A qualification final Ã© feita por LLM â€” o
+endpoint de instrutor revela o label real para vocÃª comparar com a sua
+classificaÃ§Ã£o.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/01
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/01
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `lead_id` | `LEAD-000001` (6 dígitos) |
-| path | `{group_id}` | `01`, `1`, `group-01` |
+| path | `lead_id` | `LEAD-000001` (6 dÃ­gitos) |
+| path | `{case_id}` | `01`, `1`, `case-01` |
 | query | `status` | `NOVO`, `EM_QUALIFICACAO`, `CONVERTIDO`, `DESQUALIFICADO`, `DESCARTADO` |
 | query | `origem` | `site`, `indicacao`, `evento`, `linkedin`, `whatsapp`, `email_marketing`, `parceiro`, `outbound` |
 | query | `segmento` | `startup`, `small_business`, `mid_market`, `enterprise`, `public_sector`, `nonprofit` |
@@ -264,66 +264,66 @@ https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/01
 | query | `produto_interesse` | `PROD-01` a `PROD-12` |
 | query | `responsavel` | id do representante, `SR-01` a `SR-14` |
 | query | `search` | case-insensitive em `nome`, `empresa`, `email`, `mensagem` |
-| query | `include_inactive` | em `/sales-reps`, padrão `true` |
-| body `POST /leads` | `origem` **obrigatório** | os mesmos 8 valores de `origem` acima |
-| body `POST /leads` | demais campos | `nome`, `empresa`, `email`, `telefone`, `segmento`, `regiao`, `produto_interesse`, `mensagem`, `created_at` — todos opcionais |
-| body `POST /leads/{id}/status` | `status` **obrigatório** | os valores documentados são os do enum de `status` acima; o campo é uma string livre não validada contra o enum |
+| query | `include_inactive` | em `/sales-reps`, padrÃ£o `true` |
+| body `POST /leads` | `origem` **obrigatÃ³rio** | os mesmos 8 valores de `origem` acima |
+| body `POST /leads` | demais campos | `nome`, `empresa`, `email`, `telefone`, `segmento`, `regiao`, `produto_interesse`, `mensagem`, `created_at` â€” todos opcionais |
+| body `POST /leads/{id}/status` | `status` **obrigatÃ³rio** | os valores documentados sÃ£o os do enum de `status` acima; o campo Ã© uma string livre nÃ£o validada contra o enum |
 | body `POST /leads/{id}/status` | `motivo_desqualificacao`, `qualificado`, `last_contact_at` | opcionais |
-| body `POST /leads/{id}/assign` | `responsavel` **obrigatório** | `SR-01` a `SR-14` |
-| header | `X-Lab-Group` | identificação da dupla no log |
+| body `POST /leads/{id}/assign` | `responsavel` **obrigatÃ³rio** | `SR-01` a `SR-14` |
+| header | `X-Lab-Group` | identificaÃ§Ã£o da dupla no log |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/leads` | Listar leads com filtros, ordenação e paginação | não |
-| `GET` | `/leads/{lead_id}` | Obter um lead por id | não |
-| `POST` | `/leads` | Capturar lead com detecção de duplicidade | não |
-| `POST` | `/leads/check-duplicates` | Verificar se o payload já existe | não |
-| `POST` | `/leads/{lead_id}/assign` | Atribuir lead a um representante | não |
-| `POST` | `/leads/{lead_id}/status` | Atualizar status e motivo de desqualificação | não |
-| `GET` | `/campaigns` | Listar campanhas de aquisição | não |
-| `GET` | `/sales-reps` | Listar representantes disponíveis | não |
-| `GET` | `/products` | Listar produtos de interesse | não |
+| `GET` | `/leads` | Listar leads com filtros, ordenaÃ§Ã£o e paginaÃ§Ã£o | nÃ£o |
+| `GET` | `/leads/{lead_id}` | Obter um lead por id | nÃ£o |
+| `POST` | `/leads` | Capturar lead com detecÃ§Ã£o de duplicidade | nÃ£o |
+| `POST` | `/leads/check-duplicates` | Verificar se o payload jÃ¡ existe | nÃ£o |
+| `POST` | `/leads/{lead_id}/assign` | Atribuir lead a um representante | nÃ£o |
+| `POST` | `/leads/{lead_id}/status` | Atualizar status e motivo de desqualificaÃ§Ã£o | nÃ£o |
+| `GET` | `/campaigns` | Listar campanhas de aquisiÃ§Ã£o | nÃ£o |
+| `GET` | `/sales-reps` | Listar representantes disponÃ­veis | nÃ£o |
+| `GET` | `/products` | Listar produtos de interesse | nÃ£o |
 | `GET` | `/instructor/leads/{lead_id}` | Lead com o label de ground truth | **sim** |
 | `POST` | `/instructor/leads/{lead_id}/classify` | Revelar label do LLM | **sim** |
 
-**Total: 11 operações.**
+**Total: 11 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — listar e filtrar**
+**GET â€” listar e filtrar**
 
 ```bash
-# primeira página
-curl -s -H "X-Lab-Group: grupo-alfa" "$BASE/api/v1/labs/groups/01/leads?limit=2"
+# primeira pÃ¡gina
+curl -s -H "X-Lab-Group: grupo-alfa" "$BASE/api/v1/labs/cases/01/leads?limit=2"
 
-# leads novos de São Paulo para startups, ordenados por data
-curl -s "$BASE/api/v1/labs/groups/01/leads?status=NOVO&regiao=SP&segmento=startup&sort=created_at&order=desc"
+# leads novos de SÃ£o Paulo para startups, ordenados por data
+curl -s "$BASE/api/v1/labs/cases/01/leads?status=NOVO&regiao=SP&segmento=startup&sort=created_at&order=desc"
 
 # busca livre
-curl -s "$BASE/api/v1/labs/groups/01/leads?search=Granito"
+curl -s "$BASE/api/v1/labs/cases/01/leads?search=Granito"
 
 #VER um lead
-curl -s "$BASE/api/v1/labs/groups/01/leads/LEAD-000001"
+curl -s "$BASE/api/v1/labs/cases/01/leads/LEAD-000001"
 
-# catálogo de apoio: quem pode receber o lead
-curl -s "$BASE/api/v1/labs/groups/01/sales-reps"
-curl -s "$BASE/api/v1/labs/groups/01/campaigns"
-curl -s "$BASE/api/v1/labs/groups/01/products"
+# catÃ¡logo de apoio: quem pode receber o lead
+curl -s "$BASE/api/v1/labs/cases/01/sales-reps"
+curl -s "$BASE/api/v1/labs/cases/01/campaigns"
+curl -s "$BASE/api/v1/labs/cases/01/products"
 ```
 
-**POST — capturar, checar duplicidade, atribuir e qualificar**
+**POST â€” capturar, checar duplicidade, atribuir e qualificar**
 
 ```bash
-# 1. verificar duplicidade antes de criar (não grava nada)
-curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/check-duplicates" \
+# 1. verificar duplicidade antes de criar (nÃ£o grava nada)
+curl -s -X POST "$BASE/api/v1/labs/cases/01/leads/check-duplicates" \
   -H "Content-Type: application/json" \
   -d '{"email":"lead.0001@example.com","origem":"site"}'
 # -> {"duplicate_key":"lead.0001@example.com","is_duplicate":true,"match_reason":"email", ...}
 
 # 2. capturar o lead
-curl -s -X POST "$BASE/api/v1/labs/groups/01/leads" \
+curl -s -X POST "$BASE/api/v1/labs/cases/01/leads" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "nome":"Ana Lima","empresa":"Empresa X",
@@ -332,19 +332,19 @@ curl -s -X POST "$BASE/api/v1/labs/groups/01/leads" \
         "produto_interesse":"PROD-01","mensagem":"Quero uma proposta."
       }'
 # -> 201 {"lead_id":"LEAD-001085","status":"NOVO","duplicate_key":"ana.lima@example.com", ...}
-# -> 409 {"detail":"Duplicate lead detected"} se o e-mail/telefone já existir
+# -> 409 {"detail":"Duplicate lead detected"} se o e-mail/telefone jÃ¡ existir
 
 # 3. atribuir a um representante
-curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/LEAD-000001/assign" \
+curl -s -X POST "$BASE/api/v1/labs/cases/01/leads/LEAD-000001/assign" \
   -H "Content-Type: application/json" -d '{"responsavel":"SR-01"}'
 
 # 4. qualificar
-curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/LEAD-000001/status" \
+curl -s -X POST "$BASE/api/v1/labs/cases/01/leads/LEAD-000001/status" \
   -H "Content-Type: application/json" \
   -d '{"status":"CONVERTIDO","qualificado":true}'
 
 # 5. desqualificar com motivo
-curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/LEAD-000001/status" \
+curl -s -X POST "$BASE/api/v1/labs/cases/01/leads/LEAD-000001/status" \
   -H "Content-Type: application/json" \
   -d '{"status":"DESQUALIFICADO","qualificado":false,"motivo_desqualificacao":"Sem orcamento aprovado"}'
 ```
@@ -353,7 +353,7 @@ curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/LEAD-000001/status" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Lead` — 1.084 registros |
+| Tabela principal | `Lead` â€” 1.084 registros |
 | Total do grupo | 1.122 registros em 4 tabelas (`Lead`, `SalesRep`, `Campaign`, `Product`) |
 | `lead_id` | `LEAD-000001` |
 | `campaign_id` | `CMP-001` (12 campanhas) |
@@ -363,81 +363,81 @@ curl -s -X POST "$BASE/api/v1/labs/groups/01/leads/LEAD-000001/status" \
 
 ---
 
-# Grupo 02 — Ingestão de taxas do mercado primário
+# Grupo 02 â€” IngestÃ£o de taxas do mercado primÃ¡rio
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-O time de tesouraria recebe planilhas XLSX de taxas do mercado primário. Cada
+O time de tesouraria recebe planilhas XLSX de taxas do mercado primÃ¡rio. Cada
 linha da planilha vira um registro de taxa com indexador, CNPJ do emissor,
-competência e vencimento. O exercício é cadastrar o arquivo, listar as linhas
-ingeridas, filtrar por indexador ou competência e baixar o XLSX determinístico.
+competÃªncia e vencimento. O exercÃ­cio Ã© cadastrar o arquivo, listar as linhas
+ingeridas, filtrar por indexador ou competÃªncia e baixar o XLSX determinÃ­stico.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/02
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/02
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `rate_id` | `RATE-000001` (6 dígitos) |
-| path | `file_id` | `FILE-0001` (4 dígitos) |
+| path | `rate_id` | `RATE-000001` (6 dÃ­gitos) |
+| path | `file_id` | `FILE-0001` (4 dÃ­gitos) |
 | query | `indexador` | nome do indexador, ex. `SELIC` |
-| query | `mes` | competência em `YYYY-MM`, ex. `2024-01` |
+| query | `mes` | competÃªncia em `YYYY-MM`, ex. `2024-01` |
 | query | `status` | status da linha, ex. `VALIDO` |
 | query | `search` | case-insensitive em `emissor`, `cnpj`, `indexador`, `observacao` |
-| body `POST /files` | `nome_arquivo` **obrigatório** | ex. `taxas_2026_09.xlsx` |
-| body `POST /files` | `origem` **obrigatório** | ex. `tesouraria` |
-| body `POST /files` | `status` | padrão `RECEIVED` |
+| body `POST /files` | `nome_arquivo` **obrigatÃ³rio** | ex. `taxas_2026_09.xlsx` |
+| body `POST /files` | `origem` **obrigatÃ³rio** | ex. `tesouraria` |
+| body `POST /files` | `status` | padrÃ£o `RECEIVED` |
 | body `POST /files` | `created_at` | opcional |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/rates` | Listar taxas do mercado primário | não |
-| `GET` | `/rates/{rate_id}` | Obter uma taxa por id | não |
-| `GET` | `/files` | Listar arquivos e status de processamento | não |
-| `GET` | `/files/{file_id}` | Obter um arquivo por id | não |
-| `POST` | `/files` | Registrar novo arquivo de ingestão | não |
-| `GET` | `/files/{file_id}/download` | Baixar o XLSX determinístico | não |
+| `GET` | `/rates` | Listar taxas do mercado primÃ¡rio | nÃ£o |
+| `GET` | `/rates/{rate_id}` | Obter uma taxa por id | nÃ£o |
+| `GET` | `/files` | Listar arquivos e status de processamento | nÃ£o |
+| `GET` | `/files/{file_id}` | Obter um arquivo por id | nÃ£o |
+| `POST` | `/files` | Registrar novo arquivo de ingestÃ£o | nÃ£o |
+| `GET` | `/files/{file_id}/download` | Baixar o XLSX determinÃ­stico | nÃ£o |
 
-**Total: 6 operações.**
+**Total: 6 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — listar, filtrar e baixar**
+**GET â€” listar, filtrar e baixar**
 
 ```bash
-# todas as taxas, primeira página
-curl -s "$BASE/api/v1/labs/groups/02/rates?limit=2"
+# todas as taxas, primeira pÃ¡gina
+curl -s "$BASE/api/v1/labs/cases/02/rates?limit=2"
 
-# só SELIC
-curl -s "$BASE/api/v1/labs/groups/02/rates?indexador=SELIC"
+# sÃ³ SELIC
+curl -s "$BASE/api/v1/labs/cases/02/rates?indexador=SELIC"
 
-# competência específica
-curl -s "$BASE/api/v1/labs/groups/02/rates?mes=2024-01"
+# competÃªncia especÃ­fica
+curl -s "$BASE/api/v1/labs/cases/02/rates?mes=2024-01"
 
 # buscar por emissor
-curl -s "$BASE/api/v1/labs/groups/02/rates?search=Kaete"
+curl -s "$BASE/api/v1/labs/cases/02/rates?search=Kaete"
 
 # uma taxa
-curl -s "$BASE/api/v1/labs/groups/02/rates/RATE-000001"
+curl -s "$BASE/api/v1/labs/cases/02/rates/RATE-000001"
 
 # arquivos processados
-curl -s "$BASE/api/v1/labs/groups/02/files?status=PROCESSED"
+curl -s "$BASE/api/v1/labs/cases/02/files?status=PROCESSED"
 
-# BAIXAR O XLSX (use -OJ, não res.json())
-curl -sOJ "$BASE/api/v1/labs/groups/02/files/FILE-0001/download"
+# BAIXAR O XLSX (use -OJ, nÃ£o res.json())
+curl -sOJ "$BASE/api/v1/labs/cases/02/files/FILE-0001/download"
 # grava como mercado_primario_0001.xlsx
 ```
 
-**POST — registrar um arquivo de ingestão**
+**POST â€” registrar um arquivo de ingestÃ£o**
 
 ```bash
-curl -s -X POST "$BASE/api/v1/labs/groups/02/files" \
+curl -s -X POST "$BASE/api/v1/labs/cases/02/files" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{"nome_arquivo":"taxas_2026_09.xlsx","origem":"tesouraria"}'
 # -> 201 {"file_id":"FILE-0025","nome_arquivo":"taxas_2026_09.xlsx",
@@ -448,101 +448,101 @@ curl -s -X POST "$BASE/api/v1/labs/groups/02/files" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `PrimaryMarketRate` — 1.176 registros |
+| Tabela principal | `PrimaryMarketRate` â€” 1.176 registros |
 | Total do grupo | 1.205 registros em 3 tabelas (`PrimaryMarketRate`, `IngestionFile`, `IndexerMapping`) |
 | `rate_id` | `RATE-000001` |
 | `file_id` | `FILE-0001` (24 arquivos) |
 | `indexador` | `SELIC` |
 | `status` da linha | `VALIDO` |
-| `Content-Type` do download | `…officedocument.spreadsheetml.sheet` (XLSX) |
+| `Content-Type` do download | `â€¦officedocument.spreadsheetml.sheet` (XLSX) |
 
 ---
 
-# Grupo 03 — RevOps: carga de oportunidades no Bitrix24
+# Grupo 03 â€” RevOps: carga de oportunidades no Bitrix24
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-O time de Revenue Operations recebe uma lista de oportunidades em texto livre —
-um e-mail colado, sem estrutura. O trabalho é parsear essa lista, quebrar em
+O time de Revenue Operations recebe uma lista de oportunidades em texto livre â€”
+um e-mail colado, sem estrutura. O trabalho Ã© parsear essa lista, quebrar em
 oportunidades, validar cada linha (CNPJ, valor, produto mapeado para um
-pipeline) e só então sincronizar Deals e contatos no Bitrix24. A mesma carga não
-pode criar Deals duplicados, e é para isso que existe a idempotência.
+pipeline) e sÃ³ entÃ£o sincronizar Deals e contatos no Bitrix24. A mesma carga nÃ£o
+pode criar Deals duplicados, e Ã© para isso que existe a idempotÃªncia.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/03
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/03
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `load_id` | `LOAD-0001` — **4 dígitos**, e o campo na resposta se chama `carga_id` |
+| path | `load_id` | `LOAD-0001` â€” **4 dÃ­gitos**, e o campo na resposta se chama `carga_id` |
 | path | `opportunity_id` | `OPP-000001` |
 | query `GET /loads` | `status` | status da carga |
 | query `GET /loads` | `requester_email` | ex. `revops.01@example.com` |
 | query `GET /opportunities` | `stage` | ex. `novo` |
 | query `GET /opportunities` | `carga_id`, `produto`, `search` | `produto` ex. `CRM Enterprise` |
-| query `GET /load-logs` | `carga_id`, `level` | `level` ∈ `INFO`, `WARN`, `ERROR` |
+| query `GET /load-logs` | `carga_id`, `level` | `level` âˆˆ `INFO`, `WARN`, `ERROR` |
 | query `GET /crm-deals` | `carga_id`, `pipeline_codigo` | ex. `PIPE-ENT` |
 | query `GET /crm-contacts` | `search` | case-insensitive em `nome`, `empresa`, `email` |
-| query `GET /authorized-requesters` | `active_only` | padrão `false` |
-| query `GET /pipeline-maps` | `active_only` | padrão `false` |
-| body `POST /loads` | `requester_email` **obrigatório** | deve ser um solicitante autorizado |
-| body `POST /loads` | `lista_free_text` **obrigatório** | linhas separadas por `\n`, campos separados por `\|` |
-| body `POST /opportunities/{id}/validate` | `requested_by` | padrão `manual-review` |
-| header | `Idempotency-Key` | **opcional**, só este grupo dos labs |
+| query `GET /authorized-requesters` | `active_only` | padrÃ£o `false` |
+| query `GET /pipeline-maps` | `active_only` | padrÃ£o `false` |
+| body `POST /loads` | `requester_email` **obrigatÃ³rio** | deve ser um solicitante autorizado |
+| body `POST /loads` | `lista_free_text` **obrigatÃ³rio** | linhas separadas por `\n`, campos separados por `\|` |
+| body `POST /opportunities/{id}/validate` | `requested_by` | padrÃ£o `manual-review` |
+| header | `Idempotency-Key` | **opcional**, sÃ³ este grupo dos labs |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/loads` | Listar cargas com status e idempotência | não |
-| `GET` | `/loads/{load_id}` | Obter uma carga por id | não |
-| `POST` | `/loads` | Parsear lista em texto livre para Deals e contatos | não |
-| `GET` | `/loads/{load_id}/crm-sync` | Deals criados para uma carga | não |
-| `GET` | `/load-logs` | Logs de processamento | não |
-| `GET` | `/opportunities` | Listar oportunidades derivadas | não |
-| `GET` | `/opportunities/{opportunity_id}` | Obter uma oportunidade | não |
-| `POST` | `/opportunities/{opportunity_id}/validate` | Reexecutar validação determinística | não |
-| `GET` | `/crm-contacts` | Contatos criados no CRM | não |
-| `GET` | `/crm-deals` | Deals criados de oportunidades válidas | não |
-| `GET` | `/pipeline-maps` | Mapeamentos produto→pipeline | não |
-| `GET` | `/authorized-requesters` | Solicitantes autorizados | não |
+| `GET` | `/loads` | Listar cargas com status e idempotÃªncia | nÃ£o |
+| `GET` | `/loads/{load_id}` | Obter uma carga por id | nÃ£o |
+| `POST` | `/loads` | Parsear lista em texto livre para Deals e contatos | nÃ£o |
+| `GET` | `/loads/{load_id}/crm-sync` | Deals criados para uma carga | nÃ£o |
+| `GET` | `/load-logs` | Logs de processamento | nÃ£o |
+| `GET` | `/opportunities` | Listar oportunidades derivadas | nÃ£o |
+| `GET` | `/opportunities/{opportunity_id}` | Obter uma oportunidade | nÃ£o |
+| `POST` | `/opportunities/{opportunity_id}/validate` | Reexecutar validaÃ§Ã£o determinÃ­stica | nÃ£o |
+| `GET` | `/crm-contacts` | Contatos criados no CRM | nÃ£o |
+| `GET` | `/crm-deals` | Deals criados de oportunidades vÃ¡lidas | nÃ£o |
+| `GET` | `/pipeline-maps` | Mapeamentos produtoâ†’pipeline | nÃ£o |
+| `GET` | `/authorized-requesters` | Solicitantes autorizados | nÃ£o |
 
-**Total: 12 operações.**
+**Total: 12 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — carga, logs e sincronização**
+**GET â€” carga, logs e sincronizaÃ§Ã£o**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/03/loads?limit=2"
-curl -s "$BASE/api/v1/labs/groups/03/loads/LOAD-0001"
-curl -s "$BASE/api/v1/labs/groups/03/loads/LOAD-0001/crm-sync"
+curl -s "$BASE/api/v1/labs/cases/03/loads?limit=2"
+curl -s "$BASE/api/v1/labs/cases/03/loads/LOAD-0001"
+curl -s "$BASE/api/v1/labs/cases/03/loads/LOAD-0001/crm-sync"
 
 # logs de erro de uma carga
-curl -s "$BASE/api/v1/labs/groups/03/load-logs?carga_id=LOAD-0001&level=ERROR"
+curl -s "$BASE/api/v1/labs/cases/03/load-logs?carga_id=LOAD-0001&level=ERROR"
 
 # oportunidades de uma carga
-curl -s "$BASE/api/v1/labs/groups/03/opportunities?carga_id=LOAD-0001"
-curl -s "$BASE/api/v1/labs/groups/03/opportunities/OPP-000001"
+curl -s "$BASE/api/v1/labs/cases/03/opportunities?carga_id=LOAD-0001"
+curl -s "$BASE/api/v1/labs/cases/03/opportunities/OPP-000001"
 
 # o que foi para o CRM
-curl -s "$BASE/api/v1/labs/groups/03/crm-contacts?limit=2"
-curl -s "$BASE/api/v1/labs/groups/03/crm-deals?pipeline_codigo=PIPE-ENT&limit=2"
+curl -s "$BASE/api/v1/labs/cases/03/crm-contacts?limit=2"
+curl -s "$BASE/api/v1/labs/cases/03/crm-deals?pipeline_codigo=PIPE-ENT&limit=2"
 
 # tabelas de apoio
-curl -s "$BASE/api/v1/labs/groups/03/pipeline-maps?active_only=true"
-curl -s "$BASE/api/v1/labs/groups/03/authorized-requesters?active_only=true"
+curl -s "$BASE/api/v1/labs/cases/03/pipeline-maps?active_only=true"
+curl -s "$BASE/api/v1/labs/cases/03/authorized-requesters?active_only=true"
 ```
 
-**POST — enviar a lista e validar as linhas**
+**POST â€” enviar a lista e validar as linhas**
 
 ```bash
 # 1. enviar a lista em texto livre (use Idempotency-Key para nao duplicar deals)
-curl -s -X POST "$BASE/api/v1/labs/groups/03/loads" \
+curl -s -X POST "$BASE/api/v1/labs/cases/03/loads" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: carga-2026-09-26-001" \
   -H "X-Lab-Group: grupo-alfa" \
@@ -556,7 +556,7 @@ curl -s -X POST "$BASE/api/v1/labs/groups/03/loads" \
 # formato de cada linha: empresa | cnpj | produto | valor | contato | email | stage
 
 # 2. validar uma oportunidade
-curl -s -X POST "$BASE/api/v1/labs/groups/03/opportunities/OPP-000001/validate" \
+curl -s -X POST "$BASE/api/v1/labs/cases/03/opportunities/OPP-000001/validate" \
   -H "Content-Type: application/json" \
   -d '{"requested_by":"manual-review"}'
 # -> {"validation_id":"VAL-000001","cnpj_valido":true,"valor_valido":true,
@@ -567,104 +567,104 @@ curl -s -X POST "$BASE/api/v1/labs/groups/03/opportunities/OPP-000001/validate" 
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Opportunity` — 1.152 registros |
+| Tabela principal | `Opportunity` â€” 1.152 registros |
 | Total do grupo | 4.440 registros em 9 tabelas |
-| `carga_id` (path `load_id`) | `LOAD-0001` — 48 cargas |
+| `carga_id` (path `load_id`) | `LOAD-0001` â€” 48 cargas |
 | `opportunity_id` | `OPP-000001` |
-| `contact_id` | `CTT-000001` — 1.152 contatos |
-| `deal_id` | `DEAL-000001` — 768 deals |
-| `requester_id` | `REQ-001` — 12 solicitantes |
-| `map_id` | `MAP-001` — 6 mapeamentos produto→pipeline |
+| `contact_id` | `CTT-000001` â€” 1.152 contatos |
+| `deal_id` | `DEAL-000001` â€” 768 deals |
+| `requester_id` | `REQ-001` â€” 12 solicitantes |
+| `map_id` | `MAP-001` â€” 6 mapeamentos produtoâ†’pipeline |
 | `pipeline_codigo` | `PIPE-ENT` (produto `CRM Enterprise`) |
-| `stage` | `novo` (e `qualificado`, `proposta`, …) |
-| `log_id` | `LOG-000001` — 144 logs |
+| `stage` | `novo` (e `qualificado`, `proposta`, â€¦) |
+| `log_id` | `LOG-000001` â€” 144 logs |
 | `bitrix_id` | `BTRX-392341DCF075` |
 
 ---
 
-# Grupo 04 — Atendimento multicanal
+# Grupo 04 â€” Atendimento multicanal
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-O contact center recebe mensagens de vários canais (WhatsApp, e-mail, chat,
-Instagram, telefone, formulário web) sobre o mesmo assunto. O exercício é
-triar cada mensagem: inferir a intenção, calcular prioridade e SLA, rotear para o
-departamento correto e resolver. A intenção e a confiança reais ficam
-escondidas — só o endpoint de instrutor revela.
+O contact center recebe mensagens de vÃ¡rios canais (WhatsApp, e-mail, chat,
+Instagram, telefone, formulÃ¡rio web) sobre o mesmo assunto. O exercÃ­cio Ã©
+triar cada mensagem: inferir a intenÃ§Ã£o, calcular prioridade e SLA, rotear para o
+departamento correto e resolver. A intenÃ§Ã£o e a confianÃ§a reais ficam
+escondidas â€” sÃ³ o endpoint de instrutor revela.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/04
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/04
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `event_id` | `EVT-000001` (6 dígitos) |
+| path | `event_id` | `EVT-000001` (6 dÃ­gitos) |
 | path/query | `departamento` | id do departamento, `DEP-01` a `DEP-08` |
 | query | `canal` | `whatsapp`, `email`, `chat`, `instagram`, `phone`, `web_form` |
 | query | `prioridade` | `P1`, `P2`, `P3`, `P4` |
 | query | `status` | `novo`, `roteado`, `resolvido` |
-| query | `has_department` | `true` = só roteados, `false` = só não roteados |
+| query | `has_department` | `true` = sÃ³ roteados, `false` = sÃ³ nÃ£o roteados |
 | query | `search` | case-insensitive em `customer_id`, `mensagem` |
-| query `GET /departments` | `active_only` | padrão `false` |
-| body `POST /customer-events` | `customer_id`, `canal`, `mensagem` **obrigatórios** | — |
-| body `POST /customer-events` | `impacto`, `urgencia` **obrigatórios** | **`alto`, `medio`, `baixo`** (sem acento, sem "a") |
+| query `GET /departments` | `active_only` | padrÃ£o `false` |
+| body `POST /customer-events` | `customer_id`, `canal`, `mensagem` **obrigatÃ³rios** | â€” |
+| body `POST /customer-events` | `impacto`, `urgencia` **obrigatÃ³rios** | **`alto`, `medio`, `baixo`** (sem acento, sem "a") |
 | body `POST /customer-events` | `created_at` | opcional |
-| body `POST .../route` | `departamento` **obrigatório** | `DEP-01` a `DEP-08` |
-| body `POST .../resolve` | `status` | padrão `resolvido`; `resolved_at` opcional |
+| body `POST .../route` | `departamento` **obrigatÃ³rio** | `DEP-01` a `DEP-08` |
+| body `POST .../resolve` | `status` | padrÃ£o `resolvido`; `resolved_at` opcional |
 
-> **Atenção:** `impacto` e `urgencia` aceitam apenas `alto`, `medio`, `baixo`.
+> **AtenÃ§Ã£o:** `impacto` e `urgencia` aceitam apenas `alto`, `medio`, `baixo`.
 > Valores como `"alto"`/`"alta"` erram: a API responde
 > `422 {"detail":"Impacto e urgencia devem ser alto, medio ou baixo"}`.
-> A prioridade do evento é **calculada** pelo backend a partir desses dois
-> campos — não envie `prioridade`.
+> A prioridade do evento Ã© **calculada** pelo backend a partir desses dois
+> campos â€” nÃ£o envie `prioridade`.
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/customer-events` | Listar eventos sem expor labels de instrutor | não |
-| `GET` | `/customer-events/{event_id}` | Obter um evento | não |
-| `GET` | `/customer-events/stats` | Agregar por canal, intenção e prioridade | não |
-| `POST` | `/customer-events` | Registrar intake de evento multicanal | não |
-| `POST` | `/customer-events/{event_id}/route` | Atribuir evento a um departamento ativo | não |
-| `POST` | `/customer-events/{event_id}/resolve` | Resolver e carimbar tempo de resolução | não |
-| `GET` | `/departments` | Departamentos disponíveis para roteamento | não |
-| `GET` | `/instructor/customer-events/{event_id}` | Revelar intenção e confiança ocultas | **sim** |
+| `GET` | `/customer-events` | Listar eventos sem expor labels de instrutor | nÃ£o |
+| `GET` | `/customer-events/{event_id}` | Obter um evento | nÃ£o |
+| `GET` | `/customer-events/stats` | Agregar por canal, intenÃ§Ã£o e prioridade | nÃ£o |
+| `POST` | `/customer-events` | Registrar intake de evento multicanal | nÃ£o |
+| `POST` | `/customer-events/{event_id}/route` | Atribuir evento a um departamento ativo | nÃ£o |
+| `POST` | `/customer-events/{event_id}/resolve` | Resolver e carimbar tempo de resoluÃ§Ã£o | nÃ£o |
+| `GET` | `/departments` | Departamentos disponÃ­veis para roteamento | nÃ£o |
+| `GET` | `/instructor/customer-events/{event_id}` | Revelar intenÃ§Ã£o e confianÃ§a ocultas | **sim** |
 
-**Total: 8 operações.**
+**Total: 8 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — fila de atendimento**
+**GET â€” fila de atendimento**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/04/customer-events?limit=2"
+curl -s "$BASE/api/v1/labs/cases/04/customer-events?limit=2"
 
-# só o que ainda não foi roteado, prioridade alta
-curl -s "$BASE/api/v1/labs/groups/04/customer-events?has_department=false&prioridade=P1"
+# sÃ³ o que ainda nÃ£o foi roteado, prioridade alta
+curl -s "$BASE/api/v1/labs/cases/04/customer-events?has_department=false&prioridade=P1"
 
 # por canal
-curl -s "$BASE/api/v1/labs/groups/04/customer-events?canal=whatsapp"
+curl -s "$BASE/api/v1/labs/cases/04/customer-events?canal=whatsapp"
 
 # um evento
-curl -s "$BASE/api/v1/labs/groups/04/customer-events/EVT-000001"
+curl -s "$BASE/api/v1/labs/cases/04/customer-events/EVT-000001"
 
 # agregados
-curl -s "$BASE/api/v1/labs/groups/04/customer-events/stats"
+curl -s "$BASE/api/v1/labs/cases/04/customer-events/stats"
 
 # departamentos que aceitam roteamento
-curl -s "$BASE/api/v1/labs/groups/04/departments?active_only=true"
+curl -s "$BASE/api/v1/labs/cases/04/departments?active_only=true"
 ```
 
-**POST — intake, roteamento e resolução**
+**POST â€” intake, roteamento e resoluÃ§Ã£o**
 
 ```bash
 # 1. registrar o evento
-curl -s -X POST "$BASE/api/v1/labs/groups/04/customer-events" \
+curl -s -X POST "$BASE/api/v1/labs/cases/04/customer-events" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "customer_id":"CUS-LAB-04000",
@@ -676,13 +676,13 @@ curl -s -X POST "$BASE/api/v1/labs/groups/04/customer-events" \
 # -> 201 {"event_id":"EVT-001145","prioridade":"P1","sla_horas":4,"status":"novo", ...}
 
 # 2. ver os departamentos e rotear
-curl -s "$BASE/api/v1/labs/groups/04/departments?active_only=true"
-curl -s -X POST "$BASE/api/v1/labs/groups/04/customer-events/EVT-000001/route" \
+curl -s "$BASE/api/v1/labs/cases/04/departments?active_only=true"
+curl -s -X POST "$BASE/api/v1/labs/cases/04/customer-events/EVT-000001/route" \
   -H "Content-Type: application/json" -d '{"departamento":"DEP-01"}'
 # -> status passa a "roteado"
 
 # 3. resolver
-curl -s -X POST "$BASE/api/v1/labs/groups/04/customer-events/EVT-000001/resolve" \
+curl -s -X POST "$BASE/api/v1/labs/cases/04/customer-events/EVT-000001/resolve" \
   -H "Content-Type: application/json" -d '{"status":"resolvido"}'
 ```
 
@@ -690,114 +690,114 @@ curl -s -X POST "$BASE/api/v1/labs/groups/04/customer-events/EVT-000001/resolve"
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `CustomerEvent` — 1.144 registros |
+| Tabela principal | `CustomerEvent` â€” 1.144 registros |
 | Total do grupo | 1.152 registros em 2 tabelas |
 | `event_id` | `EVT-000001` |
 | `department_id` | `DEP-01` a `DEP-08` (8 departamentos) |
 | Nomes dos departamentos | `Retencao`, `Pos-Venda`, `Financeiro`, `Ouvidoria`, `Relacionamento`, `Especialistas de Produto`, `Expansao`, `Fila Desativada` |
 | `customer_id` de exemplo | `CUS-LAB-04000` |
-| `prioridade` → SLA | `P1` → 4h, `P3` → 16h |
+| `prioridade` â†’ SLA | `P1` â†’ 4h, `P3` â†’ 16h |
 | `impacto` / `urgencia` | `alto`, `medio`, `baixo` |
 
 ---
 
-# Grupo 05 — Atendimento pos-venda e-commerce
+# Grupo 05 â€” Atendimento pos-venda e-commerce
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Depois da compra, o cliente entra em contato por vários motivos: atraso,
-rastreio, defeito, troca, dúvida de uso ou segunda via de fatura. O time de
-pós-venda recebe a mensagem, classifica a intenção, identifica o cliente por CPF
+Depois da compra, o cliente entra em contato por vÃ¡rios motivos: atraso,
+rastreio, defeito, troca, dÃºvida de uso ou segunda via de fatura. O time de
+pÃ³s-venda recebe a mensagem, classifica a intenÃ§Ã£o, identifica o cliente por CPF
 ou telefone para vincular o pedido, abre um ticket com SLA e responde com um
-template. A intenção real fica oculta para você comparar.
+template. A intenÃ§Ã£o real fica oculta para vocÃª comparar.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/05
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/05
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
 | path | `message_id` | `MSG-PV-000001` (prefixo `MSG-PV-`) |
 | path | `ticket_id` | `TCK-PV-000001` |
 | path | `order_id` | `PV-000001` |
 | query `GET /messages` | `intencao` | see `intencao` abaixo |
-| query `GET /messages` | `com_pedido` | `true` = mensagens já vinculadas a pedido |
+| query `GET /messages` | `com_pedido` | `true` = mensagens jÃ¡ vinculadas a pedido |
 | query `GET /messages` | `search` | case-insensitive em dados do cliente, order id e texto |
 | query `GET /tickets` | `prioridade` | `alta`, `media`, `baixa` |
 | query `GET /tickets` | `status` | `ABERTO`, `AGUARDANDO_IDENTIFICACAO`, `RESPONDIDO` |
 | query `GET /orders` | `customer_id`, `status` | ex. `CUS-PV-00001` |
 | query `GET /shipments` | `status`, `order_id`, `transportadora` | ex. `em_transito` |
-| query `GET /customers` | `cpf`, `telefone`, `search` | — |
-| query `GET /response-templates` | `intencao`, `ativo` | — |
+| query `GET /customers` | `cpf`, `telefone`, `search` | â€” |
+| query `GET /response-templates` | `intencao`, `ativo` | â€” |
 | query `GET /orders/search` | `cpf` **ou** `telefone` | se o CPF faltar, usa o telefone |
-| body `POST /messages` | `texto` **obrigatório** | demais campos (`customer_name`, `cpf`, `telefone`, `email`) opcionais |
-| body `POST .../triage` | `intencao` **obrigatório** | `rastreio_pedido`, `reclamacao_atraso`, `defeito_produto`, `troca_produto`, `duvida_uso`, `fatura_segunda_via` |
+| body `POST /messages` | `texto` **obrigatÃ³rio** | demais campos (`customer_name`, `cpf`, `telefone`, `email`) opcionais |
+| body `POST .../triage` | `intencao` **obrigatÃ³rio** | `rastreio_pedido`, `reclamacao_atraso`, `defeito_produto`, `troca_produto`, `duvida_uso`, `fatura_segunda_via` |
 | body `POST .../triage` | `cpf`, `telefone`, `order_id` | opcionais; use para identificar o cliente |
-| body `POST .../respond` | `template_id` **obrigatório** | `TPL-0001` a `TPL-0006` (e `TPL-0091`, `TPL-0092`) |
-| body `POST .../respond` | `resposta_manual` | opcional; sobrepõe o texto do template |
+| body `POST .../respond` | `template_id` **obrigatÃ³rio** | `TPL-0001` a `TPL-0006` (e `TPL-0091`, `TPL-0092`) |
+| body `POST .../respond` | `resposta_manual` | opcional; sobrepÃµe o texto do template |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/messages` | Listar mensagens com filtros e paginação | não |
-| `POST` | `/messages` | Registrar mensagem recebida | não |
-| `POST` | `/messages/{message_id}/triage` | Classificar, priorizar e vincular pedido | não |
-| `GET` | `/instructor/messages/{message_id}` | Mensagem com label de intenção oculto | **sim** |
-| `GET` | `/tickets` | Listar tickets | não |
-| `GET` | `/tickets/{ticket_id}` | Obter um ticket | não |
-| `POST` | `/tickets/{ticket_id}/respond` | Responder com template, idempotente | não |
-| `GET` | `/orders` | Listar pedidos | não |
-| `GET` | `/orders/search` | Buscar por CPF ou telefone | não |
-| `GET` | `/orders/{order_id}` | Obter um pedido | não |
-| `GET` | `/customers` | Listar clientes | não |
-| `GET` | `/shipments` | Listar envios | não |
-| `GET` | `/response-templates` | Templates de resposta | não |
-| `GET` | `/stats` | Agregar por intenção, prioridade e status | não |
+| `GET` | `/messages` | Listar mensagens com filtros e paginaÃ§Ã£o | nÃ£o |
+| `POST` | `/messages` | Registrar mensagem recebida | nÃ£o |
+| `POST` | `/messages/{message_id}/triage` | Classificar, priorizar e vincular pedido | nÃ£o |
+| `GET` | `/instructor/messages/{message_id}` | Mensagem com label de intenÃ§Ã£o oculto | **sim** |
+| `GET` | `/tickets` | Listar tickets | nÃ£o |
+| `GET` | `/tickets/{ticket_id}` | Obter um ticket | nÃ£o |
+| `POST` | `/tickets/{ticket_id}/respond` | Responder com template, idempotente | nÃ£o |
+| `GET` | `/orders` | Listar pedidos | nÃ£o |
+| `GET` | `/orders/search` | Buscar por CPF ou telefone | nÃ£o |
+| `GET` | `/orders/{order_id}` | Obter um pedido | nÃ£o |
+| `GET` | `/customers` | Listar clientes | nÃ£o |
+| `GET` | `/shipments` | Listar envios | nÃ£o |
+| `GET` | `/response-templates` | Templates de resposta | nÃ£o |
+| `GET` | `/stats` | Agregar por intenÃ§Ã£o, prioridade e status | nÃ£o |
 
-**Total: 14 operações.**
+**Total: 14 operaÃ§Ãµes.**
 
-> `GET /stats` é uma **rota compartilhada** com o grupo 08. Respondendo ao grupo
+> `GET /stats` Ã© uma **rota compartilhada** com o grupo 08. Respondendo ao grupo
 > 05, devolve agregados de mensagens e tickets; respondendo ao grupo 08, devolve
 > agregados de desbloqueio. Para qualquer outro grupo, **404**.
 
 ### Como utilizar a API
 
-**GET — mensagens, tickets e pedidos**
+**GET â€” mensagens, tickets e pedidos**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/05/messages?limit=2"
-curl -s "$BASE/api/v1/labs/groups/05/messages/MSG-PV-000001"
+curl -s "$BASE/api/v1/labs/cases/05/messages?limit=2"
+curl -s "$BASE/api/v1/labs/cases/05/messages/MSG-PV-000001"
 
-# mensagens que já têm pedido vinculado
-curl -s "$BASE/api/v1/labs/groups/05/messages?com_pedido=true"
+# mensagens que jÃ¡ tÃªm pedido vinculado
+curl -s "$BASE/api/v1/labs/cases/05/messages?com_pedido=true"
 
 # tickets abertos de prioridade alta
-curl -s "$BASE/api/v1/labs/groups/05/tickets?status=ABERTO&prioridade=alta"
-curl -s "$BASE/api/v1/labs/groups/05/tickets/TCK-PV-000001"
+curl -s "$BASE/api/v1/labs/cases/05/tickets?status=ABERTO&prioridade=alta"
+curl -s "$BASE/api/v1/labs/cases/05/tickets/TCK-PV-000001"
 
 # identificar o cliente e achar o pedido
-curl -s "$BASE/api/v1/labs/groups/05/orders/search?cpf=142.570.978-84"
-curl -s "$BASE/api/v1/labs/groups/05/orders?customer_id=CUS-PV-00001"
-curl -s "$BASE/api/v1/labs/groups/05/orders/PV-000001"
+curl -s "$BASE/api/v1/labs/cases/05/orders/search?cpf=142.570.978-84"
+curl -s "$BASE/api/v1/labs/cases/05/orders?customer_id=CUS-PV-00001"
+curl -s "$BASE/api/v1/labs/cases/05/orders/PV-000001"
 
 # envios e templates
-curl -s "$BASE/api/v1/labs/groups/05/shipments?order_id=PV-000001"
-curl -s "$BASE/api/v1/labs/groups/05/response-templates"
+curl -s "$BASE/api/v1/labs/cases/05/shipments?order_id=PV-000001"
+curl -s "$BASE/api/v1/labs/cases/05/response-templates"
 
 # agregados (rota compartilhada com o grupo 08)
-curl -s "$BASE/api/v1/labs/groups/05/stats"
+curl -s "$BASE/api/v1/labs/cases/05/stats"
 ```
 
-**POST — registrar, triar e responder**
+**POST â€” registrar, triar e responder**
 
 ```bash
 # 1. registrar a mensagem
-curl -s -X POST "$BASE/api/v1/labs/groups/05/messages" \
+curl -s -X POST "$BASE/api/v1/labs/cases/05/messages" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "customer_name":"Rafael Azevedo",
@@ -809,7 +809,7 @@ curl -s -X POST "$BASE/api/v1/labs/groups/05/messages" \
 # -> 201 {"message_id":"MSG-PV-001141", ...}
 
 # 2. triar: classificar a intencao e vincular o pedido
-curl -s -X POST "$BASE/api/v1/labs/groups/05/messages/MSG-PV-000001/triage" \
+curl -s -X POST "$BASE/api/v1/labs/cases/05/messages/MSG-PV-000001/triage" \
   -H "Content-Type: application/json" \
   -d '{"intencao":"rastreio_pedido","cpf":"111.444.777-35","order_id":"PV-000001"}'
 # -> 200 {"ticket_id":"TCK-PV-000001","customer_id":"CUS-PV-00001",
@@ -817,8 +817,8 @@ curl -s -X POST "$BASE/api/v1/labs/groups/05/messages/MSG-PV-000001/triage" \
 #          "status":"ABERTO", ...}
 
 # 3. ver os templates e responder o ticket
-curl -s "$BASE/api/v1/labs/groups/05/response-templates"
-curl -s -X POST "$BASE/api/v1/labs/groups/05/tickets/TCK-PV-000001/respond" \
+curl -s "$BASE/api/v1/labs/cases/05/response-templates"
+curl -s -X POST "$BASE/api/v1/labs/cases/05/tickets/TCK-PV-000001/respond" \
   -H "Content-Type: application/json" -d '{"template_id":"TPL-0001"}'
 # -> 200 status "RESPONDIDO"
 ```
@@ -827,14 +827,14 @@ curl -s -X POST "$BASE/api/v1/labs/groups/05/tickets/TCK-PV-000001/respond" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Ticket` — 1.140 registros |
+| Tabela principal | `Ticket` â€” 1.140 registros |
 | Total do grupo | 4.866 registros em 6 tabelas |
-| `message_id` | `MSG-PV-000001` — 1.140 mensagens |
-| `ticket_id` | `TCK-PV-000001` — 1.140 tickets |
-| `order_id` | `PV-000001` — 980 pedidos |
-| `customer_id` | `CUS-PV-00001` — 720 clientes |
-| `shipment_id` | `SHP-PV-000001` — 878 envios |
-| `template_id` | `TPL-0001` — 8 templates |
+| `message_id` | `MSG-PV-000001` â€” 1.140 mensagens |
+| `ticket_id` | `TCK-PV-000001` â€” 1.140 tickets |
+| `order_id` | `PV-000001` â€” 980 pedidos |
+| `customer_id` | `CUS-PV-00001` â€” 720 clientes |
+| `shipment_id` | `SHP-PV-000001` â€” 878 envios |
+| `template_id` | `TPL-0001` â€” 8 templates |
 | `intencao` | `rastreio_pedido`, `reclamacao_atraso`, `defeito_produto`, `troca_produto`, `duvida_uso`, `fatura_segunda_via` |
 | `prioridade` do ticket | `alta` (8h), `media` (12h), `baixa` |
 | `status` do ticket | `ABERTO`, `AGUARDANDO_IDENTIFICACAO`, `RESPONDIDO` |
@@ -842,28 +842,28 @@ curl -s -X POST "$BASE/api/v1/labs/groups/05/tickets/TCK-PV-000001/respond" \
 
 ---
 
-# Grupo 06 — Purchase Order
+# Grupo 06 â€” Purchase Order
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Uma solicitação de compra chega por e-mail, em texto livre. O trabalho é extrair
-CAPEX, fornecedor, descrição e valor do corpo do e-mail, checar se o orçamento
-CAPEX tem saldo, converter a solicitação em uma purchase order e conduzir o fluxo
-de aprovação por etapas. Aprovar rejeita e libera o orçamentocommitted.
+Uma solicitaÃ§Ã£o de compra chega por e-mail, em texto livre. O trabalho Ã© extrair
+CAPEX, fornecedor, descriÃ§Ã£o e valor do corpo do e-mail, checar se o orÃ§amento
+CAPEX tem saldo, converter a solicitaÃ§Ã£o em uma purchase order e conduzir o fluxo
+de aprovaÃ§Ã£o por etapas. Aprovar rejeita e libera o orÃ§amentocommitted.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/06
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/06
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
 | path | `request_id` | `EML-000001` (id do e-mail) |
-| path | `purchase_order_number` | `PO-000001` — **o campo na resposta se chama `purchaseOrderNumber`** |
-| path | `capex_number` | `CAPEX-0001` — campo `capexNumber` |
+| path | `purchase_order_number` | `PO-000001` â€” **o campo na resposta se chama `purchaseOrderNumber`** |
+| path | `capex_number` | `CAPEX-0001` â€” campo `capexNumber` |
 | query `GET /purchase-orders` | `status` | `RASCUNHO`, `ENVIADA_APROVACAO`, `APROVADA`, `REJEITADA`, `CONVERTIDA` |
 | query | `capexNumber`, `supplierId` | `SUP-0001` a `SUP-0090` |
 | query `GET /purchase-requests` | `status` | ex. `EM_ANALISE`, `APROVADO` |
@@ -871,78 +871,78 @@ https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/06
 | query `GET /budgets` | `centro_custo` | ex. `CC-0200` |
 | query `GET /approvals` | `purchaseOrderNumber`, `decisao` | `APROVADO`, `REJEITADO` |
 | query `GET /notifications` | `canal`, `lida` | `email` |
-| body `POST /email-requests` | `remetente`, `assunto`, `corpo` **obrigatórios** | ver formato abaixo |
-| body `POST .../approve` e `/reject` | `stage` **obrigatório** | inteiro; começa em `1` |
-| body `POST .../approve` e `/reject` | `aprovador` **obrigatório** | ex. `gerente.01` |
+| body `POST /email-requests` | `remetente`, `assunto`, `corpo` **obrigatÃ³rios** | ver formato abaixo |
+| body `POST .../approve` e `/reject` | `stage` **obrigatÃ³rio** | inteiro; comeÃ§a em `1` |
+| body `POST .../approve` e `/reject` | `aprovador` **obrigatÃ³rio** | ex. `gerente.01` |
 | body `POST .../approve` e `/reject` | `comentario` | opcional |
 
-> **Atenção — o corpo do e-mail é parseado por regex.** O texto precisa conter
-> os quatro rótulos, sem palavras extras: `CAPEX-0001`, `Fornecedor: <nome>`,
+> **AtenÃ§Ã£o â€” o corpo do e-mail Ã© parseado por regex.** O texto precisa conter
+> os quatro rÃ³tulos, sem palavras extras: `CAPEX-0001`, `Fornecedor: <nome>`,
 > `Itens: <descricao>` e `Valor total: R$ <valor>`. Um `de` no meio
-> (`Montante estimado de R$ ...`) faz a extração falhar com
+> (`Montante estimado de R$ ...`) faz a extraÃ§Ã£o falhar com
 > `422 {"detail":"O corpo do e-mail nao contem dados deCompra extraiveis"}`.
 
-> **Atenção — campos em camelCase.** As respostas deste grupo usam
-> `purchaseOrderNumber`, `capexNumber` e `supplierId`, enquanto o *path param* é
-> `purchase_order_number` e o *body param* de aprovação é `stage` + `aprovador`.
+> **AtenÃ§Ã£o â€” campos em camelCase.** As respostas deste grupo usam
+> `purchaseOrderNumber`, `capexNumber` e `supplierId`, enquanto o *path param* Ã©
+> `purchase_order_number` e o *body param* de aprovaÃ§Ã£o Ã© `stage` + `aprovador`.
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/email-requests` | Listar e-mails de solicitação | não |
-| `GET` | `/email-requests/{request_id}` | Obter um e-mail | não |
-| `POST` | `/email-requests` | Registrar e-mail com dados extraíveis | não |
-| `POST` | `/email-requests/{request_id}/extract` | Extrair solicitação por parsing determinístico | não |
-| `GET` | `/purchase-requests` | Listar solicitações extraídas | não |
-| `POST` | `/purchase-requests/{request_id}/check-budget` | Verificar saldo do orçamento | não |
-| `POST` | `/purchase-requests/{request_id}/purchase-order` | Criar PO quando há saldo | não |
-| `GET` | `/purchase-orders` | Listar purchase orders | não |
-| `GET` | `/purchase-orders/{purchase_order_number}` | Obter uma PO por número | não |
-| `GET` | `/purchase-orders/{purchase_order_number}/status` | Resumo do workflow da PO | não |
-| `POST` | `/purchase-orders/{purchase_order_number}/submit` | Enviar rascunho para aprovação | não |
-| `POST` | `/purchase-orders/{purchase_order_number}/approve` | Aprovar etapa por etapa | não |
-| `POST` | `/purchase-orders/{purchase_order_number}/reject` | Rejeitar e liberar orçamento | não |
-| `GET` | `/budgets` | Listar orçamentos CAPEX | não |
-| `GET` | `/budgets/{capex_number}` | Obter orçamento com saldo e comprometido | não |
-| `GET` | `/vendors` | Listar fornecedores | não |
-| `GET` | `/approvals` | Listar decisões de aprovação | não |
-| `GET` | `/notifications` | Listar notificações do workflow | não |
+| `GET` | `/email-requests` | Listar e-mails de solicitaÃ§Ã£o | nÃ£o |
+| `GET` | `/email-requests/{request_id}` | Obter um e-mail | nÃ£o |
+| `POST` | `/email-requests` | Registrar e-mail com dados extraÃ­veis | nÃ£o |
+| `POST` | `/email-requests/{request_id}/extract` | Extrair solicitaÃ§Ã£o por parsing determinÃ­stico | nÃ£o |
+| `GET` | `/purchase-requests` | Listar solicitaÃ§Ãµes extraÃ­das | nÃ£o |
+| `POST` | `/purchase-requests/{request_id}/check-budget` | Verificar saldo do orÃ§amento | nÃ£o |
+| `POST` | `/purchase-requests/{request_id}/purchase-order` | Criar PO quando hÃ¡ saldo | nÃ£o |
+| `GET` | `/purchase-orders` | Listar purchase orders | nÃ£o |
+| `GET` | `/purchase-orders/{purchase_order_number}` | Obter uma PO por nÃºmero | nÃ£o |
+| `GET` | `/purchase-orders/{purchase_order_number}/status` | Resumo do workflow da PO | nÃ£o |
+| `POST` | `/purchase-orders/{purchase_order_number}/submit` | Enviar rascunho para aprovaÃ§Ã£o | nÃ£o |
+| `POST` | `/purchase-orders/{purchase_order_number}/approve` | Aprovar etapa por etapa | nÃ£o |
+| `POST` | `/purchase-orders/{purchase_order_number}/reject` | Rejeitar e liberar orÃ§amento | nÃ£o |
+| `GET` | `/budgets` | Listar orÃ§amentos CAPEX | nÃ£o |
+| `GET` | `/budgets/{capex_number}` | Obter orÃ§amento com saldo e comprometido | nÃ£o |
+| `GET` | `/vendors` | Listar fornecedores | nÃ£o |
+| `GET` | `/approvals` | Listar decisÃµes de aprovaÃ§Ã£o | nÃ£o |
+| `GET` | `/notifications` | Listar notificaÃ§Ãµes do workflow | nÃ£o |
 
-**Total: 18 operações.**
+**Total: 18 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — solicitações, orçamentos e o fluxo da PO**
+**GET â€” solicitaÃ§Ãµes, orÃ§amentos e o fluxo da PO**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/06/email-requests?limit=2"
-curl -s "$BASE/api/v1/labs/groups/06/email-requests/EML-000001"
+curl -s "$BASE/api/v1/labs/cases/06/email-requests?limit=2"
+curl -s "$BASE/api/v1/labs/cases/06/email-requests/EML-000001"
 
-# solicitações extraídas
-curl -s "$BASE/api/v1/labs/groups/06/purchase-requests?status=EM_ANALISE"
+# solicitaÃ§Ãµes extraÃ­das
+curl -s "$BASE/api/v1/labs/cases/06/purchase-requests?status=EM_ANALISE"
 
-# POs em rascunho (as que você pode submeter)
-curl -s "$BASE/api/v1/labs/groups/06/purchase-orders?status=RASCUNHO&limit=2"
+# POs em rascunho (as que vocÃª pode submeter)
+curl -s "$BASE/api/v1/labs/cases/06/purchase-orders?status=RASCUNHO&limit=2"
 
 # uma PO e o resumo do workflow
-curl -s "$BASE/api/v1/labs/groups/06/purchase-orders/PO-000001"
-curl -s "$BASE/api/v1/labs/groups/06/purchase-orders/PO-000001/status"
+curl -s "$BASE/api/v1/labs/cases/06/purchase-orders/PO-000001"
+curl -s "$BASE/api/v1/labs/cases/06/purchase-orders/PO-000001/status"
 
-# orçamento com saldo e comprometido
-curl -s "$BASE/api/v1/labs/groups/06/budgets/CAPEX-0001"
-curl -s "$BASE/api/v1/labs/groups/06/vendors?categoria=hardware&ativo=true"
+# orÃ§amento com saldo e comprometido
+curl -s "$BASE/api/v1/labs/cases/06/budgets/CAPEX-0001"
+curl -s "$BASE/api/v1/labs/cases/06/vendors?categoria=hardware&ativo=true"
 
-# decisões e notificações
-curl -s "$BASE/api/v1/labs/groups/06/approvals?purchaseOrderNumber=PO-000001"
-curl -s "$BASE/api/v1/labs/groups/06/notifications?canal=email&lida=false"
+# decisÃµes e notificaÃ§Ãµes
+curl -s "$BASE/api/v1/labs/cases/06/approvals?purchaseOrderNumber=PO-000001"
+curl -s "$BASE/api/v1/labs/cases/06/notifications?canal=email&lida=false"
 ```
 
-**POST — intake, extração, orçamento e aprovação**
+**POST â€” intake, extraÃ§Ã£o, orÃ§amento e aprovaÃ§Ã£o**
 
 ```bash
 # 1. registrar o e-mail (o corpo precisa ter os 4 rotulos)
-curl -s -X POST "$BASE/api/v1/labs/groups/06/email-requests" \
+curl -s -X POST "$BASE/api/v1/labs/cases/06/email-requests" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "remetente":"compras@example.com",
@@ -952,35 +952,35 @@ curl -s -X POST "$BASE/api/v1/labs/groups/06/email-requests" \
 # -> 201 {"request_id":"EML-001121","processado":false,"purchase_request_id":null, ...}
 
 # 2. extrair a solicitation (chamada explicita separada; o passo 1 apenas registra)
-curl -s -X POST "$BASE/api/v1/labs/groups/06/email-requests/EML-001121/extract" \
+curl -s -X POST "$BASE/api/v1/labs/cases/06/email-requests/EML-001121/extract" \
   -H "Content-Type: application/json"
 # -> 200 {"id":"PR-001121","email_request_id":"EML-001121","capexNumber":"CAPEX-0101",
 #          "supplierId":"SUP-0060","descricao":"5 notebooks","valor_estimado":12500.0,
 #          "status":"RECEBIDO", ...}
 
-# 3. checar o orçamento (capture o id da resposta anterior)
-curl -s -X POST "$BASE/api/v1/labs/groups/06/purchase-requests/PR-001121/check-budget" \
+# 3. checar o orÃ§amento (capture o id da resposta anterior)
+curl -s -X POST "$BASE/api/v1/labs/cases/06/purchase-requests/PR-001121/check-budget" \
   -H "Content-Type: application/json"
 # -> 200 {"purchase_request_id":"PR-001121","capexNumber":"CAPEX-0101",
 #          "valor_estimado":12500.0,"saldo":238394.84,"approved":true,"missing_amount":0.0}
 
 # 4. converter em PO, submeter e aprovar etapa a etapa
-curl -s -X POST "$BASE/api/v1/labs/groups/06/purchase-requests/PR-001121/purchase-order" \
+curl -s -X POST "$BASE/api/v1/labs/cases/06/purchase-requests/PR-001121/purchase-order" \
   -H "Content-Type: application/json"
 # -> 201 {"purchaseOrderNumber":"PO-001121","request_id":"PR-001121", ...}
 
-curl -s -X POST "$BASE/api/v1/labs/groups/06/purchase-orders/PO-001121/submit" \
+curl -s -X POST "$BASE/api/v1/labs/cases/06/purchase-orders/PO-001121/submit" \
   -H "Content-Type: application/json"
 # -> status passa a "ENVIADA_APROVACAO"
 
-curl -s -X POST "$BASE/api/v1/labs/groups/06/purchase-orders/PO-001121/approve" \
+curl -s -X POST "$BASE/api/v1/labs/cases/06/purchase-orders/PO-001121/approve" \
   -H "Content-Type: application/json" \
   -d '{"stage":1,"aprovador":"gerente.01","comentario":"Primeira aprovacao concluida."}'
 # -> 200
 ```
 
-> Use uma PO com `status=RASCUNHO` nos passos 4. Uma PO já decidida responde
-> `409 {"detail":"Purchase order ja decidida"}`, e uma PO que não está em
+> Use uma PO com `status=RASCUNHO` nos passos 4. Uma PO jÃ¡ decidida responde
+> `409 {"detail":"Purchase order ja decidida"}`, e uma PO que nÃ£o estÃ¡ em
 > `RASCUNHO` responde `409 {"detail":"A purchase order so pode ser submetida a
 > partir de RASCUNHO"}`.
 
@@ -988,123 +988,123 @@ curl -s -X POST "$BASE/api/v1/labs/groups/06/purchase-orders/PO-001121/approve" 
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `PurchaseOrder` — 1.120 registros |
+| Tabela principal | `PurchaseOrder` â€” 1.120 registros |
 | Total do grupo | 5.822 registros em 7 tabelas |
-| `request_id` | `EML-000001` — 1.120 e-mails |
-| `id` da solicitação | `PR-000001` — 1.120 solicitações |
-| `purchaseOrderNumber` | `PO-000001` — 1.120 POs |
-| `capexNumber` | `CAPEX-0001` — 240 orçamentos |
-| `supplierId` | `SUP-0001` — 90 fornecedores |
-| `approval_id` | `APR-000001-1` — 1.235 decisões |
-| `id` da notificação | `NTF-000001` — 897 notificações |
+| `request_id` | `EML-000001` â€” 1.120 e-mails |
+| `id` da solicitaÃ§Ã£o | `PR-000001` â€” 1.120 solicitaÃ§Ãµes |
+| `purchaseOrderNumber` | `PO-000001` â€” 1.120 POs |
+| `capexNumber` | `CAPEX-0001` â€” 240 orÃ§amentos |
+| `supplierId` | `SUP-0001` â€” 90 fornecedores |
+| `approval_id` | `APR-000001-1` â€” 1.235 decisÃµes |
+| `id` da notificaÃ§Ã£o | `NTF-000001` â€” 897 notificaÃ§Ãµes |
 | `status` da PO | `RASCUNHO`, `ENVIADA_APROVACAO`, `APROVADA`, `REJEITADA`, `CONVERTIDA` |
 | `centro_custo` | `CC-0200` |
 
 ---
 
-# Grupo 07 — Cobrança financeira
+# Grupo 07 â€” CobranÃ§a financeira
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-O time de cobrança classifica títulos vencidos por faixa de atraso, decide a ação
-adequada (e-mail, SMS, ligação, suspensão) a partir de regras de configuração,
-envia a cobrança, dá baixa manual em títulos vencidos e reprocessa falhas. O
-endpoint de instrutor revela a decisão esperada de cada título.
+O time de cobranÃ§a classifica tÃ­tulos vencidos por faixa de atraso, decide a aÃ§Ã£o
+adequada (e-mail, SMS, ligaÃ§Ã£o, suspensÃ£o) a partir de regras de configuraÃ§Ã£o,
+envia a cobranÃ§a, dÃ¡ baixa manual em tÃ­tulos vencidos e reprocessa falhas. O
+endpoint de instrutor revela a decisÃ£o esperada de cada tÃ­tulo.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/07
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/07
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `receivable_id` | **`TIT-000001`** — o path param se chama `receivable_id`, mas o valor é o `id_titulo` |
+| path | `receivable_id` | **`TIT-000001`** â€” o path param se chama `receivable_id`, mas o valor Ã© o `id_titulo` |
 | path | `id_titulo` (query) | `TIT-000004` |
 | query `GET /receivables` | `status` | `ABERTO`, `VENCIDO`, `PAGO`, `CANCELADO` |
 | query `GET /receivables` | `faixa` | `em_dia`, `1-15`, `16-30`, `31-60`, `61-90`, `90+` |
-| query `GET /receivables` | `overdue_only` | padrão `false` |
+| query `GET /receivables` | `overdue_only` | padrÃ£o `false` |
 | query `GET /receivables` | `customer`, `search` | `customer_id` `CLI-00001` |
-| query `GET /configs` | `ativo`, `acao` | `acao` ∈ `ENVIAR_EMAIL`, `ENVIAR_SMS`, `LIGAR`, `SUSPENDER` |
+| query `GET /configs` | `ativo`, `acao` | `acao` âˆˆ `ENVIAR_EMAIL`, `ENVIAR_SMS`, `LIGAR`, `SUSPENDER` |
 | query `GET /history` | `id_titulo`, `resultado` | `resultado` ex. `SUCESSO` |
-| body `POST .../bulk-send` | `faixa` **obrigatório** | uma das 6 faixas acima |
-| body `POST .../bulk-send` | `limit` | padrão `100` |
-| body `POST .../write-off` | `motivo` **obrigatório** | texto livre |
-| body `POST /process-retry` | — | sem body |
+| body `POST .../bulk-send` | `faixa` **obrigatÃ³rio** | uma das 6 faixas acima |
+| body `POST .../bulk-send` | `limit` | padrÃ£o `100` |
+| body `POST .../write-off` | `motivo` **obrigatÃ³rio** | texto livre |
+| body `POST /process-retry` | â€” | sem body |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/receivables` | Listar recebíveis com status e aging | não |
-| `GET` | `/receivables/{receivable_id}` | Obter um recebível | não |
-| `GET` | `/receivables/aging` | Relatório de aging em buckets SQL | não |
-| `GET` | `/receivables/{receivable_id}/collection-decision` | Qual ação de cobrança se aplica | não |
-| `POST` | `/receivables/{receivable_id}/send-collection` | Enviar ação, idempotente no mesmo dia | não |
-| `POST` | `/receivables/{receivable_id}/write-off` | Baixar recebível para CANCELADO | não |
-| `POST` | `/receivables/bulk-send` | Lote por bucket com falha parcial | não |
-| `GET` | `/history` | Listar eventos do histórico de cobrança | não |
-| `GET` | `/configs` | Listar regras de configuração | não |
-| `POST` | `/process-retry` | Retentar falhas de forma idempotente | não |
-| `GET` | `/instructor/receivables/{receivable_id}` | Recebível com decisão de envio oculta | **sim** |
+| `GET` | `/receivables` | Listar recebÃ­veis com status e aging | nÃ£o |
+| `GET` | `/receivables/{receivable_id}` | Obter um recebÃ­vel | nÃ£o |
+| `GET` | `/receivables/aging` | RelatÃ³rio de aging em buckets SQL | nÃ£o |
+| `GET` | `/receivables/{receivable_id}/collection-decision` | Qual aÃ§Ã£o de cobranÃ§a se aplica | nÃ£o |
+| `POST` | `/receivables/{receivable_id}/send-collection` | Enviar aÃ§Ã£o, idempotente no mesmo dia | nÃ£o |
+| `POST` | `/receivables/{receivable_id}/write-off` | Baixar recebÃ­vel para CANCELADO | nÃ£o |
+| `POST` | `/receivables/bulk-send` | Lote por bucket com falha parcial | nÃ£o |
+| `GET` | `/history` | Listar eventos do histÃ³rico de cobranÃ§a | nÃ£o |
+| `GET` | `/configs` | Listar regras de configuraÃ§Ã£o | nÃ£o |
+| `POST` | `/process-retry` | Retentar falhas de forma idempotente | nÃ£o |
+| `GET` | `/instructor/receivables/{receivable_id}` | RecebÃ­vel com decisÃ£o de envio oculta | **sim** |
 
-**Total: 11 operações.**
+**Total: 11 operaÃ§Ãµes.**
 
-> `GET /history` é uma **rota compartilhada** com o grupo 08. Respondendo ao
-> grupo 07, devolve o histórico de cobrança (`HIS-*`); respondendo ao grupo 08,
-> devolve o histórico de desbloqueio (`UHI-*`). Para qualquer outro grupo,
+> `GET /history` Ã© uma **rota compartilhada** com o grupo 08. Respondendo ao
+> grupo 07, devolve o histÃ³rico de cobranÃ§a (`HIS-*`); respondendo ao grupo 08,
+> devolve o histÃ³rico de desbloqueio (`UHI-*`). Para qualquer outro grupo,
 > **404**.
 
 ### Como utilizar a API
 
-**GET — aging, decisão e histórico**
+**GET â€” aging, decisÃ£o e histÃ³rico**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/07/receivables?limit=2"
+curl -s "$BASE/api/v1/labs/cases/07/receivables?limit=2"
 
-# só vencidos, na faixa 16-30
-curl -s "$BASE/api/v1/labs/groups/07/receivables?overdue_only=true&faixa=16-30"
+# sÃ³ vencidos, na faixa 16-30
+curl -s "$BASE/api/v1/labs/cases/07/receivables?overdue_only=true&faixa=16-30"
 
-# relatório de aging por bucket
-curl -s "$BASE/api/v1/labs/groups/07/receivables/aging"
+# relatÃ³rio de aging por bucket
+curl -s "$BASE/api/v1/labs/cases/07/receivables/aging"
 # -> {"faixa":"1-15","quantidade":267,"valor_total":3955817.09}
 
-# um título e a ação que se aplica a ele
-curl -s "$BASE/api/v1/labs/groups/07/receivables/TIT-000001"
-curl -s "$BASE/api/v1/labs/groups/07/receivables/TIT-000001/collection-decision"
+# um tÃ­tulo e a aÃ§Ã£o que se aplica a ele
+curl -s "$BASE/api/v1/labs/cases/07/receivables/TIT-000001"
+curl -s "$BASE/api/v1/labs/cases/07/receivables/TIT-000001/collection-decision"
 
-# regras de configuração e histórico
-curl -s "$BASE/api/v1/labs/groups/07/configs?ativo=true"
-curl -s "$BASE/api/v1/labs/groups/07/history?id_titulo=TIT-000004"
+# regras de configuraÃ§Ã£o e histÃ³rico
+curl -s "$BASE/api/v1/labs/cases/07/configs?ativo=true"
+curl -s "$BASE/api/v1/labs/cases/07/history?id_titulo=TIT-000004"
 ```
 
-**POST — cobrança unitária, em lote, baixa e retry**
+**POST â€” cobranÃ§a unitÃ¡ria, em lote, baixa e retry**
 
 ```bash
-# 1. enviar a ação de cobrança do título
-curl -s -X POST "$BASE/api/v1/labs/groups/07/receivables/TIT-000001/send-collection" \
+# 1. enviar a aÃ§Ã£o de cobranÃ§a do tÃ­tulo
+curl -s -X POST "$BASE/api/v1/labs/cases/07/receivables/TIT-000001/send-collection" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa"
 # -> 200 {"id":"HIS-001157","acao":"IGNORADO","resultado":"...", ...}
 #    TIT-000001 ja esta PAGO, por isso o resultado e IGNORADO.
 #    Um titulo vencido (ex. TIT-000004) retorna ENVIAR_EMAIL com SUCESSO.
 
 # 2. ou em lote, por faixa de atraso
-curl -s -X POST "$BASE/api/v1/labs/groups/07/receivables/bulk-send" \
+curl -s -X POST "$BASE/api/v1/labs/cases/07/receivables/bulk-send" \
   -H "Content-Type: application/json" \
   -d '{"faixa":"1-15","limit":5}'
 # -> 200 {"processed":5,"success":4,"failed":0,"ignored":1,"outcomes":[...]}
 #    Titulos ja pagos ou fora da regra retornam como IGNORADO.
 
 # 3. dar baixa manual
-curl -s -X POST "$BASE/api/v1/labs/groups/07/receivables/TIT-000001/write-off" \
+curl -s -X POST "$BASE/api/v1/labs/cases/07/receivables/TIT-000001/write-off" \
   -H "Content-Type: application/json" \
   -d '{"motivo":"Cliente nao localizado apos 3 tentativas."}'
 # -> 200 status passa a "CANCELADO"
 
 # 4. reprocessar as falhas
-curl -s -X POST "$BASE/api/v1/labs/groups/07/process-retry" \
+curl -s -X POST "$BASE/api/v1/labs/cases/07/process-retry" \
   -H "Content-Type: application/json"
 # -> 200 {"processed":13,"items":[...]}
 ```
@@ -1113,135 +1113,135 @@ curl -s -X POST "$BASE/api/v1/labs/groups/07/process-retry" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Receivable` — 1.150 registros |
+| Tabela principal | `Receivable` â€” 1.150 registros |
 | Total do grupo | 1.450 registros em 3 tabelas |
 | `id_titulo` (path `receivable_id`) | `TIT-000001` |
 | `customer_id` | `CLI-00001` |
 | `customer_document` | `70.970.559/0001-21` (CNPJ) |
 | `config_id` | `CFG-0001` a `CFG-0005` (5 regras) |
-| `id` do histórico | `HIS-000004` — 295 eventos |
-| `status` do título | `ABERTO`, `VENCIDO`, `PAGO`, `CANCELADO` |
+| `id` do histÃ³rico | `HIS-000004` â€” 295 eventos |
+| `status` do tÃ­tulo | `ABERTO`, `VENCIDO`, `PAGO`, `CANCELADO` |
 | `faixa` | `em_dia`, `1-15`, `16-30`, `31-60`, `61-90`, `90+` |
 | `acao` da regra | `ENVIAR_EMAIL`, `ENVIAR_SMS`, `LIGAR`, `SUSPENDER` |
-| Configuração por faixa | `1-15`→e-mail, `16-30`→SMS, `31-60`→ligação, `61-90`→e-mail (escalada formal), `91+`→suspensão |
+| ConfiguraÃ§Ã£o por faixa | `1-15`â†’e-mail, `16-30`â†’SMS, `31-60`â†’ligaÃ§Ã£o, `61-90`â†’e-mail (escalada formal), `91+`â†’suspensÃ£o |
 
 ---
 
-# Grupo 08 — Desbloqueio em confiança
+# Grupo 08 â€” Desbloqueio em confianÃ§a
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Um cliente com serviço suspenso pede desbloqueio. O time de análise registra a
-solicitação, roda a consulta de crédito, aceita uma promessa de pagamento e
-aplica a regra de decisão — liberar, liberar parcialmente ou negar. Se liberar,
-o provisionamento é um mock. O endpoint de instrutor revela a decisão esperada.
+Um cliente com serviÃ§o suspenso pede desbloqueio. O time de anÃ¡lise registra a
+solicitaÃ§Ã£o, roda a consulta de crÃ©dito, aceita uma promessa de pagamento e
+aplica a regra de decisÃ£o â€” liberar, liberar parcialmente ou negar. Se liberar,
+o provisionamento Ã© um mock. O endpoint de instrutor revela a decisÃ£o esperada.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/08
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/08
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
 | path | `request_id` | `UR-000001` |
 | path | `customer_id` | `UC-000001` |
 | query `GET /unlock-requests` | `status` | `RECEBIDO`, `EM_ANALISE`, `AGUARDANDO_PROMESSA`, `APROVADO`, `REJEITADO` |
-| query `GET /unlock-requests` | `customer_id`, `search` | — |
+| query `GET /unlock-requests` | `customer_id`, `search` | â€” |
 | query `GET /contracts` | `contract_status` | `ATIVO` |
 | query `GET /invoices` | `customer_id`, `status` | `ABERTA`, `PAGA`, `VENCIDA` |
 | query `GET /credit-checks` | `customer_id`, `resultado` | `APROVADO`, `REJEITADO`, `ANALISE_MANUAL` |
 | query `GET /unlock-history` | `request_id`, `acao` | `acao` ex. `CRIAR` |
-| body `POST /unlock-requests` | `customer_id` **obrigatório** | `UC-000001` |
-| body `POST /unlock-requests` | `motivo` **obrigatório** | texto livre |
-| body `POST .../promise` | `promessa_pagamento_data` **obrigatório** | data `YYYY-MM-DD`, ex. `2026-09-30` |
-| body `POST .../decide` e `/provision` | `executed_by` | **opcional**, padrão `analista.lab` |
+| body `POST /unlock-requests` | `customer_id` **obrigatÃ³rio** | `UC-000001` |
+| body `POST /unlock-requests` | `motivo` **obrigatÃ³rio** | texto livre |
+| body `POST .../promise` | `promessa_pagamento_data` **obrigatÃ³rio** | data `YYYY-MM-DD`, ex. `2026-09-30` |
+| body `POST .../decide` e `/provision` | `executed_by` | **opcional**, padrÃ£o `analista.lab` |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/unlock-requests` | Listar solicitações de desbloqueio | não |
-| `GET` | `/unlock-requests/{request_id}` | Obter uma solicitação | não |
-| `POST` | `/unlock-requests` | Registrar solicitação de desbloqueio | não |
-| `POST` | `/unlock-requests/{request_id}/credit-check` | Consulta de crédito simulada | não |
-| `POST` | `/unlock-requests/{request_id}/promise` | Registrar promessa de pagamento | não |
-| `POST` | `/unlock-requests/{request_id}/decide` | Aplicar regra determinística de decisão | não |
-| `POST` | `/unlock-requests/{request_id}/provision` | Provisionar quando liberado | não |
-| `GET` | `/unlock-stats` | Agregados de desbloqueio | não |
-| `GET` | `/instructor/unlock-requests/{request_id}` | Solicitação com decisão esperada | **sim** |
-| `GET` | `/contracts` | Listar contratos | não |
-| `GET` | `/contracts/{customer_id}/summary` | Contrato, faturas e última consulta de crédito | não |
-| `GET` | `/credit-checks` | Listar consultas de crédito | não |
-| `GET` | `/invoices` | Listar faturas do contrato | não |
-| `GET` | `/unlock-history` | Listar histórico do workflow | não |
+| `GET` | `/unlock-requests` | Listar solicitaÃ§Ãµes de desbloqueio | nÃ£o |
+| `GET` | `/unlock-requests/{request_id}` | Obter uma solicitaÃ§Ã£o | nÃ£o |
+| `POST` | `/unlock-requests` | Registrar solicitaÃ§Ã£o de desbloqueio | nÃ£o |
+| `POST` | `/unlock-requests/{request_id}/credit-check` | Consulta de crÃ©dito simulada | nÃ£o |
+| `POST` | `/unlock-requests/{request_id}/promise` | Registrar promessa de pagamento | nÃ£o |
+| `POST` | `/unlock-requests/{request_id}/decide` | Aplicar regra determinÃ­stica de decisÃ£o | nÃ£o |
+| `POST` | `/unlock-requests/{request_id}/provision` | Provisionar quando liberado | nÃ£o |
+| `GET` | `/unlock-stats` | Agregados de desbloqueio | nÃ£o |
+| `GET` | `/instructor/unlock-requests/{request_id}` | SolicitaÃ§Ã£o com decisÃ£o esperada | **sim** |
+| `GET` | `/contracts` | Listar contratos | nÃ£o |
+| `GET` | `/contracts/{customer_id}/summary` | Contrato, faturas e Ãºltima consulta de crÃ©dito | nÃ£o |
+| `GET` | `/credit-checks` | Listar consultas de crÃ©dito | nÃ£o |
+| `GET` | `/invoices` | Listar faturas do contrato | nÃ£o |
+| `GET` | `/unlock-history` | Listar histÃ³rico do workflow | nÃ£o |
 
-**Total: 14 operações.**
+**Total: 14 operaÃ§Ãµes.**
 
-> Este grupo tem rota própria e rota compartilhada para os dois recursos, e
-> ambas respondem em produção com JSON idêntico (verificado em produção:
-> `unlock-stats` ≡ `stats` e `unlock-history` ≡ `history`). A rota
+> Este grupo tem rota prÃ³pria e rota compartilhada para os dois recursos, e
+> ambas respondem em produÃ§Ã£o com JSON idÃªntico (verificado em produÃ§Ã£o:
+> `unlock-stats` â‰¡ `stats` e `unlock-history` â‰¡ `history`). A rota
 > compartilhada `GET /stats` e a `GET /history` respondem pelo `group_id` da
-> URL e devolvem `404` para qualquer outro grupo. Prefira os paths próprios em
-> código novo.
+> URL e devolvem `404` para qualquer outro grupo. Prefira os paths prÃ³prios em
+> cÃ³digo novo.
 
 ### Como utilizar a API
 
-**GET — solicitações, contrato e agregados**
+**GET â€” solicitaÃ§Ãµes, contrato e agregados**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/08/unlock-requests?limit=2"
-curl -s "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001"
+curl -s "$BASE/api/v1/labs/cases/08/unlock-requests?limit=2"
+curl -s "$BASE/api/v1/labs/cases/08/unlock-requests/UR-000001"
 
 # por status
-curl -s "$BASE/api/v1/labs/groups/08/unlock-requests?status=AGUARDANDO_PROMESSA"
+curl -s "$BASE/api/v1/labs/cases/08/unlock-requests?status=AGUARDANDO_PROMESSA"
 
-# contrato, faturas e crédito do cliente
-curl -s "$BASE/api/v1/labs/groups/08/contracts?contract_status=ATIVO"
-curl -s "$BASE/api/v1/labs/groups/08/contracts/UC-000001/summary"
-curl -s "$BASE/api/v1/labs/groups/08/invoices?customer_id=UC-000001"
-curl -s "$BASE/api/v1/labs/groups/08/credit-checks?customer_id=UC-000001"
+# contrato, faturas e crÃ©dito do cliente
+curl -s "$BASE/api/v1/labs/cases/08/contracts?contract_status=ATIVO"
+curl -s "$BASE/api/v1/labs/cases/08/contracts/UC-000001/summary"
+curl -s "$BASE/api/v1/labs/cases/08/invoices?customer_id=UC-000001"
+curl -s "$BASE/api/v1/labs/cases/08/credit-checks?customer_id=UC-000001"
 
-# agregados: use a rota compartilhada que já está em produção
-curl -s "$BASE/api/v1/labs/groups/08/stats"
+# agregados: use a rota compartilhada que jÃ¡ estÃ¡ em produÃ§Ã£o
+curl -s "$BASE/api/v1/labs/cases/08/stats"
 # -> {"requests_by_status":{"AGUARDANDO_PROMESSA":185,"APROVADO":59,"EM_ANALISE":148,
 #            "RECEBIDO":592,"REJEITADO":126},
 #      "decisions_by_type":{"LIBERADO":59,"NEGADO":102,"PARCIAL":24}}
 ```
 
-**POST — fluxo completo de desbloqueio**
+**POST â€” fluxo completo de desbloqueio**
 
 ```bash
-# 1. registrar a solicitação
-curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests" \
+# 1. registrar a solicitaÃ§Ã£o
+curl -s -X POST "$BASE/api/v1/labs/cases/08/unlock-requests" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{"customer_id":"UC-000001",
        "motivo":"Consumidor deseja liberar o acesso para manter a operacao enquanto regulariza a fatura."}'
 # -> 201 {"request_id":"UR-001111","protocol":"PRT-00001111","status":"RECEBIDO", ...}
 
-# 2. consulta de crédito simulada
-curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001/credit-check" \
+# 2. consulta de crÃ©dito simulada
+curl -s -X POST "$BASE/api/v1/labs/cases/08/unlock-requests/UR-000001/credit-check" \
   -H "Content-Type: application/json"
 # -> 200 {"check_id":"CHK-000001","score":357,"limite_credito":720.0,
 #          "usado":720.0,"disponivel":0.0,"resultado":"REJEITADO", ...}
 
 # 3. registrar a promessa de pagamento
-curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001/promise" \
+curl -s -X POST "$BASE/api/v1/labs/cases/08/unlock-requests/UR-000001/promise" \
   -H "Content-Type: application/json" \
   -d '{"promessa_pagamento_data":"2026-09-30"}'
 # -> 200 status passa a "AGUARDANDO_PROMESSA"
 
-# 4. aplicar a regra de decisão (executed_by e opcional)
-curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001/decide" \
+# 4. aplicar a regra de decisÃ£o (executed_by e opcional)
+curl -s -X POST "$BASE/api/v1/labs/cases/08/unlock-requests/UR-000001/decide" \
   -H "Content-Type: application/json" \
   -d '{"executed_by":"analista.lab"}'
 # -> 200 {"decision_id":"DEC-000001","decision":"NEGADO",
 #          "justification":"Risco de credito ou inadimplencia acima do tolerado para desbloqueio.", ...}
 
-# 5. se a decisão foi LIBERADO, provisionar
-curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001/provision" \
+# 5. se a decisÃ£o foi LIBERADO, provisionar
+curl -s -X POST "$BASE/api/v1/labs/cases/08/unlock-requests/UR-000001/provision" \
   -H "Content-Type: application/json" \
   -d '{"executed_by":"analista.lab"}'
 ```
@@ -1250,111 +1250,111 @@ curl -s -X POST "$BASE/api/v1/labs/groups/08/unlock-requests/UR-000001/provision
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `UnlockRequest` — 1.110 registros |
+| Tabela principal | `UnlockRequest` â€” 1.110 registros |
 | Total do grupo | 6.391 registros em 6 tabelas |
 | `request_id` | `UR-000001` |
 | `protocol` | `PRT-00000001` |
-| `customer_id` | `UC-000001` — 760 contratos |
-| `invoice_id` | `INV-000001-01` — 2.383 faturas |
-| `check_id` | `CHK-000001` — 380 consultas de crédito |
-| `history_id` | `UHI-000001-1` — 1.573 eventos |
+| `customer_id` | `UC-000001` â€” 760 contratos |
+| `invoice_id` | `INV-000001-01` â€” 2.383 faturas |
+| `check_id` | `CHK-000001` â€” 380 consultas de crÃ©dito |
+| `history_id` | `UHI-000001-1` â€” 1.573 eventos |
 | `decision_id` | `DEC-000001` |
-| `status` da solicitação | `RECEBIDO`, `EM_ANALISE`, `AGUARDANDO_PROMESSA`, `APROVADO`, `REJEITADO` |
+| `status` da solicitaÃ§Ã£o | `RECEBIDO`, `EM_ANALISE`, `AGUARDANDO_PROMESSA`, `APROVADO`, `REJEITADO` |
 | `decision` | `LIBERADO`, `PARCIAL`, `NEGADO` |
-| `resultado` do crédito | `APROVADO`, `REJEITADO`, `ANALISE_MANUAL` |
+| `resultado` do crÃ©dito | `APROVADO`, `REJEITADO`, `ANALISE_MANUAL` |
 | `contract_status` | `ATIVO` |
 
 ---
 
-# Grupo 09 — Onboarding de RH
+# Grupo 09 â€” Onboarding de RH
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
 Um candidato foi aprovado e precisa ser onboardado: abrir o registro, concede
-acessos a sistemas por nível de permissão, solicitar equipamentos, registrar as
-verificações de segurança e acompanhar as tarefas até a conclusão. O exercício
-inclui lidar com exceções de admissão. O ground truth do candidato está no
+acessos a sistemas por nÃ­vel de permissÃ£o, solicitar equipamentos, registrar as
+verificaÃ§Ãµes de seguranÃ§a e acompanhar as tarefas atÃ© a conclusÃ£o. O exercÃ­cio
+inclui lidar com exceÃ§Ãµes de admissÃ£o. O ground truth do candidato estÃ¡ no
 endpoint de instrutor.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/09
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/09
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `candidate_id` | **`CAND-00001`** — o path param se chama `candidate_id`, mas o campo na resposta é `id_candidato` |
+| path | `candidate_id` | **`CAND-00001`** â€” o path param se chama `candidate_id`, mas o campo na resposta Ã© `id_candidato` |
 | path | `equipment_id` | `EQP-00001-1` |
 | query `GET /candidates` | `status` | `APROVADO`, `EM_ANALISE`, `EM_ONBOARDING`, `CONCLUIDO`, `REJEITADO` |
-| query `GET /candidates` | `departamento` | `Tecnologia`, `Financeiro`, `RH`, `Jurídico`, `Marketing`, `Operacoes` |
-| query `GET /candidates` | `admissao_excecao`, `search` | — |
+| query `GET /candidates` | `departamento` | `Tecnologia`, `Financeiro`, `RH`, `JurÃ­dico`, `Marketing`, `Operacoes` |
+| query `GET /candidates` | `admissao_excecao`, `search` | â€” |
 | query `GET /access-matrix` | `candidate_id`, `nivel_acesso` | `LEITURA`, `ESCRITA`, `ADMIN` |
 | query `GET /equipment` | `candidate_id`, `status` | `SOLICITADO`, `EMPRESTADO` |
 | query `GET /security-approvals` | `candidate_id`, `status` | `PENDENTE`, `APROVADO`, `REPROVADO`, `EXCEPCAO_APROVADA` |
-| query `GET /tasks` | `candidate_id`, `concluida` | — |
-| body `POST /candidates` | `nome`, `email`, `cpf`, `cargo`, `departamento`, `data_admissao`, `decisao_admissao_esperada` **obrigatórios** | ver abaixo |
-| body `POST /candidates` | `admissao_excecao` | padrão `false`; `admissao_motivo` opcional |
-| body `POST .../access-matrix` | `sistema`, `perfil`, `nivel_acesso` **obrigatórios** | `sistema` ∈ `hris`, `erp-financeiro`, `crm`, `bi`, `service-desk`; `perfil` ∈ `basico`, `analista`, `gestor` |
-| body `POST .../access-matrix` | `aprovado` | padrão `true`; `aprovador` opcional |
-| body `POST .../equipment` | `tipo`, `modelo`, `serial`, `solicitacao_motivo` **obrigatórios** | `tipo` ∈ `NOTEBOOK`, `MONITOR`, `CRACHA` |
-| body `POST .../security-approvals` | `tipo_verificacao`, `status` **obrigatórios** | `tipo_verificacao` ∈ `BACKGROUND_CHECK`, `ANTECEDENTES`, `RG_CPF`, `ACESSO_PRECIFICADO` |
+| query `GET /tasks` | `candidate_id`, `concluida` | â€” |
+| body `POST /candidates` | `nome`, `email`, `cpf`, `cargo`, `departamento`, `data_admissao`, `decisao_admissao_esperada` **obrigatÃ³rios** | ver abaixo |
+| body `POST /candidates` | `admissao_excecao` | padrÃ£o `false`; `admissao_motivo` opcional |
+| body `POST .../access-matrix` | `sistema`, `perfil`, `nivel_acesso` **obrigatÃ³rios** | `sistema` âˆˆ `hris`, `erp-financeiro`, `crm`, `bi`, `service-desk`; `perfil` âˆˆ `basico`, `analista`, `gestor` |
+| body `POST .../access-matrix` | `aprovado` | padrÃ£o `true`; `aprovador` opcional |
+| body `POST .../equipment` | `tipo`, `modelo`, `serial`, `solicitacao_motivo` **obrigatÃ³rios** | `tipo` âˆˆ `NOTEBOOK`, `MONITOR`, `CRACHA` |
+| body `POST .../security-approvals` | `tipo_verificacao`, `status` **obrigatÃ³rios** | `tipo_verificacao` âˆˆ `BACKGROUND_CHECK`, `ANTECEDENTES`, `RG_CPF`, `ACESSO_PRECIFICADO` |
 | body `POST .../security-approvals` | `verificado_por`, `parecer` | opcionais |
-| body `POST /equipment/{id}/issue` | — | sem body |
+| body `POST /equipment/{id}/issue` | â€” | sem body |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/candidates` | Listar candidatos | não |
-| `GET` | `/candidates/{candidate_id}` | Obter um candidato | não |
-| `POST` | `/candidates` | Criar registro de intake | não |
-| `GET` | `/candidates/{candidate_id}/onboarding-status` | Status consolidado do onboarding | não |
+| `GET` | `/candidates` | Listar candidatos | nÃ£o |
+| `GET` | `/candidates/{candidate_id}` | Obter um candidato | nÃ£o |
+| `POST` | `/candidates` | Criar registro de intake | nÃ£o |
+| `GET` | `/candidates/{candidate_id}/onboarding-status` | Status consolidado do onboarding | nÃ£o |
 | `GET` | `/instructor/candidates/{candidate_id}` | Ground truth do candidato | **sim** |
-| `POST` | `/candidates/{candidate_id}/access-matrix` | Conceder acesso | não |
-| `POST` | `/candidates/{candidate_id}/equipment` | Solicitar equipamento | não |
-| `POST` | `/candidates/{candidate_id}/security-approvals` | Registrar verificação de segurança | não |
-| `GET` | `/access-matrix` | Listar linhas de matriz de acesso | não |
-| `GET` | `/equipment` | Listar equipamentos solicitados | não |
-| `POST` | `/equipment/{equipment_id}/issue` | Emitir equipamento | não |
-| `GET` | `/onboardings` | Listar registros de onboarding | não |
-| `GET` | `/tasks` | Listar tarefas | não |
-| `GET` | `/security-approvals` | Listar aprovações de segurança | não |
-| `GET` | `/onboarding-stats` | Agregados de onboarding | não |
+| `POST` | `/candidates/{candidate_id}/access-matrix` | Conceder acesso | nÃ£o |
+| `POST` | `/candidates/{candidate_id}/equipment` | Solicitar equipamento | nÃ£o |
+| `POST` | `/candidates/{candidate_id}/security-approvals` | Registrar verificaÃ§Ã£o de seguranÃ§a | nÃ£o |
+| `GET` | `/access-matrix` | Listar linhas de matriz de acesso | nÃ£o |
+| `GET` | `/equipment` | Listar equipamentos solicitados | nÃ£o |
+| `POST` | `/equipment/{equipment_id}/issue` | Emitir equipamento | nÃ£o |
+| `GET` | `/onboardings` | Listar registros de onboarding | nÃ£o |
+| `GET` | `/tasks` | Listar tarefas | nÃ£o |
+| `GET` | `/security-approvals` | Listar aprovaÃ§Ãµes de seguranÃ§a | nÃ£o |
+| `GET` | `/onboarding-stats` | Agregados de onboarding | nÃ£o |
 
-**Total: 15 operações.**
+**Total: 15 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — candidatos e progresso**
+**GET â€” candidatos e progresso**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/09/candidates?limit=2"
-curl -s "$BASE/api/v1/labs/groups/09/candidates/CAND-00001"
+curl -s "$BASE/api/v1/labs/cases/09/candidates?limit=2"
+curl -s "$BASE/api/v1/labs/cases/09/candidates/CAND-00001"
 
-# candidatos aprovados com exceção de admissão
-curl -s "$BASE/api/v1/labs/groups/09/candidates?status=APROVADO&admissao_excecao=true"
+# candidatos aprovados com exceÃ§Ã£o de admissÃ£o
+curl -s "$BASE/api/v1/labs/cases/09/candidates?status=APROVADO&admissao_excecao=true"
 
 # progresso consolidado
-curl -s "$BASE/api/v1/labs/groups/09/candidates/CAND-00001/onboarding-status"
+curl -s "$BASE/api/v1/labs/cases/09/candidates/CAND-00001/onboarding-status"
 
-# acessos, equipamentos, verificações e tarefas do candidato
-curl -s "$BASE/api/v1/labs/groups/09/access-matrix?candidate_id=CAND-00001"
-curl -s "$BASE/api/v1/labs/groups/09/equipment?candidate_id=CAND-00001&status=SOLICITADO"
-curl -s "$BASE/api/v1/labs/groups/09/security-approvals?candidate_id=CAND-00001"
-curl -s "$BASE/api/v1/labs/groups/09/tasks?candidate_id=CAND-00001&concluida=false"
+# acessos, equipamentos, verificaÃ§Ãµes e tarefas do candidato
+curl -s "$BASE/api/v1/labs/cases/09/access-matrix?candidate_id=CAND-00001"
+curl -s "$BASE/api/v1/labs/cases/09/equipment?candidate_id=CAND-00001&status=SOLICITADO"
+curl -s "$BASE/api/v1/labs/cases/09/security-approvals?candidate_id=CAND-00001"
+curl -s "$BASE/api/v1/labs/cases/09/tasks?candidate_id=CAND-00001&concluida=false"
 
 # agregados
-curl -s "$BASE/api/v1/labs/groups/09/onboarding-stats"
+curl -s "$BASE/api/v1/labs/cases/09/onboarding-stats"
 ```
 
-**POST — intake e onboarding**
+**POST â€” intake e onboarding**
 
 ```bash
 # 1. criar o intake do candidato
-curl -s -X POST "$BASE/api/v1/labs/groups/09/candidates" \
+curl -s -X POST "$BASE/api/v1/labs/cases/09/candidates" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "nome":"Joana Souza",
@@ -1368,187 +1368,187 @@ curl -s -X POST "$BASE/api/v1/labs/groups/09/candidates" \
 # -> 201 {"id_candidato":"CAND-001033","status":"EM_ANALISE", ...}
 
 # 2. conceder acesso (capture o id_candidato da resposta anterior)
-curl -s -X POST "$BASE/api/v1/labs/groups/09/candidates/CAND-00001/access-matrix" \
+curl -s -X POST "$BASE/api/v1/labs/cases/09/candidates/CAND-00001/access-matrix" \
   -H "Content-Type: application/json" \
   -d '{"sistema":"hris","perfil":"basico","nivel_acesso":"LEITURA"}'
 # -> 201 {"id":"ACC-CAND-00001-2","aprovado":true, ...}
 
 # 3. solicitar equipamento
-curl -s -X POST "$BASE/api/v1/labs/groups/09/candidates/CAND-00001/equipment" \
+curl -s -X POST "$BASE/api/v1/labs/cases/09/candidates/CAND-00001/equipment" \
   -H "Content-Type: application/json" \
   -d '{"tipo":"NOTEBOOK","modelo":"QuantumBook Pro 14","serial":"G09-00001-9","solicitacao_motivo":"Kit padrao de admissao"}'
 # -> 201 {"id":"EQP-CAND-00001-3","status":"SOLICITADO", ...}
 
 # 4. registrar a verificacao de seguranca
-curl -s -X POST "$BASE/api/v1/labs/groups/09/candidates/CAND-00001/security-approvals" \
+curl -s -X POST "$BASE/api/v1/labs/cases/09/candidates/CAND-00001/security-approvals" \
   -H "Content-Type: application/json" \
   -d '{"tipo_verificacao":"BACKGROUND_CHECK","status":"APROVADO","verificado_por":"seg.1"}'
 # -> 200 {"id":"SAP-CAND-00001-5", ...}
 
 # 5. emitir o equipamento (o EquipmentIssueBookResponse nao retorna o
 #    equipamento; capture o id da resposta do passo 3)
-curl -s -X POST "$BASE/api/v1/labs/groups/09/equipment/EQP-00001-1/issue" \
+curl -s -X POST "$BASE/api/v1/labs/cases/09/equipment/EQP-00001-1/issue" \
   -H "Content-Type: application/json"
 # -> 200 status passa a "EMPRESTADO"
 ```
 
 > Os passos 2 a 5 usam o candidato semeado `CAND-00001` para que as respostas
 > observadas sejam as do seed. Em um script real, troque por `CAND-001033`
-> (o `id_candidato` do passo 1) e capture o `id` de cada resposta — o passo 3
-> devolve `EQP-...` e o passo 4 devolve `SAP-...`. O passo 5 é a única
-> transição de estado sobre equipamento e precisa de um `SOLICITADO`
+> (o `id_candidato` do passo 1) e capture o `id` de cada resposta â€” o passo 3
+> devolve `EQP-...` e o passo 4 devolve `SAP-...`. O passo 5 Ã© a Ãºnica
+> transiÃ§Ã£o de estado sobre equipamento e precisa de um `SOLICITADO`
 > diferente do que foi emitido.
 
 ### IDs, enums e volumes
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Candidate` — 1.032 registros |
+| Tabela principal | `Candidate` â€” 1.032 registros |
 | Total do grupo | 14.792 registros em 6 tabelas |
 | `id_candidato` (path `candidate_id`) | `CAND-00001` |
-| `id` da matriz de acesso | `ACC-00001-1` — 1.032 linhas |
-| `id` do equipamento | `EQP-00001-1` — 2.408 equipamentos |
-| `id` da verificação | `SAP-00001-1` — 4.128 verificações |
+| `id` da matriz de acesso | `ACC-00001-1` â€” 1.032 linhas |
+| `id` do equipamento | `EQP-00001-1` â€” 2.408 equipamentos |
+| `id` da verificaÃ§Ã£o | `SAP-00001-1` â€” 4.128 verificaÃ§Ãµes |
 | `id_onboarding` | `ONB-00001` |
-| `id` da tarefa | `TSK-00001-1` — 5.160 tarefas |
+| `id` da tarefa | `TSK-00001-1` â€” 5.160 tarefas |
 | `status` do candidato | `APROVADO`, `EM_ANALISE`, `EM_ONBOARDING`, `CONCLUIDO`, `REJEITADO` |
 | `nivel_acesso` | `LEITURA`, `ESCRITA`, `ADMIN` |
 | `sistema` | `hris`, `erp-financeiro`, `crm`, `bi`, `service-desk` |
 | `perfil` | `basico`, `analista`, `gestor` |
-| `departamento` | `Tecnologia`, `Financeiro`, `RH`, `Jurídico`, `Marketing`, `Operacoes` |
+| `departamento` | `Tecnologia`, `Financeiro`, `RH`, `JurÃ­dico`, `Marketing`, `Operacoes` |
 | `cargo` | `Analista de Dados`, `Analista Financeiro`, `Analista de Marketing`, `Coordenador de Operacoes`, `Business Partner RH`, `Especialista em Seguranca` |
 
 ---
 
-# Grupo 10 — Clínica: confirmação de consultas
+# Grupo 10 â€” ClÃ­nica: confirmaÃ§Ã£o de consultas
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Uma clínica atende por WhatsApp. O paciente manda mensagem para confirmar, cancelar
-ou remarcar a consulta, e às vezes a mensagem é ambígua e exige revisão humana.
-O fluxo é classificar a intenção, aplicá-la à consulta vinculada, os horários
-livres da lista de espera e registrar tudo no log do workflow. A classificação
-real fica escondida para você comparar.
+Uma clÃ­nica atende por WhatsApp. O paciente manda mensagem para confirmar, cancelar
+ou remarcar a consulta, e Ã s vezes a mensagem Ã© ambÃ­gua e exige revisÃ£o humana.
+O fluxo Ã© classificar a intenÃ§Ã£o, aplicÃ¡-la Ã  consulta vinculada, os horÃ¡rios
+livres da lista de espera e registrar tudo no log do workflow. A classificaÃ§Ã£o
+real fica escondida para vocÃª comparar.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/10
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/10
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
 | path | `message_id` | `MSG-000001` |
 | path | `appointment_id` | `APT-000001` |
 | path | `waitlist_id` | `WTL-000003` |
 | path | `slot_id` | `SLT-00001` |
-| path | `professional_id` | `PRO-001` — 16 profissionais |
+| path | `professional_id` | `PRO-001` â€” 16 profissionais |
 | query `GET /patient-messages` | `intent` | `CONFIRMAR`, `CANCELAR`, `REMARCAR`, `DUVIDA`, `RECUSA`, `RUIDO`, `SAUDACAO` |
 | query `GET /patient-messages` | `human_review` | `true`/`false` |
-| query `GET /patient-messages` | `search` | — |
+| query `GET /patient-messages` | `search` | â€” |
 | query `GET /appointments` | `status` | `AGENDADA`, `CONFIRMADA`, `REMARCADA`, `CANCELADA_POR_PACIENTE` |
-| query `GET /appointments` | `professional`, `start_at`, `end_at`, `search` | — |
+| query `GET /appointments` | `professional`, `start_at`, `end_at`, `search` | â€” |
 | query `GET /slots` | `professional`, `disponivel`, `date` | `disponivel=true` retorna os livres |
 | query `GET /waitlist` | `patient_id`, `status` | `AGUARDANDO`, `OFERECIDO` |
-| query `GET /workflow-logs` | `appointment_id`, `message_id` | — |
-| body `POST /patient-messages` | `wa_id`, `telefone`, `mensagem` **obrigatórios** | `wa_id` ex. `wa-5511000000001` — **único**, repetir → 409 |
-| body `POST .../classify` | `intent`, `confianca`, `origem`, `reviewed_by` | todos opcionais; `origem` padrão `REGRA`; `confianca` é `0.0`–`1.0` |
-| body `POST /waitlist` | `patient_id`, `especialidade`, `preferencia_data` **obrigatórios** | `especialidade` ∈ `Cardiologia`, `Dermatologia`, `Neurologia`, `Ortopedia`, `Pediatria` |
-| body `POST .../confirm`, `/cancel`, `/reschedule`, `/offer` | — | sem body |
+| query `GET /workflow-logs` | `appointment_id`, `message_id` | â€” |
+| body `POST /patient-messages` | `wa_id`, `telefone`, `mensagem` **obrigatÃ³rios** | `wa_id` ex. `wa-5511000000001` â€” **Ãºnico**, repetir â†’ 409 |
+| body `POST .../classify` | `intent`, `confianca`, `origem`, `reviewed_by` | todos opcionais; `origem` padrÃ£o `REGRA`; `confianca` Ã© `0.0`â€“`1.0` |
+| body `POST /waitlist` | `patient_id`, `especialidade`, `preferencia_data` **obrigatÃ³rios** | `especialidade` âˆˆ `Cardiologia`, `Dermatologia`, `Neurologia`, `Ortopedia`, `Pediatria` |
+| body `POST .../confirm`, `/cancel`, `/reschedule`, `/offer` | â€” | sem body |
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/patient-messages` | Listar mensagens do paciente | não |
-| `GET` | `/patient-messages/{message_id}` | Obter uma mensagem | não |
-| `POST` | `/patient-messages` | Ingerir mensagem de WhatsApp | não |
-| `POST` | `/patient-messages/{message_id}/classify` | Classificar ou revisar mensagem | não |
-| `POST` | `/patient-messages/{message_id}/apply` | Aplicar intenção à consulta vinculada | não |
-| `GET` | `/patient-messages/{message_id}/history` | Histórico do workflow da mensagem | não |
-| `GET` | `/instructor/patient-messages/{message_id}` | Campos de classificação ocultos | **sim** |
-| `GET` | `/appointments` | Listar consultas | não |
-| `GET` | `/appointments/{appointment_id}` | Obter uma consulta | não |
-| `POST` | `/appointments/{appointment_id}/confirm` | Confirmar consulta | não |
-| `POST` | `/appointments/{appointment_id}/cancel` | Cancelar consulta | não |
-| `POST` | `/appointments/{appointment_id}/reschedule` | Remendar consulta | não |
-| `GET` | `/slots` | Listar horários disponíveis | não |
-| `GET` | `/waitlist` | Listar lista de espera | não |
-| `POST` | `/waitlist` | Entrar na lista de espera | não |
-| `POST` | `/waitlist/{waitlist_id}/offer` | Oferecer horário livre | não |
-| `GET` | `/professionals` | Listar profissionais de saúde | não |
-| `GET` | `/workflow-logs` | Listar logs do workflow | não |
-| `GET` | `/clinic-stats` | Agregados da clínica | não |
+| `GET` | `/patient-messages` | Listar mensagens do paciente | nÃ£o |
+| `GET` | `/patient-messages/{message_id}` | Obter uma mensagem | nÃ£o |
+| `POST` | `/patient-messages` | Ingerir mensagem de WhatsApp | nÃ£o |
+| `POST` | `/patient-messages/{message_id}/classify` | Classificar ou revisar mensagem | nÃ£o |
+| `POST` | `/patient-messages/{message_id}/apply` | Aplicar intenÃ§Ã£o Ã  consulta vinculada | nÃ£o |
+| `GET` | `/patient-messages/{message_id}/history` | HistÃ³rico do workflow da mensagem | nÃ£o |
+| `GET` | `/instructor/patient-messages/{message_id}` | Campos de classificaÃ§Ã£o ocultos | **sim** |
+| `GET` | `/appointments` | Listar consultas | nÃ£o |
+| `GET` | `/appointments/{appointment_id}` | Obter uma consulta | nÃ£o |
+| `POST` | `/appointments/{appointment_id}/confirm` | Confirmar consulta | nÃ£o |
+| `POST` | `/appointments/{appointment_id}/cancel` | Cancelar consulta | nÃ£o |
+| `POST` | `/appointments/{appointment_id}/reschedule` | Remendar consulta | nÃ£o |
+| `GET` | `/slots` | Listar horÃ¡rios disponÃ­veis | nÃ£o |
+| `GET` | `/waitlist` | Listar lista de espera | nÃ£o |
+| `POST` | `/waitlist` | Entrar na lista de espera | nÃ£o |
+| `POST` | `/waitlist/{waitlist_id}/offer` | Oferecer horÃ¡rio livre | nÃ£o |
+| `GET` | `/professionals` | Listar profissionais de saÃºde | nÃ£o |
+| `GET` | `/workflow-logs` | Listar logs do workflow | nÃ£o |
+| `GET` | `/clinic-stats` | Agregados da clÃ­nica | nÃ£o |
 
-**Total: 19 operações.**
+**Total: 19 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — agenda, horários e lista de espera**
+**GET â€” agenda, horÃ¡rios e lista de espera**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/10/patient-messages?limit=2"
-curl -s "$BASE/api/v1/labs/groups/10/patient-messages/MSG-000001"
-curl -s "$BASE/api/v1/labs/groups/10/patient-messages/MSG-000001/history"
+curl -s "$BASE/api/v1/labs/cases/10/patient-messages?limit=2"
+curl -s "$BASE/api/v1/labs/cases/10/patient-messages/MSG-000001"
+curl -s "$BASE/api/v1/labs/cases/10/patient-messages/MSG-000001/history"
 
 # mensagens que precisam de revisao humana
-curl -s "$BASE/api/v1/labs/groups/10/patient-messages?human_review=true"
+curl -s "$BASE/api/v1/labs/cases/10/patient-messages?human_review=true"
 
 # agenda
-curl -s "$BASE/api/v1/labs/groups/10/appointments?status=AGENDADA&limit=2"
-curl -s "$BASE/api/v1/labs/groups/10/appointments/APT-000001"
+curl -s "$BASE/api/v1/labs/cases/10/appointments?status=AGENDADA&limit=2"
+curl -s "$BASE/api/v1/labs/cases/10/appointments/APT-000001"
 
 # horarios livres
-curl -s "$BASE/api/v1/labs/groups/10/slots?disponivel=true&limit=2"
+curl -s "$BASE/api/v1/labs/cases/10/slots?disponivel=true&limit=2"
 
 # profissionais e lista de espera
-curl -s "$BASE/api/v1/labs/groups/10/professionals"
-curl -s "$BASE/api/v1/labs/groups/10/waitlist?status=AGUARDANDO"
-curl -s "$BASE/api/v1/labs/groups/10/workflow-logs?appointment_id=APT-000001"
-curl -s "$BASE/api/v1/labs/groups/10/clinic-stats"
+curl -s "$BASE/api/v1/labs/cases/10/professionals"
+curl -s "$BASE/api/v1/labs/cases/10/waitlist?status=AGUARDANDO"
+curl -s "$BASE/api/v1/labs/cases/10/workflow-logs?appointment_id=APT-000001"
+curl -s "$BASE/api/v1/labs/cases/10/clinic-stats"
 ```
 
-**POST — intake, classificação e agenda**
+**POST â€” intake, classificaÃ§Ã£o e agenda**
 
 ```bash
 # 1. ingerir a mensagem do WhatsApp (wa_id precisa ser inedito)
-curl -s -X POST "$BASE/api/v1/labs/groups/10/patient-messages" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/patient-messages" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{"wa_id":"wa-5511999999999","telefone":"7199999999","mensagem":"Confirmo minha consulta."}'
 # -> 201 {"message_id":"MSG-001049","human_review":false, ...}
 # -> 409 {"detail":"wa_id already exists"} se o wa_id ja existir
 
 # 2. classificar (revisao humana quando a confianca e baixa)
-curl -s -X POST "$BASE/api/v1/labs/groups/10/patient-messages/MSG-000001/classify" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/patient-messages/MSG-000001/classify" \
   -H "Content-Type: application/json" \
   -d '{"intent":"CONFIRMAR","confianca":0.95,"origem":"REGRA"}'
 # -> 200 {"id":"LBL-001049","message_id":"MSG-000001","intent":"CONFIRMAR","confianca":0.95, ...}
 
 # 3. aplicar a intencao a consulta vinculada
-curl -s -X POST "$BASE/api/v1/labs/groups/10/patient-messages/MSG-000001/apply" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/patient-messages/MSG-000001/apply" \
   -H "Content-Type: application/json"
 
 # 4. ou agir direto na consulta (cada acao consome o agendamento, use um por acao)
-curl -s -X POST "$BASE/api/v1/labs/groups/10/appointments/APT-000004/confirm" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/appointments/APT-000004/confirm" \
   -H "Content-Type: application/json"
 # -> 200 CONFIRMADA
 
-curl -s -X POST "$BASE/api/v1/labs/groups/10/appointments/APT-000006/cancel" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/appointments/APT-000006/cancel" \
   -H "Content-Type: application/json"
 # -> 200 CANCELADA_POR_PACIENTE
 
-curl -s -X POST "$BASE/api/v1/labs/groups/10/appointments/APT-000007/reschedule" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/appointments/APT-000007/reschedule" \
   -H "Content-Type: application/json"
 # -> 200 REMARCADA
 
 # 5. lista de espera
-curl -s -X POST "$BASE/api/v1/labs/groups/10/waitlist" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/waitlist" \
   -H "Content-Type: application/json" \
   -d '{"patient_id":"wa-5511000000003","especialidade":"Cardiologia","preferencia_data":"2026-09-20T14:00:00"}'
 # -> 201 {"id":"WTL-001047","status":"AGUARDANDO", ...}
-curl -s -X POST "$BASE/api/v1/labs/groups/10/waitlist/WTL-000003/offer" \
+curl -s -X POST "$BASE/api/v1/labs/cases/10/waitlist/WTL-000003/offer" \
   -H "Content-Type: application/json"
 # -> 200 {"status":"OFERECIDO","offered_slot_id":"SLT-00200", ...}
 ```
@@ -1557,120 +1557,120 @@ curl -s -X POST "$BASE/api/v1/labs/groups/10/waitlist/WTL-000003/offer" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `Appointment` — 1.048 registros |
+| Tabela principal | `Appointment` â€” 1.048 registros |
 | Total do grupo | 4.598 registros em 7 tabelas |
-| `message_id` | `MSG-000001` — 1.048 mensagens |
-| `appointment_id` | `APT-000001` — 1.048 consultas |
-| `professional_id` | `PRO-001` — 16 profissionais |
-| `slot_id` | `SLT-00001` — 240 slots |
-| `waitlist_id` | `WTL-000003` — 150 entradas |
-| `id` do log | `WFL-000001` — 1.048 logs |
-| `wa_id` | `wa-5511000000001` — **único por paciente** |
+| `message_id` | `MSG-000001` â€” 1.048 mensagens |
+| `appointment_id` | `APT-000001` â€” 1.048 consultas |
+| `professional_id` | `PRO-001` â€” 16 profissionais |
+| `slot_id` | `SLT-00001` â€” 240 slots |
+| `waitlist_id` | `WTL-000003` â€” 150 entradas |
+| `id` do log | `WFL-000001` â€” 1.048 logs |
+| `wa_id` | `wa-5511000000001` â€” **Ãºnico por paciente** |
 | `intent` | `CONFIRMAR`, `CANCELAR`, `REMARCAR`, `DUVIDA`, `RECUSA`, `RUIDO`, `SAUDACAO` |
 | `status` da consulta | `AGENDADA`, `CONFIRMADA`, `REMARCADA`, `CANCELADA_POR_PACIENTE` |
 | `especialidade` | `Cardiologia`, `Dermatologia`, `Neurologia`, `Ortopedia`, `Pediatria` |
 
 ---
 
-# Grupo 11 — Evidências de restore
+# Grupo 11 â€” EvidÃªncias de restore
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Depois de um restore de sistema, alguém precisa anexar a evidência do que foi
-testado: configuração, data/hora, resultado, versão antes e depois, duração e
-responsável. O exercício é revisar essa evidência, detectar divergências e
-campos faltantes, registrar o parecer no registro de evidências e abrir um plano
-de ação quando o restore falhar.
+Depois de um restore de sistema, alguÃ©m precisa anexar a evidÃªncia do que foi
+testado: configuraÃ§Ã£o, data/hora, resultado, versÃ£o antes e depois, duraÃ§Ã£o e
+responsÃ¡vel. O exercÃ­cio Ã© revisar essa evidÃªncia, detectar divergÃªncias e
+campos faltantes, registrar o parecer no registro de evidÃªncias e abrir um plano
+de aÃ§Ã£o quando o restore falhar.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/11
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/11
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `email_id` | `EML-000001` — 1.024 e-mails |
-| path | `evidence_id` | `EVD-000001` — 1.024 evidências |
-| path | `action_plan_id` | `ACT-000004` — 409 planos |
-| path/body | `IC` | `IC-000001` — **único**, ver aviso abaixo |
+| path | `email_id` | `EML-000001` â€” 1.024 e-mails |
+| path | `evidence_id` | `EVD-000001` â€” 1.024 evidÃªncias |
+| path | `action_plan_id` | `ACT-000004` â€” 409 planos |
+| path/body | `IC` | `IC-000001` â€” **Ãºnico**, ver aviso abaixo |
 | query `GET /emails` | `severidade` | `ALTA`, `MEDIA`, `BAIXA` |
-| query `GET /emails` | `search` | — |
+| query `GET /emails` | `search` | â€” |
 | query `GET /evidence` | `resultado` | `SUCESSO`, `PARCIAL`, `FALHA` |
 | query `GET /evidence` | `sistema` | `erp`, `crm`, `billing`, `dw` |
 | query `GET /registry` | `status` | `EM_ANALISE`, `APROVADO`, `REPROVADO` |
 | query `GET /action-plans` | `evidence_id`, `status` | `PENDENTE`, `CONCLUIDA` |
-| body `POST /emails` | `remetente`, `assunto`, `corpo`, `ticket_mudanca`, `severidade` **obrigatórios** | `ticket_mudanca` ex. `CHG-2001` |
-| body `POST /emails/{id}/evidence` | `IC`, `data_hora_teste`, `resultado`, `sistema`, `versao_antes`, `duracao_seg`, `responsavel` **obrigatórios** | — |
-| body `POST .../evidence` | `versao_depois`, `observacoes`, `has_prints` | opcionais; `has_prints` padrão `false` |
-| body `POST .../review` | `status`, `analisado_por` **obrigatórios** | `parecer` opcional |
-| body `POST .../action-plans` | `acao`, `prazo`, `responsavel` **obrigatórios** | `prazo` é data `YYYY-MM-DD` |
-| body `POST .../complete` | `conclusao` **obrigatório** | texto livre |
+| body `POST /emails` | `remetente`, `assunto`, `corpo`, `ticket_mudanca`, `severidade` **obrigatÃ³rios** | `ticket_mudanca` ex. `CHG-2001` |
+| body `POST /emails/{id}/evidence` | `IC`, `data_hora_teste`, `resultado`, `sistema`, `versao_antes`, `duracao_seg`, `responsavel` **obrigatÃ³rios** | â€” |
+| body `POST .../evidence` | `versao_depois`, `observacoes`, `has_prints` | opcionais; `has_prints` padrÃ£o `false` |
+| body `POST .../review` | `status`, `analisado_por` **obrigatÃ³rios** | `parecer` opcional |
+| body `POST .../action-plans` | `acao`, `prazo`, `responsavel` **obrigatÃ³rios** | `prazo` Ã© data `YYYY-MM-DD` |
+| body `POST .../complete` | `conclusao` **obrigatÃ³rio** | texto livre |
 
-> ⚠️ **O campo `IC` tem restrição de unicidade.** Enviar um `IC` que já existe
-> (por exemplo `IC-000002`, que já está no seed) provoca **HTTP 500** em vez de
-> um `409`. Use sempre um `IC` inédito, como `IC-999999`. Veja o
-> [Apêndice F](#apêndice-f--pendências-conhecidas).
+> âš ï¸ **O campo `IC` tem restriÃ§Ã£o de unicidade.** Enviar um `IC` que jÃ¡ existe
+> (por exemplo `IC-000002`, que jÃ¡ estÃ¡ no seed) provoca **HTTP 500** em vez de
+> um `409`. Use sempre um `IC` inÃ©dito, como `IC-999999`. Veja o
+> [ApÃªndice F](#apÃªndice-f--pendÃªncias-conhecidas).
 
-> A análise de divergência é determinística: `versao_depois` ausente vira
-> `divergent_fields: ["versao_depois"]`. Um campo obrigatório ausente (como
+> A anÃ¡lise de divergÃªncia Ã© determinÃ­stica: `versao_depois` ausente vira
+> `divergent_fields: ["versao_depois"]`. Um campo obrigatÃ³rio ausente (como
 > `observacoes`) vira `missing_fields: ["observacoes"]`. Quando qualquer uma
-> das listas não está vazia, a decisão determinística é `REPROVADO`.
+> das listas nÃ£o estÃ¡ vazia, a decisÃ£o determinÃ­stica Ã© `REPROVADO`.
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/emails` | Listar e-mails recebidos | não |
-| `GET` | `/emails/{email_id}` | Obter um e-mail | não |
-| `POST` | `/emails` | Intake de um e-mail | não |
-| `POST` | `/emails/{email_id}/evidence` | Anexar evidência a um e-mail | não |
-| `GET` | `/evidence` | Listar evidências de restore | não |
-| `GET` | `/evidence/{evidence_id}` | Obter uma evidência | não |
-| `GET` | `/evidence/{evidence_id}/analysis` | Análise de divergência determinística | não |
-| `GET` | `/evidence/{evidence_id}/pdf` | Baixar o PDF determinístico | não |
-| `POST` | `/evidence/{evidence_id}/review` | Registrar revisão no registro | não |
-| `GET` | `/instructor/evidence/{evidence_id}` | Ground truth da evidência | **sim** |
-| `GET` | `/action-plans` | Listar planos de ação | não |
-| `POST` | `/evidence/{evidence_id}/action-plans` | Criar plano de ação | não |
-| `POST` | `/action-plans/{action_plan_id}/complete` | Concluir plano de ação | não |
-| `GET` | `/registry` | Listar linhas do registro de evidências | não |
-| `GET` | `/evidence-stats` | Agregados de evidências | não |
+| `GET` | `/emails` | Listar e-mails recebidos | nÃ£o |
+| `GET` | `/emails/{email_id}` | Obter um e-mail | nÃ£o |
+| `POST` | `/emails` | Intake de um e-mail | nÃ£o |
+| `POST` | `/emails/{email_id}/evidence` | Anexar evidÃªncia a um e-mail | nÃ£o |
+| `GET` | `/evidence` | Listar evidÃªncias de restore | nÃ£o |
+| `GET` | `/evidence/{evidence_id}` | Obter uma evidÃªncia | nÃ£o |
+| `GET` | `/evidence/{evidence_id}/analysis` | AnÃ¡lise de divergÃªncia determinÃ­stica | nÃ£o |
+| `GET` | `/evidence/{evidence_id}/pdf` | Baixar o PDF determinÃ­stico | nÃ£o |
+| `POST` | `/evidence/{evidence_id}/review` | Registrar revisÃ£o no registro | nÃ£o |
+| `GET` | `/instructor/evidence/{evidence_id}` | Ground truth da evidÃªncia | **sim** |
+| `GET` | `/action-plans` | Listar planos de aÃ§Ã£o | nÃ£o |
+| `POST` | `/evidence/{evidence_id}/action-plans` | Criar plano de aÃ§Ã£o | nÃ£o |
+| `POST` | `/action-plans/{action_plan_id}/complete` | Concluir plano de aÃ§Ã£o | nÃ£o |
+| `GET` | `/registry` | Listar linhas do registro de evidÃªncias | nÃ£o |
+| `GET` | `/evidence-stats` | Agregados de evidÃªncias | nÃ£o |
 
-**Total: 15 operações.**
+**Total: 15 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — e-mails, evidências e análise**
+**GET â€” e-mails, evidÃªncias e anÃ¡lise**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/11/emails?severidade=ALTA&limit=2"
-curl -s "$BASE/api/v1/labs/groups/11/emails/EML-000001"
+curl -s "$BASE/api/v1/labs/cases/11/emails?severidade=ALTA&limit=2"
+curl -s "$BASE/api/v1/labs/cases/11/emails/EML-000001"
 
-curl -s "$BASE/api/v1/labs/groups/11/evidence?resultado=FALHA&limit=2"
-curl -s "$BASE/api/v1/labs/groups/11/evidence/EVD-000001"
+curl -s "$BASE/api/v1/labs/cases/11/evidence?resultado=FALHA&limit=2"
+curl -s "$BASE/api/v1/labs/cases/11/evidence/EVD-000001"
 
 # analise de divergencia
-curl -s "$BASE/api/v1/labs/groups/11/evidence/EVD-000001/analysis"
+curl -s "$BASE/api/v1/labs/cases/11/evidence/EVD-000001/analysis"
 # -> {"evidence_id":"EVD-000001","IC":"IC-000001","has_prints":true,
 #     "divergent_fields":[],"missing_fields":[]}
 
 # baixar o PDF (use -OJ, nao res.json())
-curl -sOJ "$BASE/api/v1/labs/groups/11/evidence/EVD-000001/pdf"
+curl -sOJ "$BASE/api/v1/labs/cases/11/evidence/EVD-000001/pdf"
 
 # registro e planos de acao
-curl -s "$BASE/api/v1/labs/groups/11/registry?status=EM_ANALISE"
-curl -s "$BASE/api/v1/labs/groups/11/action-plans?evidence_id=EVD-000004&status=PENDENTE"
-curl -s "$BASE/api/v1/labs/groups/11/evidence-stats"
+curl -s "$BASE/api/v1/labs/cases/11/registry?status=EM_ANALISE"
+curl -s "$BASE/api/v1/labs/cases/11/action-plans?evidence_id=EVD-000004&status=PENDENTE"
+curl -s "$BASE/api/v1/labs/cases/11/evidence-stats"
 ```
 
-**POST — intake, evidência, parecer e plano de ação**
+**POST â€” intake, evidÃªncia, parecer e plano de aÃ§Ã£o**
 
 ```bash
 # 1. registrar o e-mail de solicitacao
-curl -s -X POST "$BASE/api/v1/labs/groups/11/emails" \
+curl -s -X POST "$BASE/api/v1/labs/cases/11/emails" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "remetente":"daniela.moura78@example.org",
@@ -1682,7 +1682,7 @@ curl -s -X POST "$BASE/api/v1/labs/groups/11/emails" \
 # -> 201 {"email_id":"EML-001025", ...}
 
 # 2. anexar a evidencia (capture o id do passo anterior e use um IC inedito)
-curl -s -X POST "$BASE/api/v1/labs/groups/11/emails/EML-001025/evidence" \
+curl -s -X POST "$BASE/api/v1/labs/cases/11/emails/EML-001025/evidence" \
   -H "Content-Type: application/json" \
   -d '{
         "IC":"IC-999999",
@@ -1699,18 +1699,18 @@ curl -s -X POST "$BASE/api/v1/labs/groups/11/emails/EML-001025/evidence" \
 # -> 201 {"evidence_id":"EVD-001025","IC":"IC-999999", ...}
 
 # 3. registrar o parecer no registro de evidencias (capture o evidence_id)
-curl -s -X POST "$BASE/api/v1/labs/groups/11/evidence/EVD-001025/review" \
+curl -s -X POST "$BASE/api/v1/labs/cases/11/evidence/EVD-001025/review" \
   -H "Content-Type: application/json" \
   -d '{"status":"APROVADO","analisado_por":"reviewer.1","parecer":"Evidencia coerente."}'
 # -> 200 {"id":"REG-000001","status":"APROVADO", ...}
 
 # 4. abrir e concluir um plano de acao
-curl -s -X POST "$BASE/api/v1/labs/groups/11/evidence/EVD-001025/action-plans" \
+curl -s -X POST "$BASE/api/v1/labs/cases/11/evidence/EVD-001025/action-plans" \
   -H "Content-Type: application/json" \
   -d '{"acao":"Atualizar procedimento e repetir a coleta.","prazo":"2026-08-26","responsavel":"owner.sistema.4"}'
 # -> 201 {"id":"ACT-001025","status":"PENDENTE", ...}
 
-curl -s -X POST "$BASE/api/v1/labs/groups/11/action-plans/ACT-001025/complete" \
+curl -s -X POST "$BASE/api/v1/labs/cases/11/action-plans/ACT-001025/complete" \
   -H "Content-Type: application/json" \
   -d '{"conclusao":"Procedimento atualizado e evidencia coletada."}'
 # -> 200 status passa a "CONCLUIDA"
@@ -1720,13 +1720,13 @@ curl -s -X POST "$BASE/api/v1/labs/groups/11/action-plans/ACT-001025/complete" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `RestoreEvidence` — 1.024 registros |
+| Tabela principal | `RestoreEvidence` â€” 1.024 registros |
 | Total do grupo | 3.481 registros em 4 tabelas |
-| `email_id` | `EML-000001` — 1.024 e-mails |
-| `evidence_id` | `EVD-000001` — 1.024 evidências |
-| `IC` | `IC-000001` — **único** |
-| `id` do registro | `REG-000001` — 1.024 linhas |
-| `id` do plano de ação | `ACT-000004` — 409 planos |
+| `email_id` | `EML-000001` â€” 1.024 e-mails |
+| `evidence_id` | `EVD-000001` â€” 1.024 evidÃªncias |
+| `IC` | `IC-000001` â€” **Ãºnico** |
+| `id` do registro | `REG-000001` â€” 1.024 linhas |
+| `id` do plano de aÃ§Ã£o | `ACT-000004` â€” 409 planos |
 | `ticket_mudanca` | `CHG-2001` a `CHG-2024` |
 | `resultado` | `SUCESSO`, `PARCIAL`, `FALHA` |
 | `sistema` | `erp`, `crm`, `billing`, `dw` |
@@ -1737,112 +1737,112 @@ curl -s -X POST "$BASE/api/v1/labs/groups/11/action-plans/ACT-001025/complete" \
 
 ---
 
-# Grupo 12 — Handover de modelos de ML
+# Grupo 12 â€” Handover de modelos de ML
 
-### Contexto de negócio
+### Contexto de negÃ³cio
 
-Um time de ML precisa entregar um modelo em produção. O handover passa por
-validações automáticas — checksum do artefato, schema de features, documentação,
-métricas e compliance — e só depois de aprovado o modelo é implantado, com
-possibilidade de rollback. Este grupo **não expõe ground truth**: a validação é
-pública, porque o exercício é justamente reprovar e corrigir a submissão.
+Um time de ML precisa entregar um modelo em produÃ§Ã£o. O handover passa por
+validaÃ§Ãµes automÃ¡ticas â€” checksum do artefato, schema de features, documentaÃ§Ã£o,
+mÃ©tricas e compliance â€” e sÃ³ depois de aprovado o modelo Ã© implantado, com
+possibilidade de rollback. Este grupo **nÃ£o expÃµe ground truth**: a validaÃ§Ã£o Ã©
+pÃºblica, porque o exercÃ­cio Ã© justamente reprovar e corrigir a submissÃ£o.
 
 ### Base URL
 
 ```bash
-https://tool-automation-fiap-production.up.railway.app/api/v1/labs/groups/12
+https://tool-automation-fiap-production.up.railway.app/api/v1/labs/cases/12
 ```
 
-### Variáveis
+### VariÃ¡veis
 
-| Onde | Variável | Valores reais |
+| Onde | VariÃ¡vel | Valores reais |
 |---|---|---|
-| path | `submission_id` | `SUB-000001` — 1.016 submissões |
+| path | `submission_id` | `SUB-000001` â€” 1.016 submissÃµes |
 | path | `artifact_id` | `ART-000001` |
-| path | `deployment_id` | `DEP-000011` — 92 deploys |
-| body/query | `modelo_id` | `mdl-000001` — **único**, repetir → 409 |
+| path | `deployment_id` | `DEP-000011` â€” 92 deploys |
+| body/query | `modelo_id` | `mdl-000001` â€” **Ãºnico**, repetir â†’ 409 |
 | query `GET /submissions` | `status` | `SUBMETIDO`, `APROVADO`, `DEPLOYADO` |
-| query `GET /submissions` | `owner`, `framework` | `framework` ∈ `xgboost`, `pytorch`, `sklearn`, `lightgbm` |
+| query `GET /submissions` | `owner`, `framework` | `framework` âˆˆ `xgboost`, `pytorch`, `sklearn`, `lightgbm` |
 | query `GET /submissions` | `target_env` | `DEV`, `STAGING`, `PROD` |
 | query `GET /submissions` | `data_classificacao` | `PUBLICO`, `INTERNO`, `CONFIDENCIAL`, `RESTRITO` |
 | query | `submission_id`, `model_id` | filtros das tabelas de apoio |
 | query `GET /validation-results` | `status` | `PASS`, `FAIL`, `WARN` |
-| body `POST /submissions` | `modelo_id`, `nome_modelo`, `version`, `owner`, `framework`, `target_env`, `data_classificacao` **obrigatórios** | — |
-| body `POST /submissions` | `metrics` **obrigatório** | objeto, ex. `{"auc":0.91,"psi":0.05}` |
-| body `POST /submissions` | `feature_schema` **obrigatório** | lista de objetos — **veja o aviso abaixo** |
-| body `POST /submissions` | `model_card` **obrigatório** | objeto; usa `summary`, `intended_use`, `limitations`, `ethical_considerations`, `license`, `completeness` |
-| body `POST /submissions` | `artifact_size_bytes` | padrão `512` |
-| body demais POSTs | — | sem body |
+| body `POST /submissions` | `modelo_id`, `nome_modelo`, `version`, `owner`, `framework`, `target_env`, `data_classificacao` **obrigatÃ³rios** | â€” |
+| body `POST /submissions` | `metrics` **obrigatÃ³rio** | objeto, ex. `{"auc":0.91,"psi":0.05}` |
+| body `POST /submissions` | `feature_schema` **obrigatÃ³rio** | lista de objetos â€” **veja o aviso abaixo** |
+| body `POST /submissions` | `model_card` **obrigatÃ³rio** | objeto; usa `summary`, `intended_use`, `limitations`, `ethical_considerations`, `license`, `completeness` |
+| body `POST /submissions` | `artifact_size_bytes` | padrÃ£o `512` |
+| body demais POSTs | â€” | sem body |
 
-> ⚠️ **Cada item de `feature_schema` precisa de `feature_name`, `dtype` e
+> âš ï¸ **Cada item de `feature_schema` precisa de `feature_name`, `dtype` e
 > `nullable`.** O OpenAPI declara `feature_schema` como lista livre
-> (`list[{}]`), então o Swagger não avisa — mas omitir `nullable` provoca
+> (`list[{}]`), entÃ£o o Swagger nÃ£o avisa â€” mas omitir `nullable` provoca
 > **HTTP 500**. O mesmo vale para `dtype`. Veja o
-> [Apêndice F](#apêndice-f--pendências-conhecidas).
+> [ApÃªndice F](#apÃªndice-f--pendÃªncias-conhecidas).
 
 ### Endpoints
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/submissions` | Listar submissões de handover | não |
-| `GET` | `/submissions/{submission_id}` | Obter uma submissão | não |
-| `POST` | `/submissions` | Criar submissão com artefatos determinísticos | não |
-| `POST` | `/submissions/{submission_id}/validate` | Executar todas as validações | não |
-| `GET` | `/submissions/{submission_id}/validation-summary` | Resumo das validações | não |
-| `POST` | `/submissions/{submission_id}/approve` | Aprovar quando as validações passam | não |
-| `POST` | `/submissions/{submission_id}/deploy` | Implantar submissão aprovada | não |
-| `GET` | `/submissions/{submission_id}/feature-schema` | Baixar schema de features (YAML) | não |
-| `GET` | `/submissions/{submission_id}/metrics` | Baixar métricas (JSON) | não |
-| `GET` | `/submissions/{submission_id}/model-card` | Baixar model card (Markdown) | não |
-| `GET` | `/submissions/{submission_id}/artifacts/{artifact_id}/download` | Baixar artefato binário | não |
-| `GET` | `/artifacts` | Listar artefatos de modelo | não |
-| `GET` | `/metrics` | Listar métricas | não |
-| `GET` | `/model-cards` | Listar model cards | não |
-| `GET` | `/validation-results` | Listar resultados de validação | não |
-| `GET` | `/feature-schema` | Listar schema de features | não |
-| `GET` | `/jira-tickets` | Listar tickets Jira | não |
-| `GET` | `/model-notifications` | Listar notificações do modelo | não |
-| `GET` | `/deployments` | Listar deploys | não |
-| `POST` | `/deployments/{deployment_id}/rollback` | Reverter um deploy | não |
-| `GET` | `/model-stats` | Agregados de handover | não |
+| `GET` | `/submissions` | Listar submissÃµes de handover | nÃ£o |
+| `GET` | `/submissions/{submission_id}` | Obter uma submissÃ£o | nÃ£o |
+| `POST` | `/submissions` | Criar submissÃ£o com artefatos determinÃ­sticos | nÃ£o |
+| `POST` | `/submissions/{submission_id}/validate` | Executar todas as validaÃ§Ãµes | nÃ£o |
+| `GET` | `/submissions/{submission_id}/validation-summary` | Resumo das validaÃ§Ãµes | nÃ£o |
+| `POST` | `/submissions/{submission_id}/approve` | Aprovar quando as validaÃ§Ãµes passam | nÃ£o |
+| `POST` | `/submissions/{submission_id}/deploy` | Implantar submissÃ£o aprovada | nÃ£o |
+| `GET` | `/submissions/{submission_id}/feature-schema` | Baixar schema de features (YAML) | nÃ£o |
+| `GET` | `/submissions/{submission_id}/metrics` | Baixar mÃ©tricas (JSON) | nÃ£o |
+| `GET` | `/submissions/{submission_id}/model-card` | Baixar model card (Markdown) | nÃ£o |
+| `GET` | `/submissions/{submission_id}/artifacts/{artifact_id}/download` | Baixar artefato binÃ¡rio | nÃ£o |
+| `GET` | `/artifacts` | Listar artefatos de modelo | nÃ£o |
+| `GET` | `/metrics` | Listar mÃ©tricas | nÃ£o |
+| `GET` | `/model-cards` | Listar model cards | nÃ£o |
+| `GET` | `/validation-results` | Listar resultados de validaÃ§Ã£o | nÃ£o |
+| `GET` | `/feature-schema` | Listar schema de features | nÃ£o |
+| `GET` | `/jira-tickets` | Listar tickets Jira | nÃ£o |
+| `GET` | `/model-notifications` | Listar notificaÃ§Ãµes do modelo | nÃ£o |
+| `GET` | `/deployments` | Listar deploys | nÃ£o |
+| `POST` | `/deployments/{deployment_id}/rollback` | Reverter um deploy | nÃ£o |
+| `GET` | `/model-stats` | Agregados de handover | nÃ£o |
 
-**Total: 21 operações.**
+**Total: 21 operaÃ§Ãµes.**
 
 ### Como utilizar a API
 
-**GET — submissões, validações e artefatos**
+**GET â€” submissÃµes, validaÃ§Ãµes e artefatos**
 
 ```bash
-curl -s "$BASE/api/v1/labs/groups/12/submissions?limit=2"
-curl -s "$BASE/api/v1/labs/groups/12/submissions?status=SUBMETIDO&framework=xgboost"
-curl -s "$BASE/api/v1/labs/groups/12/submissions/SUB-000001"
+curl -s "$BASE/api/v1/labs/cases/12/submissions?limit=2"
+curl -s "$BASE/api/v1/labs/cases/12/submissions?status=SUBMETIDO&framework=xgboost"
+curl -s "$BASE/api/v1/labs/cases/12/submissions/SUB-000001"
 
 # resumo das validacoes
-curl -s "$BASE/api/v1/labs/groups/12/submissions/SUB-000001/validation-summary"
-curl -s "$BASE/api/v1/labs/groups/12/validation-results?submission_id=SUB-000001&status=FAIL"
+curl -s "$BASE/api/v1/labs/cases/12/submissions/SUB-000001/validation-summary"
+curl -s "$BASE/api/v1/labs/cases/12/validation-results?submission_id=SUB-000001&status=FAIL"
 
 # tabelas de apoio
-curl -s "$BASE/api/v1/labs/groups/12/artifacts?submission_id=SUB-000001"
-curl -s "$BASE/api/v1/labs/groups/12/metrics?submission_id=SUB-000001"
-curl -s "$BASE/api/v1/labs/groups/12/feature-schema?submission_id=SUB-000001"
-curl -s "$BASE/api/v1/labs/groups/12/model-cards?model_id=mdl-000001"
-curl -s "$BASE/api/v1/labs/groups/12/deployments?model_id=mdl-000011"
-curl -s "$BASE/api/v1/labs/groups/12/jira-tickets?submission_id=SUB-000011"
-curl -s "$BASE/api/v1/labs/groups/12/model-notifications?submission_id=SUB-000011"
-curl -s "$BASE/api/v1/labs/groups/12/model-stats"
+curl -s "$BASE/api/v1/labs/cases/12/artifacts?submission_id=SUB-000001"
+curl -s "$BASE/api/v1/labs/cases/12/metrics?submission_id=SUB-000001"
+curl -s "$BASE/api/v1/labs/cases/12/feature-schema?submission_id=SUB-000001"
+curl -s "$BASE/api/v1/labs/cases/12/model-cards?model_id=mdl-000001"
+curl -s "$BASE/api/v1/labs/cases/12/deployments?model_id=mdl-000011"
+curl -s "$BASE/api/v1/labs/cases/12/jira-tickets?submission_id=SUB-000011"
+curl -s "$BASE/api/v1/labs/cases/12/model-notifications?submission_id=SUB-000011"
+curl -s "$BASE/api/v1/labs/cases/12/model-stats"
 
 # BAIXAR os artefatos (use -OJ, nao res.json())
-curl -sOJ "$BASE/api/v1/labs/groups/12/submissions/SUB-000001/feature-schema"
-curl -sOJ "$BASE/api/v1/labs/groups/12/submissions/SUB-000001/metrics"
-curl -sOJ "$BASE/api/v1/labs/groups/12/submissions/SUB-000001/model-card"
-curl -sOJ "$BASE/api/v1/labs/groups/12/submissions/SUB-000001/artifacts/ART-000001/download"
+curl -sOJ "$BASE/api/v1/labs/cases/12/submissions/SUB-000001/feature-schema"
+curl -sOJ "$BASE/api/v1/labs/cases/12/submissions/SUB-000001/metrics"
+curl -sOJ "$BASE/api/v1/labs/cases/12/submissions/SUB-000001/model-card"
+curl -sOJ "$BASE/api/v1/labs/cases/12/submissions/SUB-000001/artifacts/ART-000001/download"
 ```
 
-**POST — submissão, validação, aprovação e deploy**
+**POST â€” submissÃ£o, validaÃ§Ã£o, aprovaÃ§Ã£o e deploy**
 
 ```bash
 # 1. criar a submissao (modelo_id inedito; capture o submission_id)
-curl -s -X POST "$BASE/api/v1/labs/groups/12/submissions" \
+curl -s -X POST "$BASE/api/v1/labs/cases/12/submissions" \
   -H "Content-Type: application/json" -H "X-Lab-Group: grupo-alfa" \
   -d '{
         "modelo_id":"mdl-999999",
@@ -1869,22 +1869,22 @@ curl -s -X POST "$BASE/api/v1/labs/groups/12/submissions" \
 # -> 409 {"detail":"modelo_id already exists"} se o modelo ja foi submetido
 
 # 2. validar (capture o submission_id da resposta anterior)
-curl -s -X POST "$BASE/api/v1/labs/groups/12/submissions/SUB-001017/validate" \
+curl -s -X POST "$BASE/api/v1/labs/cases/12/submissions/SUB-001017/validate" \
   -H "Content-Type: application/json"
 # -> 200 {"submission_id":"SUB-001017","overall_status":"PASS","checks":[...]}
 
 # 3. aprovar e implantar
-curl -s -X POST "$BASE/api/v1/labs/groups/12/submissions/SUB-001017/approve" \
+curl -s -X POST "$BASE/api/v1/labs/cases/12/submissions/SUB-001017/approve" \
   -H "Content-Type: application/json"
 # -> 200 status passa a "APROVADO"
 
-curl -s -X POST "$BASE/api/v1/labs/groups/12/submissions/SUB-001017/deploy" \
+curl -s -X POST "$BASE/api/v1/labs/cases/12/submissions/SUB-001017/deploy" \
   -H "Content-Type: application/json"
 # -> 200 {"id":"DEP-001013","model_id":"mdl-999999","environment":"PROD",
 #          "status":"CONCLUIDO","replicas":2, ...}
 
 # 4. reverter um deploy (o rollback mira um deploy existente, nao a submissao)
-curl -s -X POST "$BASE/api/v1/labs/groups/12/deployments/DEP-000011/rollback" \
+curl -s -X POST "$BASE/api/v1/labs/cases/12/deployments/DEP-000011/rollback" \
   -H "Content-Type: application/json"
 # -> 200 status passa a "ROLLBACK"
 ```
@@ -1893,66 +1893,66 @@ curl -s -X POST "$BASE/api/v1/labs/groups/12/deployments/DEP-000011/rollback" \
 
 | Item | Valor |
 |---|---|
-| Tabela principal | `ModelSubmission` — 1.016 registros |
+| Tabela principal | `ModelSubmission` â€” 1.016 registros |
 | Total do grupo | 17.548 registros em 9 tabelas |
 | `submission_id` | `SUB-000001` |
-| `modelo_id` | `mdl-000001` — **único** |
-| `id` do artefato | `ART-000001` — 1.016 artefatos |
-| `id` da métrica | `MET-000001-auc` — 5.080 métricas |
-| `id` do schema | `SCH-000001-1` — 3.048 features |
-| `id` do model card | `CRD-000001` — 1.016 cards |
-| `id` da validação | `VAL-000001-BIAS` — 6.096 resultados |
-| `id` do deploy | `DEP-000011` — 92 deploys |
-| `id` do ticket Jira | `JIR-000011` — 92 tickets, `key` `ML-2011` |
-| `id` da notificação | `NTF-000011` — 92 notificações |
-| `status` da submissão | `SUBMETIDO`, `APROVADO`, `DEPLOYADO` |
+| `modelo_id` | `mdl-000001` â€” **Ãºnico** |
+| `id` do artefato | `ART-000001` â€” 1.016 artefatos |
+| `id` da mÃ©trica | `MET-000001-auc` â€” 5.080 mÃ©tricas |
+| `id` do schema | `SCH-000001-1` â€” 3.048 features |
+| `id` do model card | `CRD-000001` â€” 1.016 cards |
+| `id` da validaÃ§Ã£o | `VAL-000001-BIAS` â€” 6.096 resultados |
+| `id` do deploy | `DEP-000011` â€” 92 deploys |
+| `id` do ticket Jira | `JIR-000011` â€” 92 tickets, `key` `ML-2011` |
+| `id` da notificaÃ§Ã£o | `NTF-000011` â€” 92 notificaÃ§Ãµes |
+| `status` da submissÃ£o | `SUBMETIDO`, `APROVADO`, `DEPLOYADO` |
 | `framework` | `xgboost`, `pytorch`, `sklearn`, `lightgbm` |
 | `target_env` | `DEV`, `STAGING`, `PROD` |
 | `data_classificacao` | `PUBLICO`, `INTERNO`, `CONFIDENCIAL`, `RESTRITO` |
 | `metric_name` | `auc` (threshold 0.70), `psi` (threshold 0.20), outras (0.65) |
 | `check_name` | `CHECKSUM`, `SCHEMA`, `DOCS`, `METRICS`, `BIAS`, `COMPLIANCE` |
-| `status` da validação | `PASS`, `FAIL`, `WARN` |
+| `status` da validaÃ§Ã£o | `PASS`, `FAIL`, `WARN` |
 | `Content-Type` dos downloads | `application/yaml`, `application/json`, `text/markdown`, `application/octet-stream` |
 
 ---
 
-# Apêndice A — Endpoints de plataforma
+# ApÃªndice A â€” Endpoints de plataforma
 
-Independentes do grupo. Úteis para descobrir o que existe.
+Independentes do grupo. Ãšteis para descobrir o que existe.
 
-| Método | Path | Descrição | Instrutor |
+| MÃ©todo | Path | DescriÃ§Ã£o | Instrutor |
 |---|---|---|---|
-| `GET` | `/api/v1/labs/meta` | Metadados, cenários e convenções | não |
-| `GET` | `/api/v1/labs/groups` | Grupos e contagem de registros | não |
-| `GET` | `/api/v1/labs/groups/{group_id}/models` | Tabelas registradas no grupo | não |
-| `GET` | `/api/v1/labs/groups/{group_id}/integrity` | Integridade referencial | **sim** |
+| `GET` | `/api/v1/labs/meta` | Metadados, cenÃ¡rios e convenÃ§Ãµes | nÃ£o |
+| `GET` | `/api/v1/labs/cases` | Grupos e contagem de registros | nÃ£o |
+| `GET` | `/api/v1/labs/cases/{case_id}/models` | Tabelas registradas no grupo | nÃ£o |
+| `GET` | `/api/v1/labs/cases/{case_id}/integrity` | Integridade referencial | **sim** |
 | `POST` | `/api/v1/labs/reset` | Purga e re-semeia deterministicamente | **sim** |
 
 ```bash
-# grupos e o que já está semeado
-curl -s "$BASE/api/v1/labs/groups"
+# grupos e o que jÃ¡ estÃ¡ semeado
+curl -s "$BASE/api/v1/labs/cases"
 # -> {"total_groups":12,"min_records_per_group":1000,"seed":2026,
 #     "reference_date":"2026-09-13","groups":[{"group_id":"01","slug":"prospeccao-leads",
 #         "title":"Prospecao e qualificacao de leads","seeded":true,"total_records":1122, ...}, ...]}
 
 # tabelas de um grupo
-curl -s "$BASE/api/v1/labs/groups/08/models"
+curl -s "$BASE/api/v1/labs/cases/08/models"
 
 # integridade referencial (exige chave de instrutor)
-curl -s -H "X-Instructor-Key: $KEY" "$BASE/api/v1/labs/groups/10/integrity"
+curl -s -H "X-Instructor-Key: $KEY" "$BASE/api/v1/labs/cases/10/integrity"
 # -> {"group_id":"10","seeded":true,"checked_relations":6,"violations":[],"healthy":true}
 ```
 
 ---
 
-# Apêndice B — Downloads binários
+# ApÃªndice B â€” Downloads binÃ¡rios
 
-Seis endpoints devolvem arquivo em vez do envelope JSON. **Não use
-`res.json()`** nesses endpoints — use `curl -OJ`.
+Seis endpoints devolvem arquivo em vez do envelope JSON. **NÃ£o use
+`res.json()`** nesses endpoints â€” use `curl -OJ`.
 
 | Grupo | Endpoint | `Content-Type` |
 |---|---|---|
-| 02 | `GET /files/{file_id}/download` | `…officedocument.spreadsheetml.sheet` (XLSX) |
+| 02 | `GET /files/{file_id}/download` | `â€¦officedocument.spreadsheetml.sheet` (XLSX) |
 | 11 | `GET /evidence/{evidence_id}/pdf` | `application/pdf` |
 | 12 | `GET /submissions/{submission_id}/feature-schema` | `application/yaml` |
 | 12 | `GET /submissions/{submission_id}/model-card` | `text/markdown` |
@@ -1960,8 +1960,8 @@ Seis endpoints devolvem arquivo em vez do envelope JSON. **Não use
 | 12 | `GET /submissions/{submission_id}/artifacts/{artifact_id}/download` | `application/octet-stream` |
 
 O `Content-Disposition` suggestivo faz o `-OJ` gravar com o nome sugerido pelo
-servidor. Os artefatos são determinísticos: o mesmo id devolve sempre os mesmos
-bytes, o que permite comparar checksums entre execuções.
+servidor. Os artefatos sÃ£o determinÃ­sticos: o mesmo id devolve sempre os mesmos
+bytes, o que permite comparar checksums entre execuÃ§Ãµes.
 
 Nomes de arquivo devolvidos para `SUB-000001`:
 
@@ -1974,46 +1974,46 @@ Nomes de arquivo devolvidos para `SUB-000001`:
 
 ---
 
-# Apêndice C — Endpoints de instrutor
+# ApÃªndice C â€” Endpoints de instrutor
 
-Onze operações exigem a chave de instrutor. Nove revelam a resposta correta do
-exercício; as outras duas são utilitários de manutenção. O grupo 12 não expõe
+Onze operaÃ§Ãµes exigem a chave de instrutor. Nove revelam a resposta correta do
+exercÃ­cio; as outras duas sÃ£o utilitÃ¡rios de manutenÃ§Ã£o. O grupo 12 nÃ£o expÃµe
 ground truth.
 
 | Grupo | Endpoint | O que revela |
 |---|---|---|
 | 01 | `GET /instructor/leads/{lead_id}` | lead com o label de ground truth |
-| 01 | `POST /instructor/leads/{lead_id}/classify` | label do modelo para comparação |
-| 04 | `GET /instructor/customer-events/{event_id}` | intenção e confiança ocultas |
-| 05 | `GET /instructor/messages/{message_id}` | intenção real da mensagem |
-| 07 | `GET /instructor/receivables/{receivable_id}` | decisão de cobrança esperada |
-| 08 | `GET /instructor/unlock-requests/{request_id}` | decisão de desbloqueio esperada |
+| 01 | `POST /instructor/leads/{lead_id}/classify` | label do modelo para comparaÃ§Ã£o |
+| 04 | `GET /instructor/customer-events/{event_id}` | intenÃ§Ã£o e confianÃ§a ocultas |
+| 05 | `GET /instructor/messages/{message_id}` | intenÃ§Ã£o real da mensagem |
+| 07 | `GET /instructor/receivables/{receivable_id}` | decisÃ£o de cobranÃ§a esperada |
+| 08 | `GET /instructor/unlock-requests/{request_id}` | decisÃ£o de desbloqueio esperada |
 | 09 | `GET /instructor/candidates/{candidate_id}` | ground truth do candidato |
-| 10 | `GET /instructor/patient-messages/{message_id}` | campos de classificação ocultos |
-| 11 | `GET /instructor/evidence/{evidence_id}` | ground truth da evidência |
-| todos | `GET /groups/{group_id}/integrity` | integridade referencial |
+| 10 | `GET /instructor/patient-messages/{message_id}` | campos de classificaÃ§Ã£o ocultos |
+| 11 | `GET /instructor/evidence/{evidence_id}` | ground truth da evidÃªncia |
+| todos | `GET /groups/{case_id}/integrity` | integridade referencial |
 | todos | `POST /api/v1/labs/reset` | purga e re-semeia |
 
-> **Sem `LABS_INSTRUCTOR_KEY` configurada, todos respondem 403.** Esse é o estado
-> atual de produção. Para habilitar:
+> **Sem `LABS_INSTRUCTOR_KEY` configurada, todos respondem 403.** Esse Ã© o estado
+> atual de produÃ§Ã£o. Para habilitar:
 > `railway variables --set "LABS_INSTRUCTOR_KEY=<uma-chave-forte>"`, reiniciar o
-> serviço e enviar `X-Instructor-Key: <a-chave>`.
+> serviÃ§o e enviar `X-Instructor-Key: <a-chave>`.
 
 ---
 
-# Apêndice D — Volumes por grupo
+# ApÃªndice D â€” Volumes por grupo
 
-Todo grupo tem ao menos 1.000 registros na tabela principal. Os números são
-determinísticos: com `LABS_SEED=2026` e `LABS_TODAY=2026-09-13`, o mesmo seed
+Todo grupo tem ao menos 1.000 registros na tabela principal. Os nÃºmeros sÃ£o
+determinÃ­sticos: com `LABS_SEED=2026` e `LABS_TODAY=2026-09-13`, o mesmo seed
 produz exatamente as mesmas contagens.
 
-Duas métricas, e elas não são o mesmo número:
+Duas mÃ©tricas, e elas nÃ£o sÃ£o o mesmo nÃºmero:
 
-- **Principal** — registros da tabela que o grupo ensina a manipular.
-- **Total** — soma de todas as tabelas do grupo, incluindo as auxiliares. É o
-  valor que aparece em `total_records` de `GET /api/v1/labs/groups`.
+- **Principal** â€” registros da tabela que o grupo ensina a manipular.
+- **Total** â€” soma de todas as tabelas do grupo, incluindo as auxiliares. Ã‰ o
+  valor que aparece em `total_records` de `GET /api/v1/labs/cases`.
 
-| Grupo | Slug | Tabela principal | Principal | Total | Modelos | Operações |
+| Grupo | Slug | Tabela principal | Principal | Total | Modelos | OperaÃ§Ãµes |
 |---|---|---|---:|---:|---:|---:|
 | 01 | `prospeccao-leads` | `Lead` | 1.084 | 1.122 | 4 | 11 |
 | 02 | `ingestao-taxas` | `PrimaryMarketRate` | 1.176 | 1.205 | 3 | 6 |
@@ -2029,35 +2029,35 @@ Duas métricas, e elas não são o mesmo número:
 | 12 | `handover-modelos-ml` | `ModelSubmission` | 1.016 | 17.548 | 9 | 21 |
 | | | | | | **164** | |
 
-> Snapshot de 26/09/2026: em produção, os grupos **01, 02, 03, 05, 07, 08 e
-> 10** estavam semeados; **04, 06, 09, 11 e 12** reportavam zero até a primeira
-> visita. Esse estado muda conforme o uso — trate `total_records` como "o que
-> existe agora", não como "o que virá".
+> Snapshot de 26/09/2026: em produÃ§Ã£o, os grupos **01, 02, 03, 05, 07, 08 e
+> 10** estavam semeados; **04, 06, 09, 11 e 12** reportavam zero atÃ© a primeira
+> visita. Esse estado muda conforme o uso â€” trate `total_records` como "o que
+> existe agora", nÃ£o como "o que virÃ¡".
 
 ---
 
-# Apêndice E — Caminhos compartilhados entre grupos
+# ApÃªndice E â€” Caminhos compartilhados entre grupos
 
-Os 12 grupos dividem o prefixo `/api/v1/labs/groups/{group_id}`. Por isso,
-recursos de mesmo nome lógico recebem sufixos distintos. Duas rotas são
-registradas em um único módulo, mas respondem por **dois** grupos, decidido pelo
-`{group_id}` da URL:
+Os 12 grupos dividem o prefixo `/api/v1/labs/cases/{case_id}`. Por isso,
+recursos de mesmo nome lÃ³gico recebem sufixos distintos. Duas rotas sÃ£o
+registradas em um Ãºnico mÃ³dulo, mas respondem por **dois** grupos, decidido pelo
+`{case_id}` da URL:
 
-| Rota | Se o `{group_id}` for… | O que devolve |
+| Rota | Se o `{case_id}` forâ€¦ | O que devolve |
 |---|---|---|
 | `GET /stats` | `05` | agregados de mensagens, tickets por prioridade e status |
-| `GET /stats` | `08` | agregados de solicitações por status e decisões por tipo |
+| `GET /stats` | `08` | agregados de solicitaÃ§Ãµes por status e decisÃµes por tipo |
 | `GET /stats` | qualquer outro | **404** |
-| `GET /history` | `07` | histórico de cobrança (`HIS-*`) |
-| `GET /history` | `08` | histórico de desbloqueio (`UHI-*`) |
+| `GET /history` | `07` | histÃ³rico de cobranÃ§a (`HIS-*`) |
+| `GET /history` | `08` | histÃ³rico de desbloqueio (`UHI-*`) |
 | `GET /history` | qualquer outro | **404** |
 
-No grupo 08, cada par tem uma rota própria equivalente:
+No grupo 08, cada par tem uma rota prÃ³pria equivalente:
 
-| Grupo 08 | Path próprio | Rota compartilhada | Situação |
+| Grupo 08 | Path prÃ³prio | Rota compartilhada | SituaÃ§Ã£o |
 |---|---|---|---|
-| agregados | `GET /unlock-stats` | `GET /stats` | própria em produção |
-| histórico | `GET /unlock-history` | `GET /history` | própria já em produção |
+| agregados | `GET /unlock-stats` | `GET /stats` | prÃ³pria em produÃ§Ã£o |
+| histÃ³rico | `GET /unlock-history` | `GET /history` | prÃ³pria jÃ¡ em produÃ§Ã£o |
 
 Os demais paths com sufixo de grupo: `/patient-messages` (10),
 `/clinic-stats` (10), `/onboarding-stats` (09), `/evidence-stats` (11),
@@ -2067,47 +2067,47 @@ Os demais paths com sufixo de grupo: `/patient-messages` (10),
 
 ---
 
-# Apêndice F — Pendências conhecidas
+# ApÃªndice F â€” PendÃªncias conhecidas
 
 | # | Onde | Sintoma | Impacto |
 |---|---|---|---|
-| 1 | `POST /api/v1/labs/groups/11/emails/{email_id}/evidence` | Enviar um `IC` já existente responde **500** em vez de **409** | `IC` tem restrição `UNIQUE` no banco e o handler não trata `IntegrityError`. Use sempre um `IC` inédito |
-| 2 | `POST /api/v1/labs/groups/12/submissions` | `feature_schema` sem `nullable` (ou sem `dtype`) em cada item responde **500** | O OpenAPI declara `feature_schema` como `list[{}]`, então o Swagger não avisa. Sempre envie `feature_name`, `dtype` e `nullable` |
-| 3 | Configuração Railway | `ENVIRONMENT=development` e `DATABASE_URL` em SQLite sem volume confirmado | Ver [0.9](#09-variáveis-de-ambiente-em-produção) |
+| 1 | `POST /api/v1/labs/cases/11/emails/{email_id}/evidence` | Enviar um `IC` jÃ¡ existente responde **500** em vez de **409** | `IC` tem restriÃ§Ã£o `UNIQUE` no banco e o handler nÃ£o trata `IntegrityError`. Use sempre um `IC` inÃ©dito |
+| 2 | `POST /api/v1/labs/cases/12/submissions` | `feature_schema` sem `nullable` (ou sem `dtype`) em cada item responde **500** | O OpenAPI declara `feature_schema` como `list[{}]`, entÃ£o o Swagger nÃ£o avisa. Sempre envie `feature_name`, `dtype` e `nullable` |
+| 3 | ConfiguraÃ§Ã£o Railway | `ENVIRONMENT=development` e `DATABASE_URL` em SQLite sem volume confirmado | Ver [0.9](#09-variÃ¡veis-de-ambiente-em-produÃ§Ã£o) |
 
-Os itens 1 e 2 são defeitos de tratamento de erro (exceções de integridade de
-dado não tratadas viram 500 em vez de 4xx), não problemas de contrato. As 169
-operações de labs deste guia já respondem em produção.
+Os itens 1 e 2 sÃ£o defeitos de tratamento de erro (exceÃ§Ãµes de integridade de
+dado nÃ£o tratadas viram 500 em vez de 4xx), nÃ£o problemas de contrato. As 169
+operaÃ§Ãµes de labs deste guia jÃ¡ respondem em produÃ§Ã£o.
 
 ---
 
-# Apêndice G — Ao adicionar um endpoint
+# ApÃªndice G â€” Ao adicionar um endpoint
 
-Para não reintroduzir ambiguidade de rota:
+Para nÃ£o reintroduzir ambiguidade de rota:
 
-1. **Verifique se o path já existe em outro grupo.** Os 12 dividem o mesmo
-   prefixo; um nome repetido colide. Use um sufixo específico
-   (Apêndice E).
-2. **Dê um `operation_id` único**, no formato `labs_groupNN_<acao>`.
-3. **Respeite o envelope de paginação** em listagens.
-4. **Aceite `?scenario=`** para que o exercício de tratamento de erro funcione.
-5. **Trate `IntegrityError` como 409**, nunca como 500 — um payload inválido é
-   erro do cliente (Apêndice F, itens 3 e 4).
-6. **Mantenha o registro em `docs/openapi.yaml` e na coleção Postman** em dia —
-   regere com os scripts do Apêndice H.
+1. **Verifique se o path jÃ¡ existe em outro grupo.** Os 12 dividem o mesmo
+   prefixo; um nome repetido colide. Use um sufixo especÃ­fico
+   (ApÃªndice E).
+2. **DÃª um `operation_id` Ãºnico**, no formato `labs_groupNN_<acao>`.
+3. **Respeite o envelope de paginaÃ§Ã£o** em listagens.
+4. **Aceite `?scenario=`** para que o exercÃ­cio de tratamento de erro funcione.
+5. **Trate `IntegrityError` como 409**, nunca como 500 â€” um payload invÃ¡lido Ã©
+   erro do cliente (ApÃªndice F, itens 3 e 4).
+6. **Mantenha o registro em `docs/openapi.yaml` e na coleÃ§Ã£o Postman** em dia â€”
+   regere com os scripts do ApÃªndice H.
 7. **Atualize este arquivo** com o novo endpoint.
 
 ---
 
-# Apêndice H — Ferramentas de apoio
+# ApÃªndice H â€” Ferramentas de apoio
 
 | Recurso | Caminho |
 |---|---|
-| Coleção Postman | `postman/Quantum-Commerce-API.postman_collection.json` — pasta `Workflow Labs` com 169 requests. Os 45 requests originais da API foram preservados. |
-| OpenAPI estático | `docs/openapi.yaml` |
+| ColeÃ§Ã£o Postman | `postman/Quantum-Commerce-API.postman_collection.json` â€” pasta `Workflow Labs` com 169 requests. Os 45 requests originais da API foram preservados. |
+| OpenAPI estÃ¡tico | `docs/openapi.yaml` |
 | Guia dos labs | `docs/student-workflow-labs.md` |
-| Gerar artefatos | `python scripts/export_openapi.py` · `python scripts/export_labs_postman.py` |
+| Gerar artefatos | `python scripts/export_openapi.py` Â· `python scripts/export_labs_postman.py` |
 
-A coleção Postman usa as variáveis `baseUrl` e `instructorKey`, ambas em
+A coleÃ§Ã£o Postman usa as variÃ¡veis `baseUrl` e `instructorKey`, ambas em
 `postman/Quantum-Commerce-API.postman_environment.json`. Aponte `baseUrl` para a
-URL de produção e preencha `instructorKey` se habilitar a chave de instrutor.
+URL de produÃ§Ã£o e preencha `instructorKey` se habilitar a chave de instrutor.

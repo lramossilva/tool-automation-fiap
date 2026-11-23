@@ -98,7 +98,7 @@ async def lab_rate_limit(
     _rate_limit_tracker[x_lab_group].append(now)
     return {
         "message": "Request accepted",
-        "lab_group": x_lab_group,
+        "lab_case": x_lab_group,
         "requests_in_window": len(_rate_limit_tracker[x_lab_group]),
     }
 

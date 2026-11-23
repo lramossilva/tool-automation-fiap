@@ -56,7 +56,7 @@ class ApprovalDetail(BaseModel):
     decision: str | None = None
     comment: str | None = None
     decided_by: str | None = None
-    lab_group: str
+    lab_group: str = Field(serialization_alias="lab_case")
     created_at: datetime
     decided_at: datetime | None = None
 

@@ -20,7 +20,7 @@ def test_events_list_returns_seeded_system_events_for_anonymous_and_none_for_new
         assert anonymous_response.status_code == 200
         anonymous_events = anonymous_response.json()
         assert len(anonymous_events) == 5
-        assert all(event["lab_group"] == "system" for event in anonymous_events)
+        assert all(event["lab_case"] == "system" for event in anonymous_events)
 
         grouped_response = client.get(
             "/api/v1/events",
@@ -54,14 +54,14 @@ def test_customer_lookup_creates_group_scoped_event_and_type_and_limit_filters_w
         assert set(event) >= {
             "event_id",
             "event_type",
-            "lab_group",
+            "lab_case",
             "customer_id",
             "timestamp",
             "resource_type",
             "resource_id",
         }
         assert event["event_type"] == "customer_lookup"
-        assert event["lab_group"] == "test-ev-01"
+        assert event["lab_case"] == "test-ev-01"
         assert event["customer_id"] == "CUS-1001"
         assert event["resource_type"] == "customer"
         assert event["resource_id"] == "CUS-1001"

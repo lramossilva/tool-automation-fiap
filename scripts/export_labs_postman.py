@@ -23,6 +23,7 @@ LABS_PREFIX = "/api/v1/labs"
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 
 PATH_PARAM_FALLBACKS = {
+    "case_id": "01",
     "group_id": "01",
     "wa_id": "5511999999999",
     "cpf": "11144477735",
@@ -133,7 +134,7 @@ def request_body_example(operation: dict[str, Any]) -> list[dict[str, Any]]:
 def request_name(operation_id: str, summary: str | None) -> str:
     if summary:
         return summary
-    return operation_id.replace("labs_group", "Group ").replace("_", " ").title()
+    return operation_id.replace("labs_case", "Case ").replace("labs_group", "Case ").replace("_", " ").title()
 
 
 def build_request(
@@ -210,11 +211,11 @@ def group_of(raw_path: str, operation: dict[str, Any]) -> str:
     for tag in operation.get("tags") or []:
         group_number = GROUP_TAGS.get(tag)
         if group_number is not None:
-            return f"Group {group_number}"
+            return f"Case {group_number}"
         if tag.startswith("Lab -"):
             return "Platform"
     remainder = raw_path[len(LABS_PREFIX) :].strip("/")
-    if not remainder or "{group_id}" not in remainder:
+    if not remainder or "{case_id}" not in remainder:
         return "Platform" if remainder else "Other"
     return "Other"
 
@@ -244,7 +245,7 @@ def collect() -> dict[str, dict[str, list[dict[str, Any]]]]:
 
 def build_labs_folder() -> dict[str, Any]:
     buckets = collect()
-    group_order = ["Platform"] + [f"Group {index:02d}" for index in range(1, 13)] + ["Other"]
+    group_order = ["Platform"] + [f"Case {index:02d}" for index in range(1, 13)] + ["Other"]
     items: list[dict[str, Any]] = []
     for group in group_order:
         if group not in buckets:

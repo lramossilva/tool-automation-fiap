@@ -42,7 +42,7 @@ class InteractionDetail(BaseModel):
     message: str
     response: str
     source: str
-    lab_group: str
+    lab_group: str = Field(serialization_alias="lab_case")
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

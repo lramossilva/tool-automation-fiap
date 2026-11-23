@@ -38,7 +38,7 @@ def _serialize_refund(refund: Refund) -> dict[str, Any]:
         "reason": refund.reason,
         "approval_id": refund.approval_id,
         "status": refund.status,
-        "lab_group": refund.lab_group,
+        "lab_case": refund.lab_group,
         "created_at": refund.created_at,
     }
 

@@ -47,7 +47,7 @@ class SupportCaseDetail(BaseModel):
     description: str
     status: str
     priority: str
-    lab_group: str
+    lab_group: str = Field(serialization_alias="lab_case")
     created_at: datetime
     updated_at: datetime | None = None
 

@@ -14,15 +14,19 @@ from .scenarios import SCENARIOS
 
 logger = logging.getLogger(__name__)
 
-LABS_GROUP_PATH = f"{LABS_BASE_PATH}/groups/{{group_id}}"
+LABS_CASE_PATH = f"{LABS_BASE_PATH}/cases/{{case_id}}"
+# Backward-compatible import name for route modules.
+LABS_GROUP_PATH = LABS_CASE_PATH
 
-GroupId = Annotated[
+CaseId = Annotated[
     str,
     Path(
-        description="Lab group identifier. Accepts 1-12, 01-12 or group-1..group-12.",
-        examples=["01", "group-01"],
+        description="Lab case identifier. Accepts 1-12, 01-12, case-1 or case-01.",
+        examples=["01", "case-01"],
     ),
 ]
+
+GroupId = CaseId
 
 LabGroupHeader = Annotated[
     str,
@@ -56,12 +60,12 @@ def require_instructor_key(key: str | None) -> None:
 
 def resolve_lab_group(group_id: str) -> LabGroup:
     key = group_id.strip().lower()
-    normalized = key.split("-", maxsplit=1)[1] if key.startswith("group-") else key
+    normalized = key.split("-", maxsplit=1)[1] if key.startswith(("case-", "group-")) else key
     group = LAB_GROUPS.get(int(normalized)) if normalized.isdigit() else None
     if group is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Unknown lab group '{group_id}'. Valid values: 1-12, 01-12 or group-1..group-12.",
+            detail=f"Unknown lab case '{group_id}'. Valid values: 1-12, 01-12, case-1 or case-01.",
         )
     return group
 
@@ -81,16 +85,16 @@ def lab_group(group_id: str, db: Session) -> LabGroup:
 
 def require_group(expected_group_id: int) -> Callable[..., LabGroup]:
     def _dependency(
-        group_id: GroupId,
+        case_id: CaseId,
         db: Session = Depends(get_db),
     ) -> LabGroup:
-        group = resolve_lab_group(group_id)
+        group = resolve_lab_group(case_id)
         if group.group_id != expected_group_id:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Endpoint does not belong to lab group {expected_group_id:02d}",
+                detail=f"Endpoint does not belong to lab case {expected_group_id:02d}",
             )
-        return lab_group(group_id, db)
+        return lab_group(case_id, db)
 
     return _dependency
 
